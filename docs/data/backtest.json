@@ -1,89 +1,89 @@
 {
- "n_days": 222,
+ "n_days": 223,
  "first": "2025-12-30",
- "last": "2026-12-01",
+ "last": "2026-12-02",
  "rules": {
   "model_v2": {
-   "all": 0.581,
+   "all": 0.583,
    "last120": 0.558,
-   "last60": 0.533,
+   "last60": 0.55,
    "last20": 0.5
   },
   "always_up": {
-   "all": 0.55,
+   "all": 0.552,
    "last120": 0.525,
-   "last60": 0.5,
-   "last20": 0.55
+   "last60": 0.517,
+   "last20": 0.6
   },
   "continue_1d": {
-   "all": 0.559,
+   "all": 0.556,
    "last120": 0.517,
-   "last60": 0.567,
-   "last20": 0.5
+   "last60": 0.55,
+   "last20": 0.45
   },
   "reverse_1d": {
-   "all": 0.441,
+   "all": 0.444,
    "last120": 0.483,
-   "last60": 0.433,
-   "last20": 0.5
+   "last60": 0.45,
+   "last20": 0.55
   },
   "ret5_pos": {
-   "all": 0.532,
-   "last120": 0.45,
-   "last60": 0.467,
+   "all": 0.534,
+   "last120": 0.458,
+   "last60": 0.483,
    "last20": 0.45
   },
   "ret5_neg_reversal": {
-   "all": 0.468,
-   "last120": 0.55,
-   "last60": 0.533,
+   "all": 0.466,
+   "last120": 0.542,
+   "last60": 0.517,
    "last20": 0.55
   },
   "above_ma20": {
-   "all": 0.563,
+   "all": 0.565,
    "last120": 0.533,
-   "last60": 0.517,
+   "last60": 0.533,
    "last20": 0.45
   },
   "above_ma60": {
-   "all": 0.541,
-   "last120": 0.517,
+   "all": 0.538,
+   "last120": 0.508,
    "last60": 0.5,
-   "last20": 0.45
+   "last20": 0.4
   },
   "ma5_above_ma20": {
-   "all": 0.59,
-   "last120": 0.558,
+   "all": 0.587,
+   "last120": 0.55,
    "last60": 0.5,
-   "last20": 0.45
+   "last20": 0.4
   },
   "trend_follow_combo": {
-   "all": 0.568,
-   "last120": 0.525,
-   "last60": 0.517,
+   "all": 0.57,
+   "last120": 0.533,
+   "last60": 0.533,
    "last20": 0.45
   },
   "trend_follow_ma20_ret1": {
-   "all": 0.563,
+   "all": 0.565,
    "last120": 0.517,
-   "last60": 0.533,
+   "last60": 0.55,
    "last20": 0.55
   },
   "oversold_bounce_only_in_uptrend": {
-   "all": 0.559,
-   "last120": 0.542,
+   "all": 0.556,
+   "last120": 0.533,
    "last60": 0.533,
-   "last20": 0.45
+   "last20": 0.4
   },
   "big_drop_reversal": {
-   "all": 0.563,
+   "all": 0.565,
    "last120": 0.517,
-   "last60": 0.533,
+   "last60": 0.55,
    "last20": 0.55
   }
  },
- "base_up_rate": 0.55,
- "base_up_rate_last60": 0.5,
+ "base_up_rate": 0.552,
+ "base_up_rate_last60": 0.517,
  "buckets": {
   "above_ma20|ret5_neg|d1_down": {
    "n": 13,
@@ -94,8 +94,8 @@
    "up_rate": 0.538
   },
   "above_ma20|ret5_pos|d1_down": {
-   "n": 38,
-   "up_rate": 0.474
+   "n": 39,
+   "up_rate": 0.487
   },
   "above_ma20|ret5_pos|d1_up": {
    "n": 83,
