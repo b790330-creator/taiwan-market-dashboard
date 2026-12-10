@@ -276,26 +276,53 @@ def update_prediction_log(target,index,pred):
     done=[e for e in log if e.get('resolved')]
     return {'n':len(done),'hits':sum(1 for e in done if e.get('hit'))}
 
-def backfill_margin_if_missing(trade_date):
-    """Margin/credit data (MI_MARGN) tends to publish later than price data,
-    so the day's snapshot can already be saved with margin still empty. Once
-    there's nothing new to save, check whether margin is still missing for
-    today and patch it in without touching anything else.
+def backfill_missing_fields(trade_date,now=None):
+    """Patch late-publishing fields into an already-saved snapshot.
+
+    Margin/credit data tends to publish later than price data, and the news
+    endpoint can also be temporarily empty. Later scheduled runs therefore
+    retry both fields instead of treating the first snapshot as complete.
     """
     if not LATEST_PATH.exists():return 0
     try:payload=json.loads(LATEST_PATH.read_text(encoding='utf-8'))
     except Exception:return 0
-    if payload.get('trade_date')!=trade_date or payload.get('margin'):return 0
-    try:margin=load_daily_margin(trade_date)
-    except Exception as e:print(f'Margin backfill failed: {e}');return 0
-    if not margin:print(f'Margin for {trade_date} still not published yet.');return 0
-    payload['margin']=margin
-    try:
-        idx=payload['market']['index']; pr=predict_next(idx,payload['market'],margin,load_close_series(trade_date,idx)); pr['track']=update_prediction_log(trade_date,idx,pr); payload['prediction']=pr
-    except Exception as e:print(f'Prediction refresh skipped: {e}')
+    if payload.get('trade_date')!=trade_date:return 0
+    changed=[]
+    if not payload.get('margin'):
+        try:margin=load_daily_margin(trade_date)
+        except Exception as e:margin={};print(f'Margin backfill failed: {e}')
+        if margin:
+            payload['margin']=margin;changed.append('margin')
+            try:
+                idx=payload['market']['index']; pr=predict_next(idx,payload['market'],margin,load_close_series(trade_date,idx)); pr['track']=update_prediction_log(trade_date,idx,pr); payload['prediction']=pr
+            except Exception as e:print(f'Prediction refresh skipped: {e}')
+        else:print(f'Margin for {trade_date} still not published yet.')
+    if not payload.get('news'):
+        try:news=parse_news(get_json(ENDPOINTS['news'],attempts=4))
+        except Exception as e:news=[];print(f'News backfill failed: {e}')
+        if news:payload['news']=news;changed.append('news')
+    if not changed:return 0
+    stamp=(now or datetime.now(TAIPEI)).isoformat(); payload['generated_at']=stamp
+    status=payload.setdefault('data_status',{}); status['checked_at']=stamp; status.setdefault('state','current'); status['message']='已取得當日官方收盤資料'
     LATEST_PATH.write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding='utf-8')
-    print(f'Backfilled margin for {trade_date}.')
+    print(f"Backfilled {', '.join(changed)} for {trade_date}.")
     return 0
+
+def previous_snapshot_candidate(eff,last_saved):
+    """Find the newest prior weekday snapshot that is not older than saved data.
+
+    GitHub can delay a scheduled run into the next trading day. In that case,
+    first recover the missed prior trading day (or backfill the saved one)
+    instead of failing merely because today's close is not published yet.
+    """
+    for days_back in range(1,8):
+        day=eff-timedelta(days=days_back)
+        if day.weekday()>=5:continue
+        date=day.isoformat()
+        if last_saved and date<last_saved:return None
+        try:return load_daily_indices(date)
+        except Exception:continue
+    return None
 
 def parse_news(payload):
     out=[]
@@ -325,17 +352,31 @@ def main():
     if eff.weekday()>=5 and os.getenv('FORCE_RUN')!='1':print(f'Weekend: {today}');return 0
     try:index,sectors=load_daily_indices(today)
     except Exception as e:
-        if now.hour>=22 or now.hour<6:
+        last_saved=load_latest_trade_date(); candidate=previous_snapshot_candidate(eff,last_saved)
+        # In the evening, recovering a missed prior day is useful, but merely
+        # backfilling yesterday must not mask today's missing close.
+        if candidate and (now.hour<18 or now.hour>=22 or not last_saved or candidate[0]['date']>last_saved):
+            index,sectors=candidate
+            print(f"Daily index for {today} is not available yet; using {index['date']} to recover/backfill the latest snapshot.")
+        elif now.hour>=22 or now.hour<6:
             # Still nothing from TWSE this late: most likely a closed day (holiday / typhoon), not an outage.
             print(f'No index data for {today} after 22:00 - treating as a non-trading day: {e}');return 0
-        print(f'ERROR: Daily index unavailable for {today}: {e}');return 2
+        elif now.hour<18:
+            # A delayed schedule can land before today's close is published.
+            # That is expected, not a workflow failure; later runs will retry.
+            print(f'Daily index for {today} is not published yet; a later scheduled run will retry: {e}');return 0
+        else:
+            print(f'ERROR: Daily index unavailable for {today}: {e}');return 2
     last_saved=load_latest_trade_date()
     if index['date']==last_saved and os.getenv('FORCE_RUN')!='1':
         print(f"No new data yet. TWSE latest={index['date']} is already saved.")
-        return backfill_margin_if_missing(index['date'])
+        return backfill_missing_fields(index['date'],now)
     target=index['date']
     try:stocks=load_daily_stocks(target)
-    except Exception as e:print(f'ERROR: Stock data unavailable for {target}: {e}');return 2
+    except Exception as e:
+        if target==today and 6<=now.hour<18:
+            print(f'Stock data for {target} is not published yet; a later scheduled run will retry: {e}');return 0
+        print(f'ERROR: Stock data unavailable for {target}: {e}');return 2
     imap=load_industry_map()
     for st in stocks:
         if st['code'] in imap:st['industry']=imap[st['code']]
