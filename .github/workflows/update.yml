@@ -10,9 +10,11 @@ on:
       - backtest.py
       - .github/workflows/update.yml
   schedule:
-    # UTC cron, every 2 hours, 5 tries, at :17 (GitHub delays/drops runs at the top of the hour).
-    # = 18:17, 20:17, 22:17, 00:17, 02:17 Asia/Taipei. The 00:17/02:17 runs belong to the
+    # UTC cron, every 2 hours, 7 tries, at :17 (GitHub delays/drops runs at the top of the hour).
+    # = 14:17, 16:17, 18:17, 20:17, 22:17, 00:17, 02:17 Asia/Taipei. The 00:17/02:17 runs belong to the
     # previous trading day (update.py treats hours before 06:00 as the day before).
+    - cron: '17 6 * * 1-5'
+    - cron: '17 8 * * 1-5'
     - cron: '17 10 * * 1-5'
     - cron: '17 12 * * 1-5'
     - cron: '17 14 * * 1-5'
@@ -29,12 +31,17 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: taiwan-market-dashboard-update
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Update market data
         shell: bash
@@ -76,5 +83,13 @@ jobs:
           else
             DATE=$(python3 -c "import json; print(json.load(open('docs/data/latest.json')).get('trade_date','unknown'))")
             git commit -m "chore: update Taiwan market data ($DATE)"
-            git push
+            for i in 1 2 3; do
+              if git push; then
+                exit 0
+              fi
+              echo "Push failed (attempt $i/3); rebasing on latest main and retrying."
+              git pull --rebase origin main
+            done
+            echo "FAILED: push kept failing after 3 attempts."
+            exit 1
           fi
