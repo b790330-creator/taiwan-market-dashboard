@@ -205,6 +205,34 @@ def load_daily_margin(trade_date):
         out[key]={'buy':first_num(d,'買進'),'sell':first_num(d,'賣出'),'redeem':first_num(d,'現金(券)償還'),'prev_balance':prev,'today_balance':today_bal,'change':change,'change_pct':change_pct}
     return out
 
+def load_daily_institutional(trade_date):
+    """Read TWSE's 三大法人買賣超日報 (T86) for one trading day.
+
+    Verified against the live official endpoint: stat/date/title/hints/
+    fields/data, hints='單位：股', one row per security. Foreign net is
+    外陸資 (excluding foreign dealers) plus 外資自營商; the dealer column
+    自營商買賣超股數 is already the proprietary+hedging total, so the
+    sub-columns must not be added again. Returns {} when that day's report
+    is not published yet, so later scheduled runs can backfill it.
+    """
+    date=trade_date.replace('-','')
+    url=f'https://www.twse.com.tw/rwd/zh/fund/T86?date={date}&selectType=ALLBUT0999&response=json'
+    payload=get_json(url,attempts=3)
+    if not isinstance(payload,dict) or payload.get('stat')!='OK' or str(payload.get('date'))!=date:return {}
+    rows=[]
+    for r in records(payload):
+        code=first_text(r,'證券代號'); name=first_text(r,'證券名稱')
+        foreign=first_num(r,'外陸資買賣超股數(不含外資自營商)'); foreign_dealer=first_num(r,'外資自營商買賣超股數')
+        trust=first_num(r,'投信買賣超股數'); dealer=first_num(r,'自營商買賣超股數')
+        if not code or not name or None in (foreign,foreign_dealer,trust,dealer):continue
+        rows.append({'code':code,'name':name,'foreign':foreign+foreign_dealer,'trust':trust,'dealer':dealer})
+    if len(rows)<100:return {}
+    def rank(key):
+        item=lambda s:{'code':s['code'],'name':s['name'],'net_shares':int(s[key]),'net_lots':round(s[key]/1000,1)}
+        return {'buy':[item(s) for s in sorted(rows,key=lambda s:s[key],reverse=True)[:10] if s[key]>0],
+                'sell':[item(s) for s in sorted(rows,key=lambda s:s[key])[:10] if s[key]<0]}
+    return {'date':trade_date,'unit':'張','foreign':rank('foreign'),'trust':rank('trust'),'dealer':rank('dealer')}
+
 INDUSTRY_PATH=DATA_DIR/'industry.json'
 INDUSTRY_NAMES={'01':'水泥工業','02':'食品工業','03':'塑膠工業','04':'紡織纖維','05':'電機機械','06':'電器電纜','08':'玻璃陶瓷','09':'造紙工業','10':'鋼鐵工業','11':'橡膠工業','12':'汽車工業','14':'建材營造','15':'航運業','16':'觀光餐旅','17':'金融保險','18':'貿易百貨','19':'綜合','20':'其他','21':'化學工業','22':'生技醫療業','23':'油電燃氣業','24':'半導體業','25':'電腦及週邊設備業','26':'光電業','27':'通信網路業','28':'電子零組件業','29':'電子通路業','30':'資訊服務業','31':'其他電子業','32':'文化創意業','33':'農業科技業','34':'電子商務','35':'綠能環保','36':'數位雲端','37':'運動休閒','38':'居家生活','80':'管理股票'}
 
@@ -279,9 +307,10 @@ def update_prediction_log(target,index,pred):
 def backfill_missing_fields(trade_date,now=None):
     """Patch late-publishing fields into an already-saved snapshot.
 
-    Margin/credit data tends to publish later than price data, and the news
-    endpoint can also be temporarily empty. Later scheduled runs therefore
-    retry both fields instead of treating the first snapshot as complete.
+    Margin/credit data and the institutional-investor report tend to
+    publish later than price data, and the news endpoint can also be
+    temporarily empty. Later scheduled runs therefore retry those fields
+    instead of treating the first snapshot as complete.
     """
     if not LATEST_PATH.exists():return 0
     try:payload=json.loads(LATEST_PATH.read_text(encoding='utf-8'))
@@ -297,6 +326,11 @@ def backfill_missing_fields(trade_date,now=None):
                 idx=payload['market']['index']; pr=predict_next(idx,payload['market'],margin,load_close_series(trade_date,idx)); pr['track']=update_prediction_log(trade_date,idx,pr); payload['prediction']=pr
             except Exception as e:print(f'Prediction refresh skipped: {e}')
         else:print(f'Margin for {trade_date} still not published yet.')
+    if not payload.get('institutional'):
+        try:institutional=load_daily_institutional(trade_date)
+        except Exception as e:institutional={};print(f'Institutional backfill failed: {e}')
+        if institutional:payload['institutional']=institutional;changed.append('institutional')
+        else:print(f'Institutional data for {trade_date} still not published yet.')
     if not payload.get('news'):
         try:news=parse_news(get_json(ENDPOINTS['news'],attempts=4))
         except Exception as e:news=[];print(f'News backfill failed: {e}')
@@ -389,7 +423,9 @@ def main():
     except Exception as e:print(f'News unavailable: {e}');news=[]
     try:margin=load_daily_margin(target)
     except Exception as e:print(f'Margin unavailable: {e}');margin={}
+    try:institutional=load_daily_institutional(target)
+    except Exception as e:print(f'Institutional unavailable: {e}');institutional={}
     pred=predict_next(index,market,margin,load_close_series(target,index)); pred['track']=update_prediction_log(target,index,pred)
-    payload={'generated_at':now.isoformat(),'trade_date':target,'source':'TWSE official RWD + OpenAPI','data_status':{'state':'current','checked_at':now.isoformat(),'message':'已取得當日官方收盤資料'},'market':{**market,'turnover_billion':market['turnover']/1e8,'index':index},'trend':trend,'watchlist':watch,'gainers':gainers,'losers':losers,'active':active,'stocks':volume_top,'etf_count':len(etfs),'etf_active':etf_active,'etf_gainers':etf_gainers,'etf_losers':etf_losers,'positive2_count':len(positive2),'positive2_rank':positive2_rank,'positive2_active':positive2_active,'sectors_up':sorted(sectors,key=lambda x:x['pct'],reverse=True)[:8],'sectors_down':sorted(sectors,key=lambda x:x['pct'])[:8],'margin':margin,'prediction':pred,'news':news,'notes':['ETF 排行使用 TWSE 官方基金基本資料與上市日成交資料交叉整理。','正2排行以槓桿型 ETF 中的單日正向兩倍商品分類；槓桿／反向 ETF 是以單日報酬目標設計，長期累積報酬不等於指數累積報酬的簡單兩倍。','趨勢思考為規則式市場統計，不是買賣訊號，也不是投資建議。']}; DATA_DIR.mkdir(parents=True,exist_ok=True); LATEST_PATH.write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding='utf-8'); print(f"Updated {target}: {len(stocks)} securities, {len(etfs)} ETFs, {len(positive2)} positive-2 ETFs, trend={trend['label']}({trend['score']})"); return 0
+    payload={'generated_at':now.isoformat(),'trade_date':target,'source':'TWSE official RWD + OpenAPI','data_status':{'state':'current','checked_at':now.isoformat(),'message':'已取得當日官方收盤資料'},'market':{**market,'turnover_billion':market['turnover']/1e8,'index':index},'trend':trend,'watchlist':watch,'gainers':gainers,'losers':losers,'active':active,'stocks':volume_top,'etf_count':len(etfs),'etf_active':etf_active,'etf_gainers':etf_gainers,'etf_losers':etf_losers,'positive2_count':len(positive2),'positive2_rank':positive2_rank,'positive2_active':positive2_active,'sectors_up':sorted(sectors,key=lambda x:x['pct'],reverse=True)[:8],'sectors_down':sorted(sectors,key=lambda x:x['pct'])[:8],'margin':margin,'institutional':institutional,'prediction':pred,'news':news,'notes':['ETF 排行使用 TWSE 官方基金基本資料與上市日成交資料交叉整理。','正2排行以槓桿型 ETF 中的單日正向兩倍商品分類；槓桿／反向 ETF 是以單日報酬目標設計，長期累積報酬不等於指數累積報酬的簡單兩倍。','趨勢思考為規則式市場統計，不是買賣訊號，也不是投資建議。']}; DATA_DIR.mkdir(parents=True,exist_ok=True); LATEST_PATH.write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding='utf-8'); print(f"Updated {target}: {len(stocks)} securities, {len(etfs)} ETFs, {len(positive2)} positive-2 ETFs, trend={trend['label']}({trend['score']})"); return 0
 
 if __name__=='__main__':sys.exit(main())
