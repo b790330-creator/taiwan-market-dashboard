@@ -1,288 +1,296 @@
 {
-  "generated_at": "2026-12-11T17:13:28.016222+08:00",
-  "trade_date": "2026-12-11",
+  "generated_at": "2026-12-15T09:45:18.145224+08:00",
+  "trade_date": "2026-12-14",
   "source": "TWSE official RWD + OpenAPI",
   "data_status": {
     "state": "current",
-    "checked_at": "2026-12-11T17:13:28.016222+08:00",
+    "checked_at": "2026-12-15T09:45:18.145224+08:00",
     "message": "已取得當日官方收盤資料"
   },
   "market": {
-    "stocks": 1387,
-    "up": 75,
-    "down": 1263,
-    "unchanged": 49,
-    "turnover": 574823868686.0,
-    "turnover_billion": 5748.23868686,
+    "stocks": 1377,
+    "up": 562,
+    "down": 724,
+    "unchanged": 91,
+    "turnover": 637772607197.0,
+    "turnover_billion": 6377.72607197,
     "index": {
-      "date": "2026-12-11",
-      "close": 36814.39,
-      "change": -2065.73,
-      "pct": -5.31
+      "date": "2026-12-14",
+      "close": 37028.17,
+      "change": 213.78,
+      "pct": 0.58
     }
   },
   "trend": {
-    "score": 37,
-    "label": "稍偏空",
+    "score": 52,
+    "label": "中性",
     "reasons": [
-      "下跌家數明顯多於上漲家數",
-      "加權指數今日下跌 5.31%"
+      "漲跌家數接近，盤勢分歧",
+      "加權指數今日上漲 0.58%"
     ]
   },
   "watchlist": [
     {
       "code": "0050",
       "name": "元大台灣50",
-      "close": 86.15,
-      "change": -4.95,
-      "pct": -5.433589462129527,
-      "volume": 338925000.0,
-      "value": 29306206550.0
+      "close": 87.05,
+      "change": 0.9,
+      "pct": 1.0446894950667442,
+      "volume": 154196126.0,
+      "value": 13507409789.0
     },
     {
       "code": "2308",
       "name": "台達電",
-      "close": 955.0,
-      "change": -90.0,
-      "pct": -8.61244019138756,
-      "volume": 15881000.0,
-      "value": 15177704000.0,
+      "close": 940.0,
+      "change": -15.0,
+      "pct": -1.5706806282722512,
+      "volume": 13109972.0,
+      "value": 12582178850.0,
       "industry": "電子零組件業"
     },
     {
       "code": "2317",
       "name": "鴻海",
-      "close": 206.0,
-      "change": -7.0,
-      "pct": -3.286384976525822,
-      "volume": 32440000.0,
-      "value": 6741882500.0,
+      "close": 209.0,
+      "change": 3.0,
+      "pct": 1.4563106796116505,
+      "volume": 25207060.0,
+      "value": 5262304786.0,
       "industry": "其他電子業"
     },
     {
       "code": "2330",
       "name": "台積電",
-      "close": 2010.0,
-      "change": -100.0,
-      "pct": -4.739336492890995,
-      "volume": 32658000.0,
-      "value": 65770410000.0,
+      "close": 2050.0,
+      "change": 40.0,
+      "pct": 1.9900497512437811,
+      "volume": 29130867.0,
+      "value": 59784247686.0,
       "industry": "半導體業"
     },
     {
       "code": "2382",
       "name": "廣達",
-      "close": 261.5,
-      "change": -6.5,
-      "pct": -2.425373134328358,
-      "volume": 8467000.0,
-      "value": 2222880500.0,
+      "close": 265.0,
+      "change": 3.5,
+      "pct": 1.338432122370937,
+      "volume": 7337310.0,
+      "value": 1942117938.0,
       "industry": "電腦及週邊設備業"
     },
     {
       "code": "2454",
       "name": "聯發科",
-      "close": 3485.0,
-      "change": -310.0,
-      "pct": -8.168642951251647,
-      "volume": 8721000.0,
-      "value": 31057310000.0,
+      "close": 3450.0,
+      "change": -35.0,
+      "pct": -1.0043041606886656,
+      "volume": 8988111.0,
+      "value": 31669483170.0,
       "industry": "半導體業"
     }
   ],
   "gainers": [
     {
-      "code": "6183",
-      "name": "關貿",
-      "close": 99.7,
-      "change": 9.0,
-      "pct": 9.922822491730981,
-      "volume": 892000.0,
-      "value": 88014200.0,
+      "code": "2471",
+      "name": "資通",
+      "close": 83.6,
+      "change": 7.6,
+      "pct": 10.0,
+      "volume": 19492502.0,
+      "value": 1543823448.0,
       "industry": "資訊服務業"
     },
     {
-      "code": "6614",
-      "name": "資拓宏宇",
-      "close": 55.9,
-      "change": 5.0,
-      "pct": 9.82318271119843,
-      "volume": 8392000.0,
-      "value": 461689600.0,
+      "code": "7765",
+      "name": "中華資安",
+      "close": 457.5,
+      "change": 41.5,
+      "pct": 9.975961538461538,
+      "volume": 12589029.0,
+      "value": 5390182772.0,
       "industry": "數位雲端"
     },
     {
-      "code": "8478",
-      "name": "東哥遊艇",
-      "close": 112.0,
-      "change": 10.0,
-      "pct": 9.803921568627452,
-      "volume": 319000.0,
-      "value": 34878000.0,
-      "industry": "運動休閒"
+      "code": "7823",
+      "name": "奧義賽博-KY創",
+      "close": 90.4,
+      "change": 8.2,
+      "pct": 9.97566909975669,
+      "volume": 914293.0,
+      "value": 80235310.0,
+      "industry": "數位雲端"
+    },
+    {
+      "code": "5203",
+      "name": "訊連",
+      "close": 62.9,
+      "change": 5.7,
+      "pct": 9.965034965034967,
+      "volume": 1155641.0,
+      "value": 70955168.0,
+      "industry": "資訊服務業"
     },
     {
       "code": "6550",
       "name": "北極星藥業-KY",
-      "close": 14.6,
-      "change": 1.3,
-      "pct": 9.774436090225565,
-      "volume": 2852000.0,
-      "value": 40532100.0,
+      "close": 16.05,
+      "change": 1.45,
+      "pct": 9.931506849315067,
+      "volume": 3236904.0,
+      "value": 48990608.0,
       "industry": "生技醫療業"
     },
     {
-      "code": "6743",
-      "name": "安普新",
-      "close": 35.3,
-      "change": 3.05,
-      "pct": 9.45736434108527,
-      "volume": 3857000.0,
-      "value": 134254550.0,
-      "industry": "其他電子業"
-    },
-    {
-      "code": "8101",
-      "name": "華冠",
-      "close": 9.39,
-      "change": 0.7,
-      "pct": 8.055235903337167,
-      "volume": 3000.0,
-      "value": 26760.0,
+      "code": "6416",
+      "name": "瑞祺電通",
+      "close": 133.0,
+      "change": 12.0,
+      "pct": 9.917355371900827,
+      "volume": 3504801.0,
+      "value": 461004383.0,
       "industry": "通信網路業"
     },
     {
-      "code": "4178",
-      "name": "永笙-KY",
-      "close": 13.5,
-      "change": 0.95,
-      "pct": 7.569721115537847,
-      "volume": 384000.0,
-      "value": 5145950.0,
-      "industry": "生技醫療業"
+      "code": "2939",
+      "name": "永邑-KY",
+      "close": 24.4,
+      "change": 2.2,
+      "pct": 9.909909909909912,
+      "volume": 84236.0,
+      "value": 2054046.0,
+      "industry": "貿易百貨"
     },
     {
-      "code": "00664R",
-      "name": "國泰臺灣加權反1",
-      "close": 1.93,
-      "change": 0.12,
-      "pct": 6.629834254143646,
-      "volume": 46442000.0,
-      "value": 88427910.0
+      "code": "3149",
+      "name": "正達",
+      "close": 58.8,
+      "change": 5.3,
+      "pct": 9.906542056074766,
+      "volume": 5758597.0,
+      "value": 330982580.0,
+      "industry": "光電業"
     },
     {
-      "code": "00632R",
-      "name": "元大台灣50反1",
-      "close": 11.99,
-      "change": 0.72,
-      "pct": 6.388642413487133,
-      "volume": 315970000.0,
-      "value": 3746897970.0
+      "code": "8045",
+      "name": "達運光電",
+      "close": 40.0,
+      "change": 3.6,
+      "pct": 9.89010989010989,
+      "volume": 220249.0,
+      "value": 8802825.0,
+      "industry": "通信網路業"
     },
     {
-      "code": "00676R",
-      "name": "富邦臺灣加權反1",
-      "close": 6.59,
-      "change": 0.38,
-      "pct": 6.119162640901772,
-      "volume": 14859000.0,
-      "value": 96865410.0
+      "code": "6614",
+      "name": "資拓宏宇",
+      "close": 61.4,
+      "change": 5.5,
+      "pct": 9.838998211091235,
+      "volume": 16040214.0,
+      "value": 937354698.0,
+      "industry": "數位雲端"
     }
   ],
   "losers": [
     {
-      "code": "02001L",
-      "name": "富邦蘋果正二N",
-      "close": 64.0,
-      "change": -10.5,
-      "pct": -14.093959731543624,
-      "volume": 293000.0,
-      "value": 18999100.0
+      "code": "2243",
+      "name": "宏旭-KY",
+      "close": 25.2,
+      "change": -2.75,
+      "pct": -9.838998211091235,
+      "volume": 460005.0,
+      "value": 11937608.0,
+      "industry": "汽車工業"
     },
     {
-      "code": "00675L",
-      "name": "富邦臺灣加權正2",
-      "close": 181.25,
-      "change": -27.35,
-      "pct": -13.111217641418985,
-      "volume": 3475000.0,
-      "value": 644525700.0
+      "code": "2313",
+      "name": "華通",
+      "close": 183.5,
+      "change": -20.0,
+      "pct": -9.828009828009828,
+      "volume": 51125527.0,
+      "value": 9608631903.0,
+      "industry": "電子零組件業"
     },
     {
-      "code": "00663L",
-      "name": "國泰臺灣加權正2",
-      "close": 60.45,
-      "change": -8.95,
-      "pct": -12.896253602305475,
-      "volume": 13169000.0,
-      "value": 813790650.0
+      "code": "1303",
+      "name": "南亞",
+      "close": 201.5,
+      "change": -21.0,
+      "pct": -9.438202247191011,
+      "volume": 85602398.0,
+      "value": 18274091483.0,
+      "industry": "塑膠工業"
     },
     {
-      "code": "00685L",
-      "name": "群益臺灣加權正2",
-      "close": 6.98,
-      "change": -1.03,
-      "pct": -12.85892634207241,
-      "volume": 949419000.0,
-      "value": 6765435250.0
+      "code": "4927",
+      "name": "泰鼎-KY",
+      "close": 34.15,
+      "change": -3.5,
+      "pct": -9.296148738379815,
+      "volume": 8374386.0,
+      "value": 298595046.0,
+      "industry": "電子零組件業"
     },
     {
-      "code": "00631L",
-      "name": "元大台灣50正2",
-      "close": 21.6,
-      "change": -2.97,
-      "pct": -12.087912087912088,
-      "volume": 803082000.0,
-      "value": 17691949540.0
+      "code": "3018",
+      "name": "隆銘綠能",
+      "close": 7.07,
+      "change": -0.71,
+      "pct": -9.125964010282775,
+      "volume": 17068.0,
+      "value": 121380.0,
+      "industry": "其他電子業"
+    },
+    {
+      "code": "6426",
+      "name": "統新",
+      "close": 223.5,
+      "change": -20.5,
+      "pct": -8.401639344262295,
+      "volume": 1633864.0,
+      "value": 381026321.0,
+      "industry": "通信網路業"
     },
     {
       "code": "2465",
       "name": "麗臺",
-      "close": 95.4,
-      "change": -10.6,
-      "pct": -10.0,
-      "volume": 3436000.0,
-      "value": 331674300.0,
+      "close": 87.5,
+      "change": -7.9,
+      "pct": -8.280922431865829,
+      "volume": 8952205.0,
+      "value": 814790982.0,
       "industry": "電腦及週邊設備業"
     },
     {
-      "code": "3189",
-      "name": "景碩",
-      "close": 427.5,
-      "change": -47.5,
-      "pct": -10.0,
-      "volume": 4323000.0,
-      "value": 1853436500.0,
+      "code": "7740",
+      "name": "熙特爾-創",
+      "close": 60.1,
+      "change": -5.3,
+      "pct": -8.103975535168196,
+      "volume": 151249.0,
+      "value": 9383386.0,
+      "industry": "綠能環保"
+    },
+    {
+      "code": "3006",
+      "name": "晶豪科",
+      "close": 169.5,
+      "change": -14.0,
+      "pct": -7.629427792915531,
+      "volume": 10494388.0,
+      "value": 1836556711.0,
       "industry": "半導體業"
     },
     {
-      "code": "3701",
-      "name": "大眾控",
-      "close": 58.5,
-      "change": -6.5,
-      "pct": -10.0,
-      "volume": 6705000.0,
-      "value": 400150300.0,
-      "industry": "電腦及週邊設備業"
-    },
-    {
-      "code": "4722",
-      "name": "國精化",
-      "close": 95.4,
-      "change": -10.6,
-      "pct": -10.0,
-      "volume": 775000.0,
-      "value": 74674500.0,
-      "industry": "化學工業"
-    },
-    {
-      "code": "3037",
-      "name": "欣興",
-      "close": 604.0,
-      "change": -67.0,
-      "pct": -9.985096870342772,
-      "volume": 10690000.0,
-      "value": 6484623000.0,
+      "code": "4958",
+      "name": "臻鼎-KY",
+      "close": 286.5,
+      "change": -23.5,
+      "pct": -7.580645161290322,
+      "volume": 29915908.0,
+      "value": 8830022973.0,
       "industry": "電子零組件業"
     }
   ],
@@ -290,808 +298,812 @@
     {
       "code": "2330",
       "name": "台積電",
-      "close": 2010.0,
-      "change": -100.0,
-      "pct": -4.739336492890995,
-      "volume": 32658000.0,
-      "value": 65770410000.0,
+      "close": 2050.0,
+      "change": 40.0,
+      "pct": 1.9900497512437811,
+      "volume": 29130867.0,
+      "value": 59784247686.0,
       "industry": "半導體業"
     },
     {
       "code": "2454",
       "name": "聯發科",
-      "close": 3485.0,
-      "change": -310.0,
-      "pct": -8.168642951251647,
-      "volume": 8721000.0,
-      "value": 31057310000.0,
+      "close": 3450.0,
+      "change": -35.0,
+      "pct": -1.0043041606886656,
+      "volume": 8988111.0,
+      "value": 31669483170.0,
       "industry": "半導體業"
     },
     {
-      "code": "0050",
-      "name": "元大台灣50",
-      "close": 86.15,
-      "change": -4.95,
-      "pct": -5.433589462129527,
-      "volume": 338925000.0,
-      "value": 29306206550.0
+      "code": "3443",
+      "name": "創意",
+      "close": 5985.0,
+      "change": 70.0,
+      "pct": 1.183431952662722,
+      "volume": 3200363.0,
+      "value": 18741842255.0,
+      "industry": "半導體業"
     },
     {
-      "code": "00631L",
-      "name": "元大台灣50正2",
-      "close": 21.6,
-      "change": -2.97,
-      "pct": -12.087912087912088,
-      "volume": 803082000.0,
-      "value": 17691949540.0
+      "code": "1303",
+      "name": "南亞",
+      "close": 201.5,
+      "change": -21.0,
+      "pct": -9.438202247191011,
+      "volume": 85602398.0,
+      "value": 18274091483.0,
+      "industry": "塑膠工業"
     },
     {
-      "code": "2308",
-      "name": "台達電",
-      "close": 955.0,
-      "change": -90.0,
-      "pct": -8.61244019138756,
-      "volume": 15881000.0,
-      "value": 15177704000.0,
+      "code": "3037",
+      "name": "欣興",
+      "close": 605.0,
+      "change": 1.0,
+      "pct": 0.16556291390728478,
+      "volume": 27836507.0,
+      "value": 17084824027.0,
       "industry": "電子零組件業"
     },
     {
       "code": "3661",
       "name": "世芯-KY",
-      "close": 3765.0,
-      "change": -395.0,
-      "pct": -9.495192307692307,
-      "volume": 3056000.0,
-      "value": 11771170000.0,
+      "close": 4040.0,
+      "change": 275.0,
+      "pct": 7.3041168658698545,
+      "volume": 3916143.0,
+      "value": 15645458075.0,
       "industry": "半導體業"
     },
     {
-      "code": "3653",
-      "name": "健策",
-      "close": 4720.0,
-      "change": -380.0,
-      "pct": -7.450980392156863,
-      "volume": 2401000.0,
-      "value": 11248365000.0,
+      "code": "0050",
+      "name": "元大台灣50",
+      "close": 87.05,
+      "change": 0.9,
+      "pct": 1.0446894950667442,
+      "volume": 154196126.0,
+      "value": 13507409789.0
+    },
+    {
+      "code": "2383",
+      "name": "台光電",
+      "close": 3660.0,
+      "change": 70.0,
+      "pct": 1.9498607242339834,
+      "volume": 3468850.0,
+      "value": 12719815710.0,
+      "industry": "電子零組件業"
+    },
+    {
+      "code": "2308",
+      "name": "台達電",
+      "close": 940.0,
+      "change": -15.0,
+      "pct": -1.5706806282722512,
+      "volume": 13109972.0,
+      "value": 12582178850.0,
       "industry": "電子零組件業"
     },
     {
       "code": "1802",
       "name": "台玻",
-      "close": 59.9,
-      "change": -4.7,
-      "pct": -7.275541795665635,
-      "volume": 185677000.0,
-      "value": 11108984300.0,
+      "close": 57.8,
+      "change": -2.1,
+      "pct": -3.505843071786311,
+      "volume": 207823304.0,
+      "value": 12402928439.0,
       "industry": "玻璃陶瓷"
-    },
-    {
-      "code": "7765",
-      "name": "中華資安",
-      "close": 416.0,
-      "change": -15.5,
-      "pct": -3.5921205098493627,
-      "volume": 24605000.0,
-      "value": 10898750000.0,
-      "industry": "數位雲端"
-    },
-    {
-      "code": "2408",
-      "name": "南亞科",
-      "close": 303.0,
-      "change": -22.0,
-      "pct": -6.769230769230769,
-      "volume": 31672000.0,
-      "value": 9578746500.0,
-      "industry": "半導體業"
     }
   ],
   "stocks": [
     {
       "code": "00406A",
       "name": "主動中信台灣收益",
-      "close": 6.05,
-      "change": -0.51,
-      "pct": -7.774390243902439,
-      "volume": 1336654000.0,
-      "value": 8168306730.0
+      "close": 6.09,
+      "change": 0.04,
+      "pct": 0.6611570247933884,
+      "volume": 564054895.0,
+      "value": 3469446862.0
     },
     {
       "code": "00685L",
       "name": "群益臺灣加權正2",
-      "close": 6.98,
-      "change": -1.03,
-      "pct": -12.85892634207241,
-      "volume": 949419000.0,
-      "value": 6765435250.0
+      "close": 7.17,
+      "change": 0.19,
+      "pct": 2.722063037249284,
+      "volume": 437918100.0,
+      "value": 3194607272.0
     },
     {
       "code": "00631L",
       "name": "元大台灣50正2",
-      "close": 21.6,
-      "change": -2.97,
-      "pct": -12.087912087912088,
-      "volume": 803082000.0,
-      "value": 17691949540.0
-    },
-    {
-      "code": "00981A",
-      "name": "主動統一台股增長",
-      "close": 19.65,
-      "change": -1.93,
-      "pct": -8.943466172381836,
-      "volume": 348638000.0,
-      "value": 6912954780.0
-    },
-    {
-      "code": "0050",
-      "name": "元大台灣50",
-      "close": 86.15,
-      "change": -4.95,
-      "pct": -5.433589462129527,
-      "volume": 338925000.0,
-      "value": 29306206550.0
-    },
-    {
-      "code": "00919",
-      "name": "群益台灣精選高息",
-      "close": 26.49,
-      "change": -0.82,
-      "pct": -3.0025631636763093,
-      "volume": 328782000.0,
-      "value": 8747665740.0
+      "close": 22.23,
+      "change": 0.63,
+      "pct": 2.9166666666666665,
+      "volume": 413911788.0,
+      "value": 9359167390.0
     },
     {
       "code": "00632R",
       "name": "元大台灣50反1",
-      "close": 11.99,
-      "change": 0.72,
-      "pct": 6.388642413487133,
-      "volume": 315970000.0,
-      "value": 3746897970.0
+      "close": 11.84,
+      "change": -0.15,
+      "pct": -1.2510425354462051,
+      "volume": 300716246.0,
+      "value": 3521694256.0
     },
     {
-      "code": "009816",
-      "name": "凱基台灣TOP50",
-      "close": 12.71,
-      "change": -0.71,
-      "pct": -5.290611028315945,
-      "volume": 279222000.0,
-      "value": 3569825750.0
-    },
-    {
-      "code": "00403A",
-      "name": "主動統一升級50",
-      "close": 7.37,
-      "change": -0.59,
-      "pct": -7.4120603015075375,
-      "volume": 252366000.0,
-      "value": 1869624500.0
+      "code": "00981A",
+      "name": "主動統一台股增長",
+      "close": 19.98,
+      "change": 0.33,
+      "pct": 1.679389312977099,
+      "volume": 223144555.0,
+      "value": 4498727621.0
     },
     {
       "code": "1802",
       "name": "台玻",
-      "close": 59.9,
-      "change": -4.7,
-      "pct": -7.275541795665635,
-      "volume": 185677000.0,
-      "value": 11108984300.0,
+      "close": 57.8,
+      "change": -2.1,
+      "pct": -3.505843071786311,
+      "volume": 207823304.0,
+      "value": 12402928439.0,
       "industry": "玻璃陶瓷"
     },
     {
-      "code": "00878",
-      "name": "國泰永續高股息",
-      "close": 27.5,
+      "code": "00919",
+      "name": "群益台灣精選高息",
+      "close": 26.5,
+      "change": 0.01,
+      "pct": 0.037750094375235944,
+      "volume": 193364897.0,
+      "value": 5123100608.0
+    },
+    {
+      "code": "009816",
+      "name": "凱基台灣TOP50",
+      "close": 12.84,
+      "change": 0.13,
+      "pct": 1.0228166797797011,
+      "volume": 154388855.0,
+      "value": 1992527712.0
+    },
+    {
+      "code": "0050",
+      "name": "元大台灣50",
+      "close": 87.05,
+      "change": 0.9,
+      "pct": 1.0446894950667442,
+      "volume": 154196126.0,
+      "value": 13507409789.0
+    },
+    {
+      "code": "00403A",
+      "name": "主動統一升級50",
+      "close": 7.44,
+      "change": 0.07,
+      "pct": 0.9497964721845319,
+      "volume": 125099730.0,
+      "value": 940157162.0
+    },
+    {
+      "code": "2409",
+      "name": "友達",
+      "close": 21.7,
       "change": -0.95,
-      "pct": -3.3391915641476277,
-      "volume": 110976000.0,
-      "value": 3068684790.0
+      "pct": -4.194260485651214,
+      "volume": 117243429.0,
+      "value": 2602368635.0,
+      "industry": "光電業"
     },
     {
       "code": "00991A",
       "name": "主動復華未來50",
-      "close": 11.09,
-      "change": -1.14,
-      "pct": -9.321340964840555,
-      "volume": 93983000.0,
-      "value": 1049323100.0
+      "close": 11.2,
+      "change": 0.11,
+      "pct": 0.9918845807033363,
+      "volume": 113375047.0,
+      "value": 1289606994.0
     },
     {
-      "code": "2891",
-      "name": "中信金",
-      "close": 57.0,
-      "change": -3.3,
-      "pct": -5.472636815920398,
-      "volume": 93300000.0,
-      "value": 5391592600.0,
+      "code": "2887",
+      "name": "台新新光金",
+      "close": 30.15,
+      "change": -0.7,
+      "pct": -2.2690437601296596,
+      "volume": 110057020.0,
+      "value": 3304574562.0,
       "industry": "金融保險"
     },
     {
-      "code": "00918",
-      "name": "大華優利高填息30",
-      "close": 28.6,
-      "change": -0.88,
-      "pct": -2.9850746268656714,
-      "volume": 84297000.0,
-      "value": 2422702210.0
+      "code": "2618",
+      "name": "長榮航",
+      "close": 44.85,
+      "change": 2.15,
+      "pct": 5.035128805620608,
+      "volume": 88603740.0,
+      "value": 3993800245.0,
+      "industry": "航運業"
     },
     {
-      "code": "0056",
-      "name": "元大高股息",
-      "close": 45.0,
-      "change": -1.84,
-      "pct": -3.9282664389410757,
-      "volume": 83947000.0,
-      "value": 3784437990.0
+      "code": "1303",
+      "name": "南亞",
+      "close": 201.5,
+      "change": -21.0,
+      "pct": -9.438202247191011,
+      "volume": 85602398.0,
+      "value": 18274091483.0,
+      "industry": "塑膠工業"
     }
   ],
-  "etf_count": 255,
+  "etf_count": 253,
   "etf_active": [
     {
       "code": "0050",
       "name": "元大台灣50",
-      "close": 86.15,
-      "change": -4.95,
-      "pct": -5.433589462129527,
-      "volume": 338925000.0,
-      "value": 29306206550.0,
+      "close": 87.05,
+      "change": 0.9,
+      "pct": 1.0446894950667442,
+      "volume": 154196126.0,
+      "value": 13507409789.0,
       "is_positive2": false,
       "is_inverse": false
     },
     {
       "code": "00631L",
       "name": "元大台灣50正2",
-      "close": 21.6,
-      "change": -2.97,
-      "pct": -12.087912087912088,
-      "volume": 803082000.0,
-      "value": 17691949540.0,
+      "close": 22.23,
+      "change": 0.63,
+      "pct": 2.9166666666666665,
+      "volume": 413911788.0,
+      "value": 9359167390.0,
       "is_positive2": true,
       "is_inverse": false
     },
     {
       "code": "00919",
       "name": "群益台灣精選高息",
-      "close": 26.49,
-      "change": -0.82,
-      "pct": -3.0025631636763093,
-      "volume": 328782000.0,
-      "value": 8747665740.0,
-      "is_positive2": false,
-      "is_inverse": false
-    },
-    {
-      "code": "00406A",
-      "name": "主動中信台灣收益",
-      "close": 6.05,
-      "change": -0.51,
-      "pct": -7.774390243902439,
-      "volume": 1336654000.0,
-      "value": 8168306730.0,
+      "close": 26.5,
+      "change": 0.01,
+      "pct": 0.037750094375235944,
+      "volume": 193364897.0,
+      "value": 5123100608.0,
       "is_positive2": false,
       "is_inverse": false
     },
     {
       "code": "00981A",
       "name": "主動統一台股增長",
-      "close": 19.65,
-      "change": -1.93,
-      "pct": -8.943466172381836,
-      "volume": 348638000.0,
-      "value": 6912954780.0,
-      "is_positive2": false,
-      "is_inverse": false
-    },
-    {
-      "code": "00685L",
-      "name": "群益臺灣加權正2",
-      "close": 6.98,
-      "change": -1.03,
-      "pct": -12.85892634207241,
-      "volume": 949419000.0,
-      "value": 6765435250.0,
-      "is_positive2": true,
-      "is_inverse": false
-    },
-    {
-      "code": "0056",
-      "name": "元大高股息",
-      "close": 45.0,
-      "change": -1.84,
-      "pct": -3.9282664389410757,
-      "volume": 83947000.0,
-      "value": 3784437990.0,
+      "close": 19.98,
+      "change": 0.33,
+      "pct": 1.679389312977099,
+      "volume": 223144555.0,
+      "value": 4498727621.0,
       "is_positive2": false,
       "is_inverse": false
     },
     {
       "code": "00632R",
       "name": "元大台灣50反1",
-      "close": 11.99,
-      "change": 0.72,
-      "pct": 6.388642413487133,
-      "volume": 315970000.0,
-      "value": 3746897970.0,
+      "close": 11.84,
+      "change": -0.15,
+      "pct": -1.2510425354462051,
+      "volume": 300716246.0,
+      "value": 3521694256.0,
       "is_positive2": false,
       "is_inverse": true
     },
     {
-      "code": "009816",
-      "name": "凱基台灣TOP50",
-      "close": 12.71,
-      "change": -0.71,
-      "pct": -5.290611028315945,
-      "volume": 279222000.0,
-      "value": 3569825750.0,
+      "code": "00406A",
+      "name": "主動中信台灣收益",
+      "close": 6.09,
+      "change": 0.04,
+      "pct": 0.6611570247933884,
+      "volume": 564054895.0,
+      "value": 3469446862.0,
       "is_positive2": false,
       "is_inverse": false
     },
     {
-      "code": "00878",
-      "name": "國泰永續高股息",
-      "close": 27.5,
-      "change": -0.95,
-      "pct": -3.3391915641476277,
-      "volume": 110976000.0,
-      "value": 3068684790.0,
+      "code": "00685L",
+      "name": "群益臺灣加權正2",
+      "close": 7.17,
+      "change": 0.19,
+      "pct": 2.722063037249284,
+      "volume": 437918100.0,
+      "value": 3194607272.0,
+      "is_positive2": true,
+      "is_inverse": false
+    },
+    {
+      "code": "0056",
+      "name": "元大高股息",
+      "close": 44.52,
+      "change": -0.48,
+      "pct": -1.0666666666666667,
+      "volume": 60399017.0,
+      "value": 2705864106.0,
+      "is_positive2": false,
+      "is_inverse": false
+    },
+    {
+      "code": "009816",
+      "name": "凱基台灣TOP50",
+      "close": 12.84,
+      "change": 0.13,
+      "pct": 1.0228166797797011,
+      "volume": 154388855.0,
+      "value": 1992527712.0,
+      "is_positive2": false,
+      "is_inverse": false
+    },
+    {
+      "code": "0052",
+      "name": "富邦科技",
+      "close": 50.35,
+      "change": 0.63,
+      "pct": 1.2670957361222848,
+      "volume": 37679377.0,
+      "value": 1908007413.0,
       "is_positive2": false,
       "is_inverse": false
     }
   ],
   "etf_gainers": [
     {
-      "code": "00664R",
-      "name": "國泰臺灣加權反1",
-      "close": 1.93,
-      "change": 0.12,
-      "pct": 6.629834254143646,
-      "volume": 46442000.0,
-      "value": 88427910.0,
-      "is_positive2": false,
-      "is_inverse": true
-    },
-    {
-      "code": "00632R",
-      "name": "元大台灣50反1",
-      "close": 11.99,
-      "change": 0.72,
-      "pct": 6.388642413487133,
-      "volume": 315970000.0,
-      "value": 3746897970.0,
-      "is_positive2": false,
-      "is_inverse": true
-    },
-    {
-      "code": "00676R",
-      "name": "富邦臺灣加權反1",
-      "close": 6.59,
-      "change": 0.38,
-      "pct": 6.119162640901772,
-      "volume": 14859000.0,
-      "value": 96865410.0,
-      "is_positive2": false,
-      "is_inverse": true
-    },
-    {
-      "code": "00686R",
-      "name": "群益臺灣加權反1",
-      "close": 1.18,
-      "change": 0.06,
-      "pct": 5.357142857142858,
-      "volume": 20342000.0,
-      "value": 23981030.0,
-      "is_positive2": false,
-      "is_inverse": true
-    },
-    {
-      "code": "00674R",
-      "name": "期元大S&amp;P黃金反1(原名：元大S&amp;P黃金反1)",
-      "close": 33.51,
-      "change": 1.28,
-      "pct": 3.9714551659944157,
-      "volume": 819000.0,
-      "value": 27428410.0,
-      "is_positive2": false,
-      "is_inverse": true
-    },
-    {
-      "code": "00671R",
-      "name": "富邦NASDAQ 反1",
-      "close": 2.75,
-      "change": 0.08,
-      "pct": 2.9962546816479403,
-      "volume": 7187000.0,
-      "value": 19696150.0,
-      "is_positive2": false,
-      "is_inverse": true
-    },
-    {
-      "code": "00673R",
-      "name": "期元大S&amp;P原油反1(原名：元大S&amp;P原油反1)",
-      "close": 11.67,
-      "change": 0.32,
-      "pct": 2.8193832599118944,
-      "volume": 38096000.0,
-      "value": 440383790.0,
-      "is_positive2": false,
-      "is_inverse": true
-    },
-    {
-      "code": "00641R",
-      "name": "富邦日本反1",
-      "close": 3.91,
-      "change": 0.1,
-      "pct": 2.6246719160104988,
-      "volume": 2699000.0,
-      "value": 10520120.0,
-      "is_positive2": false,
-      "is_inverse": true
-    },
-    {
-      "code": "00669R",
-      "name": "國泰美國道瓊反1",
-      "close": 5.73,
-      "change": 0.14,
-      "pct": 2.504472271914132,
-      "volume": 2144000.0,
-      "value": 12286590.0,
-      "is_positive2": false,
-      "is_inverse": true
-    },
-    {
-      "code": "00648R",
-      "name": "元大S&amp;P500反1",
-      "close": 4.31,
-      "change": 0.1,
-      "pct": 2.3752969121140146,
-      "volume": 1476000.0,
-      "value": 6364380.0,
-      "is_positive2": false,
-      "is_inverse": true
-    }
-  ],
-  "etf_losers": [
-    {
-      "code": "00675L",
-      "name": "FB臺灣加權正2",
-      "close": 181.25,
-      "change": -27.35,
-      "pct": -13.111217641418985,
-      "volume": 3475000.0,
-      "value": 644525700.0,
-      "is_positive2": true,
-      "is_inverse": false
-    },
-    {
-      "code": "00663L",
-      "name": "國泰臺灣加權正2",
-      "close": 60.45,
-      "change": -8.95,
-      "pct": -12.896253602305475,
-      "volume": 13169000.0,
-      "value": 813790650.0,
-      "is_positive2": true,
-      "is_inverse": false
-    },
-    {
-      "code": "00685L",
-      "name": "群益臺灣加權正2",
-      "close": 6.98,
-      "change": -1.03,
-      "pct": -12.85892634207241,
-      "volume": 949419000.0,
-      "value": 6765435250.0,
-      "is_positive2": true,
-      "is_inverse": false
-    },
-    {
-      "code": "00631L",
-      "name": "元大台灣50正2",
-      "close": 21.6,
-      "change": -2.97,
-      "pct": -12.087912087912088,
-      "volume": 803082000.0,
-      "value": 17691949540.0,
-      "is_positive2": true,
-      "is_inverse": false
-    },
-    {
-      "code": "00991A",
-      "name": "主動復華未來50",
-      "close": 11.09,
-      "change": -1.14,
-      "pct": -9.321340964840555,
-      "volume": 93983000.0,
-      "value": 1049323100.0,
+      "code": "00911",
+      "name": "兆豐洲際半導體",
+      "close": 42.05,
+      "change": 2.19,
+      "pct": 5.494229804315102,
+      "volume": 67829.0,
+      "value": 2856262.0,
       "is_positive2": false,
       "is_inverse": false
     },
     {
-      "code": "009828",
-      "name": "中信台日韓PCB",
-      "close": 6.26,
-      "change": -0.63,
-      "pct": -9.143686502177069,
-      "volume": 57534000.0,
-      "value": 362977650.0,
+      "code": "00830",
+      "name": "國泰費城半導體",
+      "close": 66.7,
+      "change": 3.15,
+      "pct": 4.956726986624704,
+      "volume": 14475085.0,
+      "value": 971770870.0,
       "is_positive2": false,
-      "is_inverse": false
-    },
-    {
-      "code": "00992A",
-      "name": "主動群益科技創新",
-      "close": 11.44,
-      "change": -1.14,
-      "pct": -9.062003179650238,
-      "volume": 70146000.0,
-      "value": 806410720.0,
-      "is_positive2": false,
-      "is_inverse": false
-    },
-    {
-      "code": "00987A",
-      "name": "主動台新優勢成長",
-      "close": 11.0,
-      "change": -1.09,
-      "pct": -9.015715467328372,
-      "volume": 2668000.0,
-      "value": 29459710.0,
-      "is_positive2": false,
-      "is_inverse": false
-    },
-    {
-      "code": "00981A",
-      "name": "主動統一台股增長",
-      "close": 19.65,
-      "change": -1.93,
-      "pct": -8.943466172381836,
-      "volume": 348638000.0,
-      "value": 6912954780.0,
-      "is_positive2": false,
-      "is_inverse": false
-    },
-    {
-      "code": "00418A",
-      "name": "主動復華台灣新星",
-      "close": 7.74,
-      "change": -0.76,
-      "pct": -8.941176470588236,
-      "volume": 21695000.0,
-      "value": 169129380.0,
-      "is_positive2": false,
-      "is_inverse": false
-    }
-  ],
-  "positive2_count": 21,
-  "positive2_rank": [
-    {
-      "code": "00683L",
-      "name": "期元大美元指正2(原名：元大美元指數正2)",
-      "close": 24.38,
-      "change": 0.46,
-      "pct": 1.9230769230769231,
-      "volume": 82000.0,
-      "value": 1996040.0,
-      "is_positive2": true,
-      "is_inverse": false
-    },
-    {
-      "code": "00680L",
-      "name": "元大美債20正2",
-      "close": 6.44,
-      "change": 0.12,
-      "pct": 1.8987341772151896,
-      "volume": 15856000.0,
-      "value": 101916730.0,
-      "is_positive2": true,
-      "is_inverse": false
-    },
-    {
-      "code": "00688L",
-      "name": "國泰20年美債正2",
-      "close": 6.42,
-      "change": 0.1,
-      "pct": 1.5822784810126582,
-      "volume": 5213000.0,
-      "value": 33402360.0,
-      "is_positive2": true,
-      "is_inverse": false
-    },
-    {
-      "code": "00852L",
-      "name": "國泰美國道瓊正2",
-      "close": 29.8,
-      "change": 0.0,
-      "pct": 0.0,
-      "volume": 43000.0,
-      "value": 1281800.0,
-      "is_positive2": true,
-      "is_inverse": false
-    },
-    {
-      "code": "00633L",
-      "name": "富邦上証正2",
-      "close": 38.44,
-      "change": -0.16,
-      "pct": -0.4145077720207255,
-      "volume": 1950000.0,
-      "value": 73697070.0,
-      "is_positive2": true,
-      "is_inverse": false
-    },
-    {
-      "code": "00655L",
-      "name": "國泰中國A50正2",
-      "close": 26.65,
-      "change": -0.13,
-      "pct": -0.48543689320388356,
-      "volume": 1874000.0,
-      "value": 49268780.0,
-      "is_positive2": true,
-      "is_inverse": false
-    },
-    {
-      "code": "00637L",
-      "name": "元大滬深300正2",
-      "close": 16.08,
-      "change": -0.09,
-      "pct": -0.5565862708719852,
-      "volume": 21401000.0,
-      "value": 338161930.0,
-      "is_positive2": true,
-      "is_inverse": false
-    },
-    {
-      "code": "00665L",
-      "name": "富邦恒生國企正2",
-      "close": 7.6,
-      "change": -0.05,
-      "pct": -0.6535947712418302,
-      "volume": 8222000.0,
-      "value": 61497500.0,
-      "is_positive2": true,
-      "is_inverse": false
-    },
-    {
-      "code": "00706L",
-      "name": "期元大S&amp;P日圓正2(原名：元大S&amp;P日圓正2)",
-      "close": 18.13,
-      "change": -0.14,
-      "pct": -0.7662835249042147,
-      "volume": 1399000.0,
-      "value": 25367570.0,
-      "is_positive2": true,
-      "is_inverse": false
-    },
-    {
-      "code": "00753L",
-      "name": "中信中國50正2",
-      "close": 6.95,
-      "change": -0.1,
-      "pct": -1.4184397163120568,
-      "volume": 10070000.0,
-      "value": 69046070.0,
-      "is_positive2": true,
-      "is_inverse": false
-    },
-    {
-      "code": "00650L",
-      "name": "復華香港正2",
-      "close": 13.36,
-      "change": -0.23,
-      "pct": -1.692420897718911,
-      "volume": 3576000.0,
-      "value": 46991590.0,
-      "is_positive2": true,
-      "is_inverse": false
-    },
-    {
-      "code": "00653L",
-      "name": "富邦印度正2",
-      "close": 51.7,
-      "change": -0.9,
-      "pct": -1.7110266159695817,
-      "volume": 75000.0,
-      "value": 3862100.0,
-      "is_positive2": true,
-      "is_inverse": false
-    },
-    {
-      "code": "00715L",
-      "name": "期街口布蘭特正2",
-      "close": 57.5,
-      "change": -2.85,
-      "pct": -4.722452361226181,
-      "volume": 2212000.0,
-      "value": 129277800.0,
-      "is_positive2": true,
-      "is_inverse": false
-    },
-    {
-      "code": "00647L",
-      "name": "元大S&amp;P500正2",
-      "close": 116.75,
-      "change": -6.4,
-      "pct": -5.196914332115306,
-      "volume": 78000.0,
-      "value": 9100450.0,
-      "is_positive2": true,
-      "is_inverse": false
-    },
-    {
-      "code": "00640L",
-      "name": "富邦日本正2",
-      "close": 91.7,
-      "change": -5.25,
-      "pct": -5.415162454873646,
-      "volume": 32000.0,
-      "value": 2946500.0,
-      "is_positive2": true,
       "is_inverse": false
     },
     {
       "code": "00670L",
       "name": "富邦NASDAQ正2",
-      "close": 146.0,
-      "change": -9.25,
-      "pct": -5.958132045088567,
-      "volume": 922000.0,
-      "value": 134525250.0,
+      "close": 152.45,
+      "change": 6.45,
+      "pct": 4.417808219178082,
+      "volume": 506635.0,
+      "value": 77488648.0,
+      "is_positive2": true,
+      "is_inverse": false
+    },
+    {
+      "code": "00757",
+      "name": "統一FANG+",
+      "close": 129.65,
+      "change": 4.7,
+      "pct": 3.7615046018407363,
+      "volume": 2549325.0,
+      "value": 330738616.0,
+      "is_positive2": false,
+      "is_inverse": false
+    },
+    {
+      "code": "00876",
+      "name": "元大全球5G(原名:元大未來關鍵科技)",
+      "close": 69.0,
+      "change": 2.5,
+      "pct": 3.7593984962406015,
+      "volume": 555184.0,
+      "value": 38264553.0,
+      "is_positive2": false,
+      "is_inverse": false
+    },
+    {
+      "code": "00851",
+      "name": "台新全球AI",
+      "close": 61.55,
+      "change": 2.15,
+      "pct": 3.61952861952862,
+      "volume": 174781.0,
+      "value": 10736947.0,
+      "is_positive2": false,
+      "is_inverse": false
+    },
+    {
+      "code": "009818",
+      "name": "華南永昌NASDAQxT",
+      "close": 17.8,
+      "change": 0.62,
+      "pct": 3.608847497089639,
+      "volume": 110490.0,
+      "value": 1956592.0,
+      "is_positive2": false,
+      "is_inverse": false
+    },
+    {
+      "code": "00762",
+      "name": "元大全球AI",
+      "close": 91.8,
+      "change": 3.1,
+      "pct": 3.494926719278467,
+      "volume": 121964.0,
+      "value": 11212590.0,
+      "is_positive2": false,
+      "is_inverse": false
+    },
+    {
+      "code": "00708L",
+      "name": "期元大S&amp;P黃金正2(原名：元大S&amp;P黃金正2)",
+      "close": 55.4,
+      "change": 1.7,
+      "pct": 3.165735567970205,
+      "volume": 1966277.0,
+      "value": 109782772.0,
+      "is_positive2": true,
+      "is_inverse": false
+    },
+    {
+      "code": "009819",
+      "name": "中信數據及電力",
+      "close": 8.82,
+      "change": 0.27,
+      "pct": 3.1578947368421053,
+      "volume": 1330698.0,
+      "value": 11741985.0,
+      "is_positive2": false,
+      "is_inverse": false
+    }
+  ],
+  "etf_losers": [
+    {
+      "code": "00715L",
+      "name": "期街口布蘭特正2",
+      "close": 55.1,
+      "change": -2.4,
+      "pct": -4.173913043478261,
+      "volume": 3212239.0,
+      "value": 175096138.0,
+      "is_positive2": true,
+      "is_inverse": false
+    },
+    {
+      "code": "00882",
+      "name": "中信中國高股息",
+      "close": 14.91,
+      "change": -0.34,
+      "pct": -2.2295081967213117,
+      "volume": 12972132.0,
+      "value": 196869569.0,
+      "is_positive2": false,
+      "is_inverse": false
+    },
+    {
+      "code": "00671R",
+      "name": "富邦NASDAQ 反1",
+      "close": 2.69,
+      "change": -0.06,
+      "pct": -2.1818181818181817,
+      "volume": 6736880.0,
+      "value": 18012924.0,
+      "is_positive2": false,
+      "is_inverse": true
+    },
+    {
+      "code": "00642U",
+      "name": "期元大S&amp;P石油(原名：元大S&amp;P石油)",
+      "close": 27.96,
+      "change": -0.61,
+      "pct": -2.135106755337767,
+      "volume": 1361846.0,
+      "value": 37887184.0,
+      "is_positive2": false,
+      "is_inverse": false
+    },
+    {
+      "code": "00674R",
+      "name": "期元大S&amp;P黃金反1(原名：元大S&amp;P黃金反1)",
+      "close": 32.97,
+      "change": -0.54,
+      "pct": -1.611459265890779,
+      "volume": 492926.0,
+      "value": 16205553.0,
+      "is_positive2": false,
+      "is_inverse": true
+    },
+    {
+      "code": "00664R",
+      "name": "國泰臺灣加權反1",
+      "close": 1.9,
+      "change": -0.03,
+      "pct": -1.5544041450777202,
+      "volume": 50468117.0,
+      "value": 94934383.0,
+      "is_positive2": false,
+      "is_inverse": true
+    },
+    {
+      "code": "00909",
+      "name": "國泰全球數位支付服務ETF基金",
+      "close": 27.74,
+      "change": -0.37,
+      "pct": -1.3162575595873356,
+      "volume": 1111728.0,
+      "value": 30916590.0,
+      "is_positive2": false,
+      "is_inverse": false
+    },
+    {
+      "code": "00632R",
+      "name": "元大台灣50反1",
+      "close": 11.84,
+      "change": -0.15,
+      "pct": -1.2510425354462051,
+      "volume": 300716246.0,
+      "value": 3521694256.0,
+      "is_positive2": false,
+      "is_inverse": true
+    },
+    {
+      "code": "0051",
+      "name": "元大中型100",
+      "close": 108.8,
+      "change": -1.35,
+      "pct": -1.2256014525646846,
+      "volume": 125754.0,
+      "value": 13809822.0,
+      "is_positive2": false,
+      "is_inverse": false
+    },
+    {
+      "code": "00676R",
+      "name": "富邦臺灣加權反1",
+      "close": 6.51,
+      "change": -0.08,
+      "pct": -1.2139605462822458,
+      "volume": 13965847.0,
+      "value": 89868001.0,
+      "is_positive2": false,
+      "is_inverse": true
+    }
+  ],
+  "positive2_count": 21,
+  "positive2_rank": [
+    {
+      "code": "00670L",
+      "name": "富邦NASDAQ正2",
+      "close": 152.45,
+      "change": 6.45,
+      "pct": 4.417808219178082,
+      "volume": 506635.0,
+      "value": 77488648.0,
       "is_positive2": true,
       "is_inverse": false
     },
     {
       "code": "00708L",
       "name": "期元大S&amp;P黃金正2(原名：元大S&amp;P黃金正2)",
-      "close": 53.7,
-      "change": -4.5,
-      "pct": -7.731958762886598,
-      "volume": 4358000.0,
-      "value": 235106000.0,
+      "close": 55.4,
+      "change": 1.7,
+      "pct": 3.165735567970205,
+      "volume": 1966277.0,
+      "value": 109782772.0,
       "is_positive2": true,
       "is_inverse": false
     },
     {
       "code": "00631L",
       "name": "元大台灣50正2",
-      "close": 21.6,
-      "change": -2.97,
-      "pct": -12.087912087912088,
-      "volume": 803082000.0,
-      "value": 17691949540.0,
-      "is_positive2": true,
-      "is_inverse": false
-    },
-    {
-      "code": "00685L",
-      "name": "群益臺灣加權正2",
-      "close": 6.98,
-      "change": -1.03,
-      "pct": -12.85892634207241,
-      "volume": 949419000.0,
-      "value": 6765435250.0,
-      "is_positive2": true,
-      "is_inverse": false
-    },
-    {
-      "code": "00663L",
-      "name": "國泰臺灣加權正2",
-      "close": 60.45,
-      "change": -8.95,
-      "pct": -12.896253602305475,
-      "volume": 13169000.0,
-      "value": 813790650.0,
+      "close": 22.23,
+      "change": 0.63,
+      "pct": 2.9166666666666665,
+      "volume": 413911788.0,
+      "value": 9359167390.0,
       "is_positive2": true,
       "is_inverse": false
     },
     {
       "code": "00675L",
       "name": "FB臺灣加權正2",
-      "close": 181.25,
-      "change": -27.35,
-      "pct": -13.111217641418985,
-      "volume": 3475000.0,
-      "value": 644525700.0,
+      "close": 186.35,
+      "change": 5.1,
+      "pct": 2.8137931034482757,
+      "volume": 2011645.0,
+      "value": 382523435.0,
+      "is_positive2": true,
+      "is_inverse": false
+    },
+    {
+      "code": "00663L",
+      "name": "國泰臺灣加權正2",
+      "close": 62.1,
+      "change": 1.65,
+      "pct": 2.7295285359801484,
+      "volume": 8651091.0,
+      "value": 548927640.0,
+      "is_positive2": true,
+      "is_inverse": false
+    },
+    {
+      "code": "00685L",
+      "name": "群益臺灣加權正2",
+      "close": 7.17,
+      "change": 0.19,
+      "pct": 2.722063037249284,
+      "volume": 437918100.0,
+      "value": 3194607272.0,
+      "is_positive2": true,
+      "is_inverse": false
+    },
+    {
+      "code": "00647L",
+      "name": "元大S&amp;P500正2",
+      "close": 119.15,
+      "change": 2.4,
+      "pct": 2.0556745182012848,
+      "volume": 26687.0,
+      "value": 3188665.0,
+      "is_positive2": true,
+      "is_inverse": false
+    },
+    {
+      "code": "00653L",
+      "name": "富邦印度正2",
+      "close": 52.6,
+      "change": 0.9,
+      "pct": 1.7408123791102514,
+      "volume": 77983.0,
+      "value": 4138312.0,
+      "is_positive2": true,
+      "is_inverse": false
+    },
+    {
+      "code": "00753L",
+      "name": "中信中國50正2",
+      "close": 7.05,
+      "change": 0.1,
+      "pct": 1.4388489208633095,
+      "volume": 5037143.0,
+      "value": 35737539.0,
+      "is_positive2": true,
+      "is_inverse": false
+    },
+    {
+      "code": "00640L",
+      "name": "富邦日本正2",
+      "close": 92.95,
+      "change": 1.25,
+      "pct": 1.3631406761177753,
+      "volume": 8715.0,
+      "value": 811449.0,
+      "is_positive2": true,
+      "is_inverse": false
+    },
+    {
+      "code": "00665L",
+      "name": "富邦恒生國企正2",
+      "close": 7.68,
+      "change": 0.08,
+      "pct": 1.0526315789473686,
+      "volume": 5446706.0,
+      "value": 41876069.0,
+      "is_positive2": true,
+      "is_inverse": false
+    },
+    {
+      "code": "00852L",
+      "name": "國泰美國道瓊正2",
+      "close": 30.08,
+      "change": 0.28,
+      "pct": 0.9395973154362417,
+      "volume": 12087.0,
+      "value": 363519.0,
+      "is_positive2": true,
+      "is_inverse": false
+    },
+    {
+      "code": "00650L",
+      "name": "復華香港正2",
+      "close": 13.44,
+      "change": 0.08,
+      "pct": 0.5988023952095809,
+      "volume": 986699.0,
+      "value": 13280079.0,
+      "is_positive2": true,
+      "is_inverse": false
+    },
+    {
+      "code": "00706L",
+      "name": "期元大S&amp;P日圓正2(原名：元大S&amp;P日圓正2)",
+      "close": 18.19,
+      "change": 0.06,
+      "pct": 0.33094318808604517,
+      "volume": 976008.0,
+      "value": 17750817.0,
+      "is_positive2": true,
+      "is_inverse": false
+    },
+    {
+      "code": "00637L",
+      "name": "元大滬深300正2",
+      "close": 16.11,
+      "change": 0.03,
+      "pct": 0.1865671641791045,
+      "volume": 9859062.0,
+      "value": 159225018.0,
+      "is_positive2": true,
+      "is_inverse": false
+    },
+    {
+      "code": "00633L",
+      "name": "富邦上証正2",
+      "close": 38.5,
+      "change": 0.06,
+      "pct": 0.15608740894901144,
+      "volume": 614651.0,
+      "value": 23762711.0,
+      "is_positive2": true,
+      "is_inverse": false
+    },
+    {
+      "code": "00655L",
+      "name": "國泰中國A50正2",
+      "close": 26.68,
+      "change": 0.03,
+      "pct": 0.1125703564727955,
+      "volume": 770110.0,
+      "value": 20600602.0,
+      "is_positive2": true,
+      "is_inverse": false
+    },
+    {
+      "code": "00680L",
+      "name": "元大美債20正2",
+      "close": 6.43,
+      "change": -0.01,
+      "pct": -0.15527950310559008,
+      "volume": 4063601.0,
+      "value": 26001614.0,
+      "is_positive2": true,
+      "is_inverse": false
+    },
+    {
+      "code": "00688L",
+      "name": "國泰20年美債正2",
+      "close": 6.41,
+      "change": -0.01,
+      "pct": -0.1557632398753894,
+      "volume": 2305263.0,
+      "value": 14735903.0,
+      "is_positive2": true,
+      "is_inverse": false
+    },
+    {
+      "code": "00683L",
+      "name": "期元大美元指正2(原名：元大美元指數正2)",
+      "close": 24.28,
+      "change": -0.1,
+      "pct": -0.41017227235438886,
+      "volume": 31200.0,
+      "value": 757690.0,
+      "is_positive2": true,
+      "is_inverse": false
+    },
+    {
+      "code": "00715L",
+      "name": "期街口布蘭特正2",
+      "close": 55.1,
+      "change": -2.4,
+      "pct": -4.173913043478261,
+      "volume": 3212239.0,
+      "value": 175096138.0,
       "is_positive2": true,
       "is_inverse": false
     }
@@ -1100,325 +1112,353 @@
     {
       "code": "00631L",
       "name": "元大台灣50正2",
-      "close": 21.6,
-      "change": -2.97,
-      "pct": -12.087912087912088,
-      "volume": 803082000.0,
-      "value": 17691949540.0,
+      "close": 22.23,
+      "change": 0.63,
+      "pct": 2.9166666666666665,
+      "volume": 413911788.0,
+      "value": 9359167390.0,
       "is_positive2": true,
       "is_inverse": false
     },
     {
       "code": "00685L",
       "name": "群益臺灣加權正2",
-      "close": 6.98,
-      "change": -1.03,
-      "pct": -12.85892634207241,
-      "volume": 949419000.0,
-      "value": 6765435250.0,
+      "close": 7.17,
+      "change": 0.19,
+      "pct": 2.722063037249284,
+      "volume": 437918100.0,
+      "value": 3194607272.0,
       "is_positive2": true,
       "is_inverse": false
     },
     {
       "code": "00663L",
       "name": "國泰臺灣加權正2",
-      "close": 60.45,
-      "change": -8.95,
-      "pct": -12.896253602305475,
-      "volume": 13169000.0,
-      "value": 813790650.0,
+      "close": 62.1,
+      "change": 1.65,
+      "pct": 2.7295285359801484,
+      "volume": 8651091.0,
+      "value": 548927640.0,
       "is_positive2": true,
       "is_inverse": false
     },
     {
       "code": "00675L",
       "name": "FB臺灣加權正2",
-      "close": 181.25,
-      "change": -27.35,
-      "pct": -13.111217641418985,
-      "volume": 3475000.0,
-      "value": 644525700.0,
-      "is_positive2": true,
-      "is_inverse": false
-    },
-    {
-      "code": "00637L",
-      "name": "元大滬深300正2",
-      "close": 16.08,
-      "change": -0.09,
-      "pct": -0.5565862708719852,
-      "volume": 21401000.0,
-      "value": 338161930.0,
-      "is_positive2": true,
-      "is_inverse": false
-    },
-    {
-      "code": "00708L",
-      "name": "期元大S&amp;P黃金正2(原名：元大S&amp;P黃金正2)",
-      "close": 53.7,
-      "change": -4.5,
-      "pct": -7.731958762886598,
-      "volume": 4358000.0,
-      "value": 235106000.0,
-      "is_positive2": true,
-      "is_inverse": false
-    },
-    {
-      "code": "00670L",
-      "name": "富邦NASDAQ正2",
-      "close": 146.0,
-      "change": -9.25,
-      "pct": -5.958132045088567,
-      "volume": 922000.0,
-      "value": 134525250.0,
+      "close": 186.35,
+      "change": 5.1,
+      "pct": 2.8137931034482757,
+      "volume": 2011645.0,
+      "value": 382523435.0,
       "is_positive2": true,
       "is_inverse": false
     },
     {
       "code": "00715L",
       "name": "期街口布蘭特正2",
-      "close": 57.5,
-      "change": -2.85,
-      "pct": -4.722452361226181,
-      "volume": 2212000.0,
-      "value": 129277800.0,
+      "close": 55.1,
+      "change": -2.4,
+      "pct": -4.173913043478261,
+      "volume": 3212239.0,
+      "value": 175096138.0,
       "is_positive2": true,
       "is_inverse": false
     },
     {
-      "code": "00680L",
-      "name": "元大美債20正2",
-      "close": 6.44,
-      "change": 0.12,
-      "pct": 1.8987341772151896,
-      "volume": 15856000.0,
-      "value": 101916730.0,
+      "code": "00637L",
+      "name": "元大滬深300正2",
+      "close": 16.11,
+      "change": 0.03,
+      "pct": 0.1865671641791045,
+      "volume": 9859062.0,
+      "value": 159225018.0,
       "is_positive2": true,
       "is_inverse": false
     },
     {
-      "code": "00633L",
-      "name": "富邦上証正2",
-      "close": 38.44,
-      "change": -0.16,
-      "pct": -0.4145077720207255,
-      "volume": 1950000.0,
-      "value": 73697070.0,
+      "code": "00708L",
+      "name": "期元大S&amp;P黃金正2(原名：元大S&amp;P黃金正2)",
+      "close": 55.4,
+      "change": 1.7,
+      "pct": 3.165735567970205,
+      "volume": 1966277.0,
+      "value": 109782772.0,
+      "is_positive2": true,
+      "is_inverse": false
+    },
+    {
+      "code": "00670L",
+      "name": "富邦NASDAQ正2",
+      "close": 152.45,
+      "change": 6.45,
+      "pct": 4.417808219178082,
+      "volume": 506635.0,
+      "value": 77488648.0,
+      "is_positive2": true,
+      "is_inverse": false
+    },
+    {
+      "code": "00665L",
+      "name": "富邦恒生國企正2",
+      "close": 7.68,
+      "change": 0.08,
+      "pct": 1.0526315789473686,
+      "volume": 5446706.0,
+      "value": 41876069.0,
+      "is_positive2": true,
+      "is_inverse": false
+    },
+    {
+      "code": "00753L",
+      "name": "中信中國50正2",
+      "close": 7.05,
+      "change": 0.1,
+      "pct": 1.4388489208633095,
+      "volume": 5037143.0,
+      "value": 35737539.0,
       "is_positive2": true,
       "is_inverse": false
     }
   ],
   "sectors_up": [
     {
-      "name": "食品類指數",
-      "pct": -0.8,
-      "close": 1904.67
+      "name": "資訊服務類指數",
+      "pct": 5.64,
+      "close": 262.32
     },
     {
-      "name": "居家生活類指數",
-      "pct": -0.85,
-      "close": 96.42
+      "name": "數位雲端類指數",
+      "pct": 2.7,
+      "close": 36.89
     },
     {
-      "name": "汽車類指數",
-      "pct": -1.07,
-      "close": 269.05
+      "name": "通信網路類指數",
+      "pct": 2.54,
+      "close": 229.38
     },
     {
-      "name": "紡織纖維類指數",
-      "pct": -1.62,
-      "close": 471.59
+      "name": "航運類指數",
+      "pct": 1.92,
+      "close": 204.59
     },
     {
-      "name": "造紙類指數",
-      "pct": -2.09,
-      "close": 224.64
+      "name": "半導體類指數",
+      "pct": 1.4,
+      "close": 1267.08
     },
     {
-      "name": "觀光餐旅類指數",
-      "pct": -2.1,
-      "close": 91.79
+      "name": "電子工業類指數",
+      "pct": 1.0,
+      "close": 2290.84
     },
     {
-      "name": "生技醫療類指數",
-      "pct": -2.27,
-      "close": 88.49
+      "name": "機電類指數",
+      "pct": 0.98,
+      "close": 12599.31
     },
     {
-      "name": "橡膠類指數",
-      "pct": -2.27,
-      "close": 168.16
+      "name": "電子通路類指數",
+      "pct": 0.47,
+      "close": 285.59
     }
   ],
   "sectors_down": [
     {
       "name": "塑膠類指數",
-      "pct": -8.89,
-      "close": 354.57
-    },
-    {
-      "name": "電子零組件類指數",
-      "pct": -8.88,
-      "close": 562.87
-    },
-    {
-      "name": "光電類指數",
-      "pct": -7.64,
-      "close": 51.52
-    },
-    {
-      "name": "玻璃陶瓷類指數",
-      "pct": -7.13,
-      "close": 138.43
+      "pct": -6.75,
+      "close": 330.62
     },
     {
       "name": "油電燃氣類指數",
-      "pct": -6.67,
-      "close": 103.78
+      "pct": -4.94,
+      "close": 98.65
     },
     {
       "name": "塑膠化工類指數",
-      "pct": -6.58,
-      "close": 1039.66
+      "pct": -4.85,
+      "close": 989.24
     },
     {
-      "name": "電子工業類指數",
-      "pct": -5.74,
-      "close": 2268.16
+      "name": "居家生活類指數",
+      "pct": -3.76,
+      "close": 92.79
     },
     {
-      "name": "機電類指數",
-      "pct": -5.73,
-      "close": 12477.4
+      "name": "玻璃陶瓷類指數",
+      "pct": -3.4,
+      "close": 133.73
+    },
+    {
+      "name": "生技醫療類指數",
+      "pct": -2.7,
+      "close": 86.1
+    },
+    {
+      "name": "化學生技醫療類指數",
+      "pct": -2.4,
+      "close": 143.85
+    },
+    {
+      "name": "化學類指數",
+      "pct": -1.56,
+      "close": 144.92
     }
   ],
-  "margin": {},
+  "margin": {
+    "financing_lots": {
+      "buy": 220712.0,
+      "sell": 241261.0,
+      "redeem": 8036.0,
+      "prev_balance": 8497174.0,
+      "today_balance": 8468589.0,
+      "change": -28585.0,
+      "change_pct": -0.3364059627353753
+    },
+    "short_lots": {
+      "buy": 14451.0,
+      "sell": 29971.0,
+      "redeem": 3287.0,
+      "prev_balance": 203135.0,
+      "today_balance": 215368.0,
+      "change": 12233.0,
+      "change_pct": 6.022103527210968
+    },
+    "financing_amount_thousand": {
+      "buy": 11105106.0,
+      "sell": 14771463.0,
+      "redeem": 503722.0,
+      "prev_balance": 423824097.0,
+      "today_balance": 419654018.0,
+      "change": -4170079.0,
+      "change_pct": -0.9839173915587909
+    }
+  },
   "institutional": {
-    "date": "2026-12-11",
+    "date": "2026-12-14",
     "unit": "張",
     "foreign": {
       "buy": [
         {
-          "code": "2618",
-          "name": "長榮航",
-          "net_shares": 19781446,
-          "net_lots": 19781.4
-        },
-        {
-          "code": "00662",
-          "name": "富邦NASDAQ",
-          "net_shares": 16609949,
-          "net_lots": 16609.9
-        },
-        {
-          "code": "00712",
-          "name": "復華富時不動產",
-          "net_shares": 16490000,
-          "net_lots": 16490.0
-        },
-        {
-          "code": "6505",
-          "name": "台塑化",
-          "net_shares": 9012430,
-          "net_lots": 9012.4
-        },
-        {
-          "code": "1301",
-          "name": "台塑",
-          "net_shares": 8186122,
-          "net_lots": 8186.1
-        },
-        {
-          "code": "00935",
-          "name": "野村臺灣新科技50",
-          "net_shares": 7979162,
-          "net_lots": 7979.2
-        },
-        {
-          "code": "009816",
-          "name": "凱基台灣TOP50",
-          "net_shares": 5297317,
-          "net_lots": 5297.3
-        },
-        {
-          "code": "2355",
-          "name": "敬鵬",
-          "net_shares": 5284081,
-          "net_lots": 5284.1
-        },
-        {
-          "code": "00632R",
-          "name": "元大台灣50反1",
-          "net_shares": 4839000,
-          "net_lots": 4839.0
-        },
-        {
-          "code": "00882",
-          "name": "中信中國高股息",
-          "net_shares": 4635000,
-          "net_lots": 4635.0
-        }
-      ],
-      "sell": [
-        {
           "code": "00406A",
           "name": "主動中信台灣收益",
-          "net_shares": -206746040,
-          "net_lots": -206746.0
+          "net_shares": 69674545,
+          "net_lots": 69674.5
         },
         {
-          "code": "0050",
-          "name": "元大台灣50",
-          "net_shares": -149786375,
-          "net_lots": -149786.4
-        },
-        {
-          "code": "00403A",
-          "name": "主動統一升級50",
-          "net_shares": -136145171,
-          "net_lots": -136145.2
-        },
-        {
-          "code": "00981A",
-          "name": "主動統一台股增長",
-          "net_shares": -107283852,
-          "net_lots": -107283.9
-        },
-        {
-          "code": "00991A",
-          "name": "主動復華未來50",
-          "net_shares": -37846529,
-          "net_lots": -37846.5
-        },
-        {
-          "code": "00919",
-          "name": "群益台灣精選高息",
-          "net_shares": -31817229,
-          "net_lots": -31817.2
-        },
-        {
-          "code": "009828",
-          "name": "中信台日韓PCB",
-          "net_shares": -31741900,
-          "net_lots": -31741.9
+          "code": "00631L",
+          "name": "元大台灣50正2",
+          "net_shares": 28307353,
+          "net_lots": 28307.4
         },
         {
           "code": "00992A",
           "name": "主動群益科技創新",
-          "net_shares": -26623000,
-          "net_lots": -26623.0
+          "net_shares": 16021000,
+          "net_lots": 16021.0
         },
+        {
+          "code": "6505",
+          "name": "台塑化",
+          "net_shares": 13484303,
+          "net_lots": 13484.3
+        },
+        {
+          "code": "00403A",
+          "name": "主動統一升級50",
+          "net_shares": 11986037,
+          "net_lots": 11986.0
+        },
+        {
+          "code": "0052",
+          "name": "富邦科技",
+          "net_shares": 10442170,
+          "net_lots": 10442.2
+        },
+        {
+          "code": "00685L",
+          "name": "群益臺灣加權正2",
+          "net_shares": 10022286,
+          "net_lots": 10022.3
+        },
+        {
+          "code": "2409",
+          "name": "友達",
+          "net_shares": 8371790,
+          "net_lots": 8371.8
+        },
+        {
+          "code": "00881",
+          "name": "國泰台灣科技龍頭",
+          "net_shares": 8288340,
+          "net_lots": 8288.3
+        },
+        {
+          "code": "4958",
+          "name": "臻鼎-KY",
+          "net_shares": 8273750,
+          "net_lots": 8273.8
+        }
+      ],
+      "sell": [
         {
           "code": "2887",
           "name": "台新新光金",
-          "net_shares": -26543966,
-          "net_lots": -26544.0
+          "net_shares": -35048200,
+          "net_lots": -35048.2
         },
         {
-          "code": "00400A",
-          "name": "主動國泰動能高息",
-          "net_shares": -23395400,
-          "net_lots": -23395.4
+          "code": "00919",
+          "name": "群益台灣精選高息",
+          "net_shares": -29648995,
+          "net_lots": -29649.0
+        },
+        {
+          "code": "1802",
+          "name": "台玻",
+          "net_shares": -24368817,
+          "net_lots": -24368.8
+        },
+        {
+          "code": "2313",
+          "name": "華通",
+          "net_shares": -12215101,
+          "net_lots": -12215.1
+        },
+        {
+          "code": "2884",
+          "name": "玉山金",
+          "net_shares": -10576896,
+          "net_lots": -10576.9
+        },
+        {
+          "code": "00991A",
+          "name": "主動復華未來50",
+          "net_shares": -10078000,
+          "net_lots": -10078.0
+        },
+        {
+          "code": "00981A",
+          "name": "主動統一台股增長",
+          "net_shares": -8003545,
+          "net_lots": -8003.5
+        },
+        {
+          "code": "2891",
+          "name": "中信金",
+          "net_shares": -6489033,
+          "net_lots": -6489.0
+        },
+        {
+          "code": "2886",
+          "name": "兆豐金",
+          "net_shares": -5780060,
+          "net_lots": -5780.1
+        },
+        {
+          "code": "2883",
+          "name": "凱基金",
+          "net_shares": -5232566,
+          "net_lots": -5232.6
         }
       ]
     },
@@ -1427,312 +1467,312 @@
         {
           "code": "2887",
           "name": "台新新光金",
-          "net_shares": 17705000,
-          "net_lots": 17705.0
+          "net_shares": 28738000,
+          "net_lots": 28738.0
+        },
+        {
+          "code": "2610",
+          "name": "華航",
+          "net_shares": 16530000,
+          "net_lots": 16530.0
+        },
+        {
+          "code": "0050",
+          "name": "元大台灣50",
+          "net_shares": 6770000,
+          "net_lots": 6770.0
         },
         {
           "code": "2890",
           "name": "永豐金",
-          "net_shares": 9276000,
-          "net_lots": 9276.0
+          "net_shares": 6161694,
+          "net_lots": 6161.7
         },
         {
           "code": "2883",
           "name": "凱基金",
-          "net_shares": 7566000,
-          "net_lots": 7566.0
+          "net_shares": 4525000,
+          "net_lots": 4525.0
+        },
+        {
+          "code": "2891",
+          "name": "中信金",
+          "net_shares": 3514000,
+          "net_lots": 3514.0
         },
         {
           "code": "2881",
           "name": "富邦金",
-          "net_shares": 5583000,
-          "net_lots": 5583.0
-        },
-        {
-          "code": "2313",
-          "name": "華通",
-          "net_shares": 4272000,
-          "net_lots": 4272.0
+          "net_shares": 3365000,
+          "net_lots": 3365.0
         },
         {
           "code": "2886",
           "name": "兆豐金",
-          "net_shares": 2854000,
-          "net_lots": 2854.0
+          "net_shares": 3154000,
+          "net_lots": 3154.0
         },
         {
-          "code": "2316",
-          "name": "楠梓電",
-          "net_shares": 2330000,
-          "net_lots": 2330.0
+          "code": "2882",
+          "name": "國泰金",
+          "net_shares": 3129000,
+          "net_lots": 3129.0
         },
         {
-          "code": "4938",
-          "name": "和碩",
-          "net_shares": 2095000,
-          "net_lots": 2095.0
-        },
-        {
-          "code": "5871",
-          "name": "中租-KY",
-          "net_shares": 1982000,
-          "net_lots": 1982.0
-        },
-        {
-          "code": "2892",
-          "name": "第一金",
-          "net_shares": 1887000,
-          "net_lots": 1887.0
+          "code": "6285",
+          "name": "啟碁",
+          "net_shares": 2754000,
+          "net_lots": 2754.0
         }
       ],
       "sell": [
         {
           "code": "2618",
           "name": "長榮航",
-          "net_shares": -17381000,
-          "net_lots": -17381.0
-        },
-        {
-          "code": "1301",
-          "name": "台塑",
-          "net_shares": -15024000,
-          "net_lots": -15024.0
+          "net_shares": -14217000,
+          "net_lots": -14217.0
         },
         {
           "code": "6505",
           "name": "台塑化",
-          "net_shares": -13573000,
-          "net_lots": -13573.0
+          "net_shares": -10000000,
+          "net_lots": -10000.0
         },
         {
-          "code": "2891",
-          "name": "中信金",
-          "net_shares": -9127000,
-          "net_lots": -9127.0
-        },
-        {
-          "code": "1605",
-          "name": "華新",
-          "net_shares": -7189000,
-          "net_lots": -7189.0
-        },
-        {
-          "code": "2610",
-          "name": "華航",
-          "net_shares": -7007000,
-          "net_lots": -7007.0
-        },
-        {
-          "code": "00935",
-          "name": "野村臺灣新科技50",
-          "net_shares": -6902000,
-          "net_lots": -6902.0
+          "code": "4958",
+          "name": "臻鼎-KY",
+          "net_shares": -6564000,
+          "net_lots": -6564.0
         },
         {
           "code": "1303",
           "name": "南亞",
-          "net_shares": -5083300,
-          "net_lots": -5083.3
+          "net_shares": -6150000,
+          "net_lots": -6150.0
         },
         {
-          "code": "3711",
-          "name": "日月光投控",
-          "net_shares": -3180319,
-          "net_lots": -3180.3
+          "code": "8046",
+          "name": "南電",
+          "net_shares": -3884000,
+          "net_lots": -3884.0
         },
         {
           "code": "2368",
           "name": "金像電",
-          "net_shares": -2739000,
-          "net_lots": -2739.0
+          "net_shares": -3878298,
+          "net_lots": -3878.3
+        },
+        {
+          "code": "4763",
+          "name": "材料*-KY",
+          "net_shares": -2475000,
+          "net_lots": -2475.0
+        },
+        {
+          "code": "2379",
+          "name": "瑞昱",
+          "net_shares": -1853000,
+          "net_lots": -1853.0
+        },
+        {
+          "code": "4915",
+          "name": "致伸",
+          "net_shares": -1598000,
+          "net_lots": -1598.0
+        },
+        {
+          "code": "3711",
+          "name": "日月光投控",
+          "net_shares": -1579000,
+          "net_lots": -1579.0
         }
       ]
     },
     "dealer": {
       "buy": [
         {
-          "code": "00403A",
-          "name": "主動統一升級50",
-          "net_shares": 94551312,
-          "net_lots": 94551.3
+          "code": "00685L",
+          "name": "群益臺灣加權正2",
+          "net_shares": 104382998,
+          "net_lots": 104383.0
         },
         {
-          "code": "00632R",
-          "name": "元大台灣50反1",
-          "net_shares": 45665062,
-          "net_lots": 45665.1
+          "code": "00631L",
+          "name": "元大台灣50正2",
+          "net_shares": 59594627,
+          "net_lots": 59594.6
         },
         {
-          "code": "00673R",
-          "name": "期元大S&P原油反1",
-          "net_shares": 33963908,
-          "net_lots": 33963.9
-        },
-        {
-          "code": "00991A",
-          "name": "主動復華未來50",
-          "net_shares": 30307349,
-          "net_lots": 30307.3
-        },
-        {
-          "code": "00990A",
-          "name": "主動元大AI新經濟",
-          "net_shares": 24093724,
-          "net_lots": 24093.7
-        },
-        {
-          "code": "009828",
-          "name": "中信台日韓PCB",
-          "net_shares": 16363620,
-          "net_lots": 16363.6
+          "code": "009816",
+          "name": "凱基台灣TOP50",
+          "net_shares": 40989487,
+          "net_lots": 40989.5
         },
         {
           "code": "00662",
           "name": "富邦NASDAQ",
-          "net_shares": 15009687,
-          "net_lots": 15009.7
-        },
-        {
-          "code": "00400A",
-          "name": "主動國泰動能高息",
-          "net_shares": 14534281,
-          "net_lots": 14534.3
+          "net_shares": 32232196,
+          "net_lots": 32232.2
         },
         {
           "code": "00981A",
           "name": "主動統一台股增長",
-          "net_shares": 13663817,
-          "net_lots": 13663.8
+          "net_shares": 27509515,
+          "net_lots": 27509.5
         },
         {
-          "code": "00992A",
-          "name": "主動群益科技創新",
-          "net_shares": 10122987,
-          "net_lots": 10123.0
+          "code": "00990A",
+          "name": "主動元大AI新經濟",
+          "net_shares": 25543904,
+          "net_lots": 25543.9
+        },
+        {
+          "code": "00673R",
+          "name": "期元大S&P原油反1",
+          "net_shares": 25329315,
+          "net_lots": 25329.3
+        },
+        {
+          "code": "0052",
+          "name": "富邦科技",
+          "net_shares": 16300082,
+          "net_lots": 16300.1
+        },
+        {
+          "code": "00882",
+          "name": "中信中國高股息",
+          "net_shares": 8785314,
+          "net_lots": 8785.3
+        },
+        {
+          "code": "00403A",
+          "name": "主動統一升級50",
+          "net_shares": 7569574,
+          "net_lots": 7569.6
         }
       ],
       "sell": [
         {
           "code": "00406A",
           "name": "主動中信台灣收益",
-          "net_shares": -735501369,
-          "net_lots": -735501.4
-        },
-        {
-          "code": "00685L",
-          "name": "群益臺灣加權正2",
-          "net_shares": -359188218,
-          "net_lots": -359188.2
-        },
-        {
-          "code": "00631L",
-          "name": "元大台灣50正2",
-          "net_shares": -261875731,
-          "net_lots": -261875.7
+          "net_shares": -138818907,
+          "net_lots": -138818.9
         },
         {
           "code": "00919",
           "name": "群益台灣精選高息",
-          "net_shares": -232763147,
-          "net_lots": -232763.1
+          "net_shares": -90073443,
+          "net_lots": -90073.4
         },
         {
-          "code": "009816",
-          "name": "凱基台灣TOP50",
-          "net_shares": -195209062,
-          "net_lots": -195209.1
-        },
-        {
-          "code": "0050",
-          "name": "元大台灣50",
-          "net_shares": -107868051,
-          "net_lots": -107868.1
-        },
-        {
-          "code": "00878",
-          "name": "國泰永續高股息",
-          "net_shares": -92088361,
-          "net_lots": -92088.4
-        },
-        {
-          "code": "00918",
-          "name": "大華優利高填息30",
-          "net_shares": -64844044,
-          "net_lots": -64844.0
+          "code": "00632R",
+          "name": "元大台灣50反1",
+          "net_shares": -55376124,
+          "net_lots": -55376.1
         },
         {
           "code": "0056",
           "name": "元大高股息",
-          "net_shares": -61199852,
-          "net_lots": -61199.9
+          "net_shares": -27658092,
+          "net_lots": -27658.1
+        },
+        {
+          "code": "00878",
+          "name": "國泰永續高股息",
+          "net_shares": -25319855,
+          "net_lots": -25319.9
+        },
+        {
+          "code": "00918",
+          "name": "大華優利高填息30",
+          "net_shares": -24119559,
+          "net_lots": -24119.6
         },
         {
           "code": "00929",
           "name": "復華台灣科技優息",
-          "net_shares": -41238398,
-          "net_lots": -41238.4
+          "net_shares": -20773689,
+          "net_lots": -20773.7
+        },
+        {
+          "code": "00686R",
+          "name": "群益臺灣加權反1",
+          "net_shares": -20437501,
+          "net_lots": -20437.5
+        },
+        {
+          "code": "00992A",
+          "name": "主動群益科技創新",
+          "net_shares": -14162694,
+          "net_lots": -14162.7
+        },
+        {
+          "code": "0050",
+          "name": "元大台灣50",
+          "net_shares": -13169022,
+          "net_lots": -13169.0
         }
       ]
     }
   },
   "prediction": {
-    "prob_up": 48,
+    "prob_up": 50,
     "label": "中性",
     "factors": [
-      "短中期趨勢（5日均線 vs 20日均線） 5日 38,438／20日 39,424（短線弱於中線）：短期均線在中期均線之上，代表近期走勢偏多、順勢上漲的機率較高；反之偏空。這是回測中表現最穩的一項。 (-4)",
-      "收盤 vs 20日均線 收盤 36,814（跌破月線 39,424）：站上月線代表中期趨勢仍在，跌破則偏弱。 (-2)",
-      "今日方向（順勢） -5.31%：回測顯示隔日有輕微延續今日方向的傾向（約 56%），所以只給 ±1 的小幅加減。 (-1)",
-      "上漲家數比例（僅參考） 6%：今天約 6% 的股票上漲。回測沒有顯示它對隔日方向有穩定預測力，所以不計分，只供你判斷市場情緒。 (+0)",
-      "融資餘額變化（僅參考） 尚未公布：融資大增代表槓桿變多、波動風險上升；但歷史上對隔日漲跌沒有穩定關係，所以不計分，只供參考。 (+0)"
+      "短中期趨勢（5日均線 vs 20日均線） 5日 38,067／20日 39,224（短線弱於中線）：短期均線在中期均線之上，代表近期走勢偏多、順勢上漲的機率較高；反之偏空。這是回測中表現最穩的一項。 (-4)",
+      "收盤 vs 20日均線 收盤 37,028（跌破月線 39,224）：站上月線代表中期趨勢仍在，跌破則偏弱。 (-2)",
+      "今日方向（順勢） +0.58%：回測顯示隔日有輕微延續今日方向的傾向（約 56%），所以只給 ±1 的小幅加減。 (+1)",
+      "上漲家數比例（僅參考） 44%：今天約 44% 的股票上漲。回測沒有顯示它對隔日方向有穩定預測力，所以不計分，只供你判斷市場情緒。 (+0)",
+      "融資餘額變化（僅參考） -0.34%：融資大增代表槓桿變多、波動風險上升；但歷史上對隔日漲跌沒有穩定關係，所以不計分，只供參考。 (+0)"
     ],
     "base": 55.0,
     "steps": [
       {
         "key": "ma_cross",
         "name": "短中期趨勢（5日均線 vs 20日均線）",
-        "reading": "5日 38,438／20日 39,424（短線弱於中線）",
+        "reading": "5日 38,067／20日 39,224（短線弱於中線）",
         "delta": -4,
         "why": "短期均線在中期均線之上，代表近期走勢偏多、順勢上漲的機率較高；反之偏空。這是回測中表現最穩的一項。"
       },
       {
         "key": "vs_ma20",
         "name": "收盤 vs 20日均線",
-        "reading": "收盤 36,814（跌破月線 39,424）",
+        "reading": "收盤 37,028（跌破月線 39,224）",
         "delta": -2,
         "why": "站上月線代表中期趨勢仍在，跌破則偏弱。"
       },
       {
         "key": "momentum",
         "name": "今日方向（順勢）",
-        "reading": "-5.31%",
-        "delta": -1,
+        "reading": "+0.58%",
+        "delta": 1,
         "why": "回測顯示隔日有輕微延續今日方向的傾向（約 56%），所以只給 ±1 的小幅加減。"
       },
       {
         "key": "breadth",
         "name": "上漲家數比例（僅參考）",
-        "reading": "6%",
+        "reading": "44%",
         "delta": 0,
-        "why": "今天約 6% 的股票上漲。回測沒有顯示它對隔日方向有穩定預測力，所以不計分，只供你判斷市場情緒。"
+        "why": "今天約 44% 的股票上漲。回測沒有顯示它對隔日方向有穩定預測力，所以不計分，只供你判斷市場情緒。"
       },
       {
         "key": "margin",
         "name": "融資餘額變化（僅參考）",
-        "reading": "尚未公布",
+        "reading": "-0.34%",
         "delta": 0,
         "why": "融資大增代表槓桿變多、波動風險上升；但歷史上對隔日漲跌沒有穩定關係，所以不計分，只供參考。"
       }
     ],
-    "raw": 48.0,
+    "raw": 50.0,
     "clamped": false,
     "model": "v2-trend",
     "inputs": {
-      "pct": -5.31,
-      "breadth": 5.6,
-      "financing_change_pct": null
+      "pct": 0.58,
+      "breadth": 43.7,
+      "financing_change_pct": -0.3364059627353753
     },
     "track": {
-      "n": 33,
+      "n": 34,
       "hits": 12
     }
   },
