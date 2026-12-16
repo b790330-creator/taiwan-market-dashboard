@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-16T13:59:36.220670+08:00",
+  "generated_at": "2026-12-16T16:30:50.856813+08:00",
   "trade_date": "2026-12-16",
   "source": "TWSE official RWD + OpenAPI",
   "data_status": {
     "state": "current",
-    "checked_at": "2026-12-16T13:59:36.220670+08:00",
+    "checked_at": "2026-12-16T16:30:50.856813+08:00",
     "message": "已取得當日官方收盤資料"
   },
   "market": {
@@ -1306,7 +1306,388 @@
     }
   ],
   "margin": {},
-  "institutional": {},
+  "institutional": {
+    "date": "2026-12-16",
+    "unit": "張",
+    "foreign": {
+      "buy": [
+        {
+          "code": "00406A",
+          "name": "主動中信台灣收益",
+          "net_shares": 61265159,
+          "net_lots": 61265.2
+        },
+        {
+          "code": "2409",
+          "name": "友達",
+          "net_shares": 33379064,
+          "net_lots": 33379.1
+        },
+        {
+          "code": "2891",
+          "name": "中信金",
+          "net_shares": 28268529,
+          "net_lots": 28268.5
+        },
+        {
+          "code": "2618",
+          "name": "長榮航",
+          "net_shares": 22901331,
+          "net_lots": 22901.3
+        },
+        {
+          "code": "00632R",
+          "name": "元大台灣50反1",
+          "net_shares": 22396200,
+          "net_lots": 22396.2
+        },
+        {
+          "code": "3481",
+          "name": "群創",
+          "net_shares": 19993111,
+          "net_lots": 19993.1
+        },
+        {
+          "code": "2303",
+          "name": "聯電",
+          "net_shares": 17683609,
+          "net_lots": 17683.6
+        },
+        {
+          "code": "6770",
+          "name": "力積電",
+          "net_shares": 12510743,
+          "net_lots": 12510.7
+        },
+        {
+          "code": "2317",
+          "name": "鴻海",
+          "net_shares": 12154185,
+          "net_lots": 12154.2
+        },
+        {
+          "code": "1402",
+          "name": "遠東新",
+          "net_shares": 11257353,
+          "net_lots": 11257.4
+        }
+      ],
+      "sell": [
+        {
+          "code": "00981A",
+          "name": "主動統一台股增長",
+          "net_shares": -73665949,
+          "net_lots": -73665.9
+        },
+        {
+          "code": "2887",
+          "name": "台新新光金",
+          "net_shares": -33484772,
+          "net_lots": -33484.8
+        },
+        {
+          "code": "2883",
+          "name": "凱基金",
+          "net_shares": -32187941,
+          "net_lots": -32187.9
+        },
+        {
+          "code": "2890",
+          "name": "永豐金",
+          "net_shares": -26191141,
+          "net_lots": -26191.1
+        },
+        {
+          "code": "0050",
+          "name": "元大台灣50",
+          "net_shares": -21682152,
+          "net_lots": -21682.2
+        },
+        {
+          "code": "00403A",
+          "name": "主動統一升級50",
+          "net_shares": -16336698,
+          "net_lots": -16336.7
+        },
+        {
+          "code": "3702",
+          "name": "大聯大",
+          "net_shares": -13971760,
+          "net_lots": -13971.8
+        },
+        {
+          "code": "00418A",
+          "name": "主動復華台灣新星",
+          "net_shares": -12619000,
+          "net_lots": -12619.0
+        },
+        {
+          "code": "2603",
+          "name": "長榮",
+          "net_shares": -7960832,
+          "net_lots": -7960.8
+        },
+        {
+          "code": "3036",
+          "name": "文曄",
+          "net_shares": -7826278,
+          "net_lots": -7826.3
+        }
+      ]
+    },
+    "trust": {
+      "buy": [
+        {
+          "code": "2887",
+          "name": "台新新光金",
+          "net_shares": 41384936,
+          "net_lots": 41384.9
+        },
+        {
+          "code": "2883",
+          "name": "凱基金",
+          "net_shares": 40020124,
+          "net_lots": 40020.1
+        },
+        {
+          "code": "3702",
+          "name": "大聯大",
+          "net_shares": 15481610,
+          "net_lots": 15481.6
+        },
+        {
+          "code": "009804",
+          "name": "聯邦台精彩50",
+          "net_shares": 10000000,
+          "net_lots": 10000.0
+        },
+        {
+          "code": "2610",
+          "name": "華航",
+          "net_shares": 8024000,
+          "net_lots": 8024.0
+        },
+        {
+          "code": "2890",
+          "name": "永豐金",
+          "net_shares": 8008158,
+          "net_lots": 8008.2
+        },
+        {
+          "code": "3036",
+          "name": "文曄",
+          "net_shares": 7221202,
+          "net_lots": 7221.2
+        },
+        {
+          "code": "2376",
+          "name": "技嘉",
+          "net_shares": 5735000,
+          "net_lots": 5735.0
+        },
+        {
+          "code": "2851",
+          "name": "中再保",
+          "net_shares": 5661000,
+          "net_lots": 5661.0
+        },
+        {
+          "code": "1229",
+          "name": "聯華",
+          "net_shares": 5024000,
+          "net_lots": 5024.0
+        }
+      ],
+      "sell": [
+        {
+          "code": "2891",
+          "name": "中信金",
+          "net_shares": -47762190,
+          "net_lots": -47762.2
+        },
+        {
+          "code": "2618",
+          "name": "長榮航",
+          "net_shares": -20066047,
+          "net_lots": -20066.0
+        },
+        {
+          "code": "1402",
+          "name": "遠東新",
+          "net_shares": -12764000,
+          "net_lots": -12764.0
+        },
+        {
+          "code": "6505",
+          "name": "台塑化",
+          "net_shares": -11731838,
+          "net_lots": -11731.8
+        },
+        {
+          "code": "2845",
+          "name": "遠東銀",
+          "net_shares": -10232000,
+          "net_lots": -10232.0
+        },
+        {
+          "code": "1301",
+          "name": "台塑",
+          "net_shares": -8551000,
+          "net_lots": -8551.0
+        },
+        {
+          "code": "2880",
+          "name": "華南金",
+          "net_shares": -6375320,
+          "net_lots": -6375.3
+        },
+        {
+          "code": "3231",
+          "name": "緯創",
+          "net_shares": -5812052,
+          "net_lots": -5812.1
+        },
+        {
+          "code": "3189",
+          "name": "景碩",
+          "net_shares": -5796000,
+          "net_lots": -5796.0
+        },
+        {
+          "code": "2801",
+          "name": "彰銀",
+          "net_shares": -5373100,
+          "net_lots": -5373.1
+        }
+      ]
+    },
+    "dealer": {
+      "buy": [
+        {
+          "code": "00632R",
+          "name": "元大台灣50反1",
+          "net_shares": 258739192,
+          "net_lots": 258739.2
+        },
+        {
+          "code": "00990A",
+          "name": "主動元大AI新經濟",
+          "net_shares": 32507260,
+          "net_lots": 32507.3
+        },
+        {
+          "code": "00686R",
+          "name": "群益臺灣加權反1",
+          "net_shares": 31197271,
+          "net_lots": 31197.3
+        },
+        {
+          "code": "00664R",
+          "name": "國泰臺灣加權反1",
+          "net_shares": 21352822,
+          "net_lots": 21352.8
+        },
+        {
+          "code": "0052",
+          "name": "富邦科技",
+          "net_shares": 19333796,
+          "net_lots": 19333.8
+        },
+        {
+          "code": "00981A",
+          "name": "主動統一台股增長",
+          "net_shares": 17179017,
+          "net_lots": 17179.0
+        },
+        {
+          "code": "00403A",
+          "name": "主動統一升級50",
+          "net_shares": 16812293,
+          "net_lots": 16812.3
+        },
+        {
+          "code": "00671R",
+          "name": "富邦NASDAQ反1",
+          "net_shares": 15905410,
+          "net_lots": 15905.4
+        },
+        {
+          "code": "00676R",
+          "name": "富邦臺灣加權反1",
+          "net_shares": 14692744,
+          "net_lots": 14692.7
+        },
+        {
+          "code": "00673R",
+          "name": "期元大S&P原油反1",
+          "net_shares": 13503762,
+          "net_lots": 13503.8
+        }
+      ],
+      "sell": [
+        {
+          "code": "00406A",
+          "name": "主動中信台灣收益",
+          "net_shares": -614980053,
+          "net_lots": -614980.1
+        },
+        {
+          "code": "00685L",
+          "name": "群益臺灣加權正2",
+          "net_shares": -207374558,
+          "net_lots": -207374.6
+        },
+        {
+          "code": "00631L",
+          "name": "元大台灣50正2",
+          "net_shares": -196162545,
+          "net_lots": -196162.5
+        },
+        {
+          "code": "00919",
+          "name": "群益台灣精選高息",
+          "net_shares": -82658069,
+          "net_lots": -82658.1
+        },
+        {
+          "code": "009816",
+          "name": "凱基台灣TOP50",
+          "net_shares": -57055841,
+          "net_lots": -57055.8
+        },
+        {
+          "code": "0050",
+          "name": "元大台灣50",
+          "net_shares": -45524809,
+          "net_lots": -45524.8
+        },
+        {
+          "code": "00918",
+          "name": "大華優利高填息30",
+          "net_shares": -40411373,
+          "net_lots": -40411.4
+        },
+        {
+          "code": "0056",
+          "name": "元大高股息",
+          "net_shares": -21204948,
+          "net_lots": -21204.9
+        },
+        {
+          "code": "00929",
+          "name": "復華台灣科技優息",
+          "net_shares": -20114009,
+          "net_lots": -20114.0
+        },
+        {
+          "code": "00992A",
+          "name": "主動群益科技創新",
+          "net_shares": -16347642,
+          "net_lots": -16347.6
+        }
+      ]
+    }
+  },
   "prediction": {
     "prob_up": 50,
     "label": "中性",
