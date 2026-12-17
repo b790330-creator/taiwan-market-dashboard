@@ -291,6 +291,14 @@
   "date": "2026-12-16",
   "close": 36866.52,
   "prob_up": 50,
+  "resolved": true,
+  "actual_up": true,
+  "hit": true
+ },
+ {
+  "date": "2026-12-17",
+  "close": 38267.23,
+  "prob_up": 50,
   "resolved": false
  }
 ]
