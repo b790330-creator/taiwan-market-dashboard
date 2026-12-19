@@ -69,13 +69,13 @@
       function bindMargin(m){const el=$('margin-body');const row=(label,item,unit,div=1)=>{if(!item||item.today_balance==null)return'';const val=n(item.today_balance/div,0),chg=item.change,chgTxt=chg==null?'—':`${chg>=0?'+':''}${n(chg/div,0)} ${unit}`;return`<div class="row"><span>${label}</span><span>${val} ${unit}　<b class="${c(chg)}">${chgTxt}</b></span></div>`};const html=m?[row('融資餘額',m.financing_lots,'張'),row('融券餘額',m.short_lots,'張'),row('融資金額',m.financing_amount_thousand,'億元',1e5)].filter(Boolean).join(''):'';el.innerHTML=html||'<div class="small">今日融資融券資料尚未公布（通常比股價資料晚），稍後重新整理即可看到。</div>';$('margin-card').onclick=()=>marginDetail(m)}
       function bindPredict(pr){const el=$('predict-body');$('predict-card').onclick=()=>predictDetail(pr);if(!pr){el.innerHTML='<div class="small">尚無預測資料，下次更新後出現。</div>';return}const t=pr.track||{},rec=t.n?`歷史命中率 ${t.hits}/${t.n}（${Math.round(t.hits/t.n*100)}%，自本功能上線起累計）`:'歷史命中率：累積中，隔日起開始驗證';el.innerHTML=`<div class="score ${pr.prob_up>=50?'pos':'neg'}">${pr.prob_up}% 上漲</div><div class="pbar"><i style="width:${pr.prob_up}%"></i></div><div class="small">上漲 ${pr.prob_up}%　/　下跌 ${100-pr.prob_up}%　｜　判斷：<b>${esc(pr.label)}</b></div>${(pr.factors||[]).map(x=>`<div>• ${esc(x)}</div>`).join('')}<div class="small" style="margin-top:6px">${rec}</div>`}
       function bindInst(id,items){const el=$(id),a=items||[];const draw=expanded=>{const shown=expanded?a:a.slice(0,3);el.innerHTML=shown.map(s=>`<div class="row" style="cursor:default"><span><b>${esc(s.code)}</b> ${esc(s.name)}</span><span class="${c(s.net_lots)}">${Number(s.net_lots)>0?'+':''}${n(s.net_lots,1)} 張</span></div>`).join('')||'<div class="small">今日三大法人資料尚未公布，稍後重新整理即可看到。</div>';if(a.length>3)el.innerHTML+=`<button class="expand">${expanded?'收合排行':'展開完整排行（共 '+a.length+' 名）'}</button>`;const button=el.querySelector('.expand');if(button)button.onclick=()=>draw(!expanded)};draw(false)}
-      const WATCH_KEY='tw_watchlist_v1',WATCH_DEFAULT=['00935','2454','009816','0050','00685L','2330'];
+      const WATCH_KEY='tw_watchlist_v1',WATCH_DEFAULT=[];
       function watchCodes(){try{const v=JSON.parse(localStorage.getItem(WATCH_KEY));if(Array.isArray(v))return v}catch(e){}return [...WATCH_DEFAULT]}
       function saveWatch(codes){try{localStorage.setItem(WATCH_KEY,JSON.stringify(codes))}catch(e){}}
       function bindWatch(d){const el=$('watch-body');if(!el)return;const quotes=(d&&d.quotes)||{};const hasQuotes=Object.keys(quotes).length>0;const codes=watchCodes();
         el.innerHTML=codes.length?codes.map(code=>{const q=quotes[code];if(!q)return `<div class="row"><span><b>${esc(code)}</b> <span class="small">${hasQuotes?'查無資料（可能上櫃、未上市或代號錯誤）':'資料待下一個交易日更新後顯示'}</span></span><button data-watch-del="${esc(code)}">✕</button></div>`;
           const lot=v=>v==null?'—':(v>0?'+':'')+n(v,1);
-          return `<div class="row"><span><b>${esc(code)} ${esc(q[0])}</b><br><span class="small">收盤 ${n(q[1])}　<span class="${c(q[2])}">${p(q[2])}</span>　外資 ${lot(q[3])}／投信 ${lot(q[4])}／自營 ${lot(q[5])} 張</span></span><button data-watch-del="${esc(code)}">✕</button></div>`}).join(''):'<div class="small">清單是空的，輸入代號加入。</div>';
+          return `<div class="row"><span><b>${esc(code)} ${esc(q[0])}</b><br><span class="small">收盤 ${n(q[1])}　<span class="${c(q[2])}">${p(q[2])}</span>　外資 ${lot(q[3])}／投信 ${lot(q[4])}／自營 ${lot(q[5])} 張</span></span><button data-watch-del="${esc(code)}">✕</button></div>`}).join(''):'<div class="small">清單是空的，在上方輸入股票或 ETF 代號（例如 2330、0050）按「＋加入」，清單只存在這台裝置的瀏覽器。</div>';
         el.querySelectorAll('[data-watch-del]').forEach(b=>b.onclick=()=>{saveWatch(watchCodes().filter(x=>x!==b.dataset.watchDel));bindWatch(lastData)});}
       function bindStreaks(s){const el=$('streak-body');if(!el)return;if(!s||!s.foreign){el.innerHTML='<div class="small">連續買賣超將在下一個交易日法人資料公布後顯示（首次會自動回補近 25 個交易日 T86）。</div>';return}
         $('streak-note').textContent=`定義：同一法人連續交易日買超（或賣超）的天數，0 或缺資料即中斷；只列連續 2 天以上。資料 ${s.date}，累計 ${s.days} 個交易日，證交所 T86，非投資建議。`;
@@ -93,6 +93,6 @@
       if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
     })();
   </script>
-    <footer class="small" style="text-align:center;padding:16px;opacity:.7">台股星圖 v1.5.1｜更新日期 2026-12-19</footer>
+    <footer class="small" style="text-align:center;padding:16px;opacity:.7">台股星圖 v1.5.2｜更新日期 2026-12-19</footer>
 </body>
 </html>
