@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """Build a Taiwan stock + ETF market snapshot from official TWSE daily data."""
 from __future__ import annotations
-import csv, io, json, os, re, sys, time
+import csv, html, io, json, os, re, sys, time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -78,7 +78,7 @@ def first_num(d,*keys):
 
 def first_text(d,*keys):
     for k in keys:
-        if k in d and str(d[k]).strip():return str(d[k]).strip()
+        if k in d and str(d[k]).strip():return html.unescape(str(d[k]).strip())
     return ''
 
 def roc_to_iso(v):
