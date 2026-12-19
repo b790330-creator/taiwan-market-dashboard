@@ -48,7 +48,7 @@
   <div class="modal" id="modal"><div class="box"><div class="head"><h2 id="mtitle"></h2><button class="close" id="close-modal" aria-label="關閉">×</button></div><div id="mbody"></div></div></div>
   <script>
     (()=>{
-      const $=id=>document.getElementById(id),n=(x,d=2)=>Number.isFinite(Number(x))?Number(x).toLocaleString('zh-TW',{maximumFractionDigits:d}):'—',p=x=>Number.isFinite(Number(x))?(Number(x)>=0?'+':'')+Number(x).toFixed(2)+'%':'—',c=x=>Number(x)>0?'pos':Number(x)<0?'neg':'',esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+      const $=id=>document.getElementById(id),n=(x,d=2)=>Number.isFinite(Number(x))?Number(x).toLocaleString('zh-TW',{maximumFractionDigits:d}):'—',p=x=>Number.isFinite(Number(x))?(Number(x)>=0?'+':'')+Number(x).toFixed(2)+'%':'—',c=x=>Number(x)>0?'pos':Number(x)<0?'neg':'',esc=s=>String(s??'').replace(/&(amp|lt|gt|quot|#39);/g,(m,e)=>({'amp':'&','lt':'<','gt':'>','quot':'"', '#39':"'"}[e])).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
       let tradeDate='最新交易日';
       let lastData=null;
       const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -72,8 +72,8 @@
       const WATCH_KEY='tw_watchlist_v1',WATCH_DEFAULT=['00935','2454','009816','0050','00685L','2330'];
       function watchCodes(){try{const v=JSON.parse(localStorage.getItem(WATCH_KEY));if(Array.isArray(v))return v}catch(e){}return [...WATCH_DEFAULT]}
       function saveWatch(codes){try{localStorage.setItem(WATCH_KEY,JSON.stringify(codes))}catch(e){}}
-      function bindWatch(d){const el=$('watch-body');if(!el)return;const quotes=(d&&d.quotes)||{};const codes=watchCodes();
-        el.innerHTML=codes.length?codes.map(code=>{const q=quotes[code];if(!q)return `<div class="row"><span><b>${esc(code)}</b> <span class="small">查無資料（可能上櫃、未上市或代號錯誤）</span></span><button data-watch-del="${esc(code)}">✕</button></div>`;
+      function bindWatch(d){const el=$('watch-body');if(!el)return;const quotes=(d&&d.quotes)||{};const hasQuotes=Object.keys(quotes).length>0;const codes=watchCodes();
+        el.innerHTML=codes.length?codes.map(code=>{const q=quotes[code];if(!q)return `<div class="row"><span><b>${esc(code)}</b> <span class="small">${hasQuotes?'查無資料（可能上櫃、未上市或代號錯誤）':'資料待下一個交易日更新後顯示'}</span></span><button data-watch-del="${esc(code)}">✕</button></div>`;
           const lot=v=>v==null?'—':(v>0?'+':'')+n(v,1);
           return `<div class="row"><span><b>${esc(code)} ${esc(q[0])}</b><br><span class="small">收盤 ${n(q[1])}　<span class="${c(q[2])}">${p(q[2])}</span>　外資 ${lot(q[3])}／投信 ${lot(q[4])}／自營 ${lot(q[5])} 張</span></span><button data-watch-del="${esc(code)}">✕</button></div>`}).join(''):'<div class="small">清單是空的，輸入代號加入。</div>';
         el.querySelectorAll('[data-watch-del]').forEach(b=>b.onclick=()=>{saveWatch(watchCodes().filter(x=>x!==b.dataset.watchDel));bindWatch(lastData)});}
@@ -93,6 +93,6 @@
       if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
     })();
   </script>
-    <footer class="small" style="text-align:center;padding:16px;opacity:.7">台股星圖 v1.5.0｜更新日期 2026-12-19</footer>
+    <footer class="small" style="text-align:center;padding:16px;opacity:.7">台股星圖 v1.5.1｜更新日期 2026-12-19</footer>
 </body>
 </html>
