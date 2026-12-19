@@ -253,6 +253,39 @@ def load_industry_map():
 
 PRED_PATH=DATA_DIR/'predictions.json'
 
+def build_industry_rank(stocks):
+    """Rank TWSE industries by a transparent 0-100 strength score.
+
+    Score = 45% average constituent pct (capped at +/-5% -> 0..100)
+          + 35% breadth (up / (up+down) * 100)
+          + 20% turnover share (log-scaled vs the largest industry).
+    Uses only that day's official closing file plus the industry map, so
+    it needs no extra data source. Leaders are the industry's top gainers.
+    """
+    import math
+    groups={}
+    for s in stocks:
+        ind=s.get('industry')
+        if not ind or ind=='管理股票' or s['close']<=0:continue
+        groups.setdefault(ind,[]).append(s)
+    total_value=sum(s['value'] for g in groups.values() for s in g) or 1
+    max_share=max((sum(s['value'] for s in g)/total_value for g in groups.values()),default=0) or 1
+    rows=[]
+    for name,g in groups.items():
+        if len(g)<3:continue
+        avg=sum(s['pct'] for s in g)/len(g)
+        up=sum(s['change']>0 for s in g); down=sum(s['change']<0 for s in g)
+        breadth=up/(up+down)*100 if up+down else 50
+        share=sum(s['value'] for s in g)/total_value
+        turnover_score=math.log1p(share*100)/math.log1p(max_share*100)*100 if max_share>0 else 0
+        pct_score=(max(-5,min(5,avg))+5)/10*100
+        score=round(.45*pct_score+.35*breadth+.20*turnover_score,1)
+        leaders=[{'code':s['code'],'name':s['name'],'pct':round(s['pct'],2),'close':s['close']} for s in sorted(g,key=lambda s:s['pct'],reverse=True)[:3]]
+        rows.append({'name':name,'score':score,'avg_pct':round(avg,2),'breadth':round(breadth,1),'up':up,'down':down,'count':len(g),'turnover_share':round(share*100,2),'leaders':leaders})
+    rows.sort(key=lambda r:r['score'],reverse=True)
+    for i,r in enumerate(rows,1):r['rank']=i
+    return {'formula':'分數＝45% 平均漲跌（±5% 封頂）＋35% 上漲家數比＋20% 成交值占比（對數縮放）','top':rows[:10],'bottom':rows[-5:][::-1],'total_industries':len(rows)}
+
 def load_predictions():
     try:return json.loads(PRED_PATH.read_text(encoding='utf-8'))
     except Exception:return []
@@ -426,6 +459,6 @@ def main():
     try:institutional=load_daily_institutional(target)
     except Exception as e:print(f'Institutional unavailable: {e}');institutional={}
     pred=predict_next(index,market,margin,load_close_series(target,index)); pred['track']=update_prediction_log(target,index,pred)
-    payload={'generated_at':now.isoformat(),'trade_date':target,'source':'TWSE official RWD + OpenAPI','data_status':{'state':'current','checked_at':now.isoformat(),'message':'已取得當日官方收盤資料'},'market':{**market,'turnover_billion':market['turnover']/1e8,'index':index},'trend':trend,'watchlist':watch,'gainers':gainers,'losers':losers,'active':active,'stocks':volume_top,'etf_count':len(etfs),'etf_active':etf_active,'etf_gainers':etf_gainers,'etf_losers':etf_losers,'positive2_count':len(positive2),'positive2_rank':positive2_rank,'positive2_active':positive2_active,'sectors_up':sorted(sectors,key=lambda x:x['pct'],reverse=True)[:8],'sectors_down':sorted(sectors,key=lambda x:x['pct'])[:8],'margin':margin,'institutional':institutional,'prediction':pred,'news':news,'notes':['ETF 排行使用 TWSE 官方基金基本資料與上市日成交資料交叉整理。','正2排行以槓桿型 ETF 中的單日正向兩倍商品分類；槓桿／反向 ETF 是以單日報酬目標設計，長期累積報酬不等於指數累積報酬的簡單兩倍。','趨勢思考為規則式市場統計，不是買賣訊號，也不是投資建議。']}; DATA_DIR.mkdir(parents=True,exist_ok=True); LATEST_PATH.write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding='utf-8'); print(f"Updated {target}: {len(stocks)} securities, {len(etfs)} ETFs, {len(positive2)} positive-2 ETFs, trend={trend['label']}({trend['score']})"); return 0
+    payload={'generated_at':now.isoformat(),'trade_date':target,'source':'TWSE official RWD + OpenAPI','data_status':{'state':'current','checked_at':now.isoformat(),'message':'已取得當日官方收盤資料'},'market':{**market,'turnover_billion':market['turnover']/1e8,'index':index},'trend':trend,'watchlist':watch,'gainers':gainers,'losers':losers,'active':active,'stocks':volume_top,'etf_count':len(etfs),'etf_active':etf_active,'etf_gainers':etf_gainers,'etf_losers':etf_losers,'positive2_count':len(positive2),'positive2_rank':positive2_rank,'positive2_active':positive2_active,'industry_rank':build_industry_rank(stocks),'sectors_up':sorted(sectors,key=lambda x:x['pct'],reverse=True)[:8],'sectors_down':sorted(sectors,key=lambda x:x['pct'])[:8],'margin':margin,'institutional':institutional,'prediction':pred,'news':news,'notes':['ETF 排行使用 TWSE 官方基金基本資料與上市日成交資料交叉整理。','正2排行以槓桿型 ETF 中的單日正向兩倍商品分類；槓桿／反向 ETF 是以單日報酬目標設計，長期累積報酬不等於指數累積報酬的簡單兩倍。','趨勢思考為規則式市場統計，不是買賣訊號，也不是投資建議。']}; DATA_DIR.mkdir(parents=True,exist_ok=True); LATEST_PATH.write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding='utf-8'); print(f"Updated {target}: {len(stocks)} securities, {len(etfs)} ETFs, {len(positive2)} positive-2 ETFs, trend={trend['label']}({trend['score']})"); return 0
 
 if __name__=='__main__':sys.exit(main())
