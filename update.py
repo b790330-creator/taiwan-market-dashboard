@@ -286,6 +286,62 @@ def build_industry_rank(stocks):
     for i,r in enumerate(rows,1):r['rank']=i
     return {'formula':'分數＝45% 平均漲跌（±5% 封頂）＋35% 上漲家數比＋20% 成交值占比（對數縮放）','top':rows[:10],'bottom':rows[-5:][::-1],'total_industries':len(rows)}
 
+SECTOR_HISTORY_PATH=DATA_DIR/'sector_history.json'
+def build_rotation(index,sectors,trade_date):
+    """RRG-style industry rotation vs TAIEX from official sector indices.
+
+    Maintains docs/data/sector_history.json (daily sector pct). On first
+    run it backfills up to ~25 trading days from TWSE MI_INDEX files;
+    holidays simply fail and are skipped. X = 20-day relative return vs
+    TAIEX (%), Y = last-5-day relative return minus prior-5-day (%).
+    Quadrants: leading (x>0,y>0), improving (x<0,y>0), weakening
+    (x>0,y<0), lagging (x<0,y<0). Not investment advice.
+    """
+    try:hist=json.loads(SECTOR_HISTORY_PATH.read_text(encoding='utf-8'))
+    except Exception:hist={}
+    hist[trade_date]={'index_pct':index['pct'],'sectors':{s['name']:s['pct'] for s in sectors}}
+    if len(hist)<15:
+        from datetime import date as _date
+        d=_date.fromisoformat(trade_date)
+        for back in range(1,45):
+            if len(hist)>=25:break
+            day=d-timedelta(days=back)
+            if day.weekday()>=5 or day.isoformat() in hist:continue
+            try:
+                idx,sec=load_daily_indices(day.isoformat())
+                hist[day.isoformat()]={'index_pct':idx['pct'],'sectors':{s['name']:s['pct'] for s in sec}}
+            except Exception:continue
+    hist=dict(sorted(hist.items())[-60:])
+    DATA_DIR.mkdir(parents=True,exist_ok=True)
+    SECTOR_HISTORY_PATH.write_text(json.dumps(hist,ensure_ascii=False),encoding='utf-8')
+    dates=sorted(hist)
+    def rel(name,days):
+        r=1.0
+        for dt in dates[-days:]:
+            sp=hist[dt]['sectors'].get(name); ip=hist[dt]['index_pct']
+            if sp is None:return None
+            r*=(1+sp/100)/(1+ip/100)
+        return (r-1)*100
+    points=[]
+    for s in sectors:
+        name=s['name']; x=rel(name,20)
+        if x is None:continue
+        recent=rel(name,5)
+        # prior 5 days: recompute on the window ending 5 days ago
+        saved=dates[:]; dates_local=saved[:-5]
+        r=1.0; ok=True
+        for dt in dates_local[-5:]:
+            sp=hist[dt]['sectors'].get(name)
+            if sp is None:ok=False;break
+            r*=(1+sp/100)/(1+hist[dt]['index_pct']/100)
+        if not ok or recent is None:continue
+        y=recent-(r-1)*100
+        quad='leading' if x>0 and y>0 else 'improving' if x<0 and y>0 else 'weakening' if x>0 else 'lagging'
+        points.append({'name':name.replace('類指數',''),'x':round(x,2),'y':round(y,2),'today_pct':s['pct'],'quadrant':quad})
+    labels={'leading':'領先','improving':'轉強','weakening':'轉弱','lagging':'落後'}
+    improving=sorted([p for p in points if p['quadrant']=='improving'],key=lambda p:p['y'],reverse=True)[:5]
+    return {'days':len(dates),'window':'近20日相對大盤（X）× 近5日動能變化（Y）','labels':labels,'points':points,'improving_watch':improving}
+
 def load_predictions():
     try:return json.loads(PRED_PATH.read_text(encoding='utf-8'))
     except Exception:return []
@@ -459,6 +515,6 @@ def main():
     try:institutional=load_daily_institutional(target)
     except Exception as e:print(f'Institutional unavailable: {e}');institutional={}
     pred=predict_next(index,market,margin,load_close_series(target,index)); pred['track']=update_prediction_log(target,index,pred)
-    payload={'generated_at':now.isoformat(),'trade_date':target,'source':'TWSE official RWD + OpenAPI','data_status':{'state':'current','checked_at':now.isoformat(),'message':'已取得當日官方收盤資料'},'market':{**market,'turnover_billion':market['turnover']/1e8,'index':index},'trend':trend,'watchlist':watch,'gainers':gainers,'losers':losers,'active':active,'stocks':volume_top,'etf_count':len(etfs),'etf_active':etf_active,'etf_gainers':etf_gainers,'etf_losers':etf_losers,'positive2_count':len(positive2),'positive2_rank':positive2_rank,'positive2_active':positive2_active,'industry_rank':build_industry_rank(stocks),'sectors_up':sorted(sectors,key=lambda x:x['pct'],reverse=True)[:8],'sectors_down':sorted(sectors,key=lambda x:x['pct'])[:8],'margin':margin,'institutional':institutional,'prediction':pred,'news':news,'notes':['ETF 排行使用 TWSE 官方基金基本資料與上市日成交資料交叉整理。','正2排行以槓桿型 ETF 中的單日正向兩倍商品分類；槓桿／反向 ETF 是以單日報酬目標設計，長期累積報酬不等於指數累積報酬的簡單兩倍。','趨勢思考為規則式市場統計，不是買賣訊號，也不是投資建議。']}; DATA_DIR.mkdir(parents=True,exist_ok=True); LATEST_PATH.write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding='utf-8'); print(f"Updated {target}: {len(stocks)} securities, {len(etfs)} ETFs, {len(positive2)} positive-2 ETFs, trend={trend['label']}({trend['score']})"); return 0
+    payload={'generated_at':now.isoformat(),'trade_date':target,'source':'TWSE official RWD + OpenAPI','data_status':{'state':'current','checked_at':now.isoformat(),'message':'已取得當日官方收盤資料'},'market':{**market,'turnover_billion':market['turnover']/1e8,'index':index},'trend':trend,'watchlist':watch,'gainers':gainers,'losers':losers,'active':active,'stocks':volume_top,'etf_count':len(etfs),'etf_active':etf_active,'etf_gainers':etf_gainers,'etf_losers':etf_losers,'positive2_count':len(positive2),'positive2_rank':positive2_rank,'positive2_active':positive2_active,'industry_rank':build_industry_rank(stocks),'rotation':build_rotation(index,sectors,target),'sectors_up':sorted(sectors,key=lambda x:x['pct'],reverse=True)[:8],'sectors_down':sorted(sectors,key=lambda x:x['pct'])[:8],'margin':margin,'institutional':institutional,'prediction':pred,'news':news,'notes':['ETF 排行使用 TWSE 官方基金基本資料與上市日成交資料交叉整理。','正2排行以槓桿型 ETF 中的單日正向兩倍商品分類；槓桿／反向 ETF 是以單日報酬目標設計，長期累積報酬不等於指數累積報酬的簡單兩倍。','趨勢思考為規則式市場統計，不是買賣訊號，也不是投資建議。']}; DATA_DIR.mkdir(parents=True,exist_ok=True); LATEST_PATH.write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding='utf-8'); print(f"Updated {target}: {len(stocks)} securities, {len(etfs)} ETFs, {len(positive2)} positive-2 ETFs, trend={trend['label']}({trend['score']})"); return 0
 
 if __name__=='__main__':sys.exit(main())
