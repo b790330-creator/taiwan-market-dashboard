@@ -118,6 +118,11 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .pat-card>summary .pat-name{flex:none}
 .pat-card>summary .pat-sig{color:#9eabce;font-size:12px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pat-card>summary .ic{margin-left:auto;flex:none}
+/* v1.18.0 個股趨勢圖 */
+.mtrend{margin-top:12px}
+.mtrend svg{width:100%;height:auto;display:block;background:rgba(255,255,255,.04);border:1px solid rgba(170,190,255,.16);border-radius:12px}
+.mtrend h3{margin:0 0 6px;font-size:15px}
+
 
 
   </style>
@@ -257,7 +262,46 @@ document.addEventListener('click',function(e){
       function zodiacInit(){const sel=$('zodiac-select');if(!sel)return;sel.innerHTML='<option value="">選擇星座</option>'+ZODIAC.map((z,i)=>`<option value="${i}">${z[1]} ${z[0]}（${z[2]}）</option>`).join('');const saved=ls('tw_zodiac_v1');if(saved!==null&&saved!=='')sel.value=saved;sel.onchange=()=>{ls('tw_zodiac_v1',sel.value);zodiacFlip=false;zodiacMine()};$('zodiac-birth').onchange=e=>{const i=zodiacFromBirth(e.target.value);if(i>=0){sel.value=String(i);ls('tw_zodiac_v1',String(i));zodiacFlip=false;zodiacMine()}};zodiacMine();zodiacRank()}
 
 function tarotTab(mode){const titles={stock:'<svg class="ic" aria-hidden="true"><use href="#i-cards"/></svg> 明日台股塔羅',love:'<svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg> 感情塔羅',life:'<svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg> 生活塔羅',fortune:'<svg class="ic" aria-hidden="true"><use href="#i-coin"/></svg> 財神塔羅',zodiac:'<svg class="ic" aria-hidden="true"><use href="#i-star"/></svg> 星座運勢'};['stock','love','life','fortune','zodiac'].forEach(m=>{$('tab-'+m).classList.toggle('on',m===mode);$(m+'-tarot').hidden=m!==mode});$('tarot-title').innerHTML=titles[mode]}
-      function modal(s){$('mtitle').textContent=`${s.code||''} ${s.name||''}`;$('mbody').innerHTML=`<div class="details"><div class="metric"><span class="small">收盤價</span><b>${n(s.close)}</b></div><div class="metric"><span class="small">今日漲跌</span><b class="${c(s.pct)}">${p(s.pct)}</b></div><div class="metric"><span class="small">漲跌</span><b class="${c(s.change)}">${n(s.change)}</b></div><div class="metric"><span class="small">成交金額</span><b>${Number(s.value)>0?n(Number(s.value)/1e8,1)+' 億':'—'}</b></div><div class="metric"><span class="small">成交量</span><b>${Number(s.volume)>0?n(s.volume,0):'—'}</b></div>${s.industry?'<div class="metric"><span class="small">產業別</span><b>'+esc(s.industry)+'</b></div>':''}${s.is_positive2?'<div class="metric"><span class="small">類型</span><b><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg> 正2</b></div>':''}</div><p class="small">資料日期：${esc(tradeDate)}。點擊遮罩外部可關閉。</p>`;$('modal').classList.add('show')}
+
+      let stockHistP=null;
+      function loadStockHist(){if(!stockHistP)stockHistP=fetch(`./data/stock_history.json?v=${Date.now()}`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(()=>null);return stockHistP}
+      async function fillTrend(s){
+        const hist=await loadStockHist();
+        const el=$('mtrend');if(!el||!s.code||$('mtitle').textContent.indexOf(s.code)!==0)return;
+        const btn=`<button class="expand" onclick="document.getElementById('modal').classList.remove('show');var ps=document.querySelector('.pat-sec');if(ps)ps.open=true;document.getElementById('patterns').scrollIntoView({behavior:'smooth'})">看圖形介紹</button>`;
+        const pts=hist?Object.keys(hist).sort().map(d=>[d,Number((hist[d]||{})[s.code])]).filter(x=>Number.isFinite(x[1])&&x[1]>0).slice(-60):[];
+        if(pts.length<5){el.innerHTML=`<h3>近 60 日趨勢與型態</h3><div class="small">趨勢資料待下一個交易日排程更新後顯示（官方每日收盤累積中）。</div>${btn}`;return}
+        const vs=pts.map(x=>x[1]),lo=Math.min(...vs),hi=Math.max(...vs),pad=(hi-lo)*0.08||hi*0.02||1;
+        const W=640,H=240,L=8,R=632,T=18,B=214;
+        const X=i=>L+(R-L)*(pts.length===1?0.5:i/(pts.length-1));
+        const Y=v=>T+(B-T)*(1-(v-(lo-pad))/((hi+pad)-(lo-pad)));
+        const line=pts.map((x,i)=>X(i).toFixed(1)+','+Y(x[1]).toFixed(1)).join(' ');
+        const q=(lastData&&lastData.quotes&&lastData.quotes[s.code])||[];
+        const pat=q[6]||null;
+        let marks='',note='';
+        if(pat){
+          const w=pat.type==='W底',ny=Y(Number(pat.neckline));
+          marks+=`<line x1="${L}" y1="${ny.toFixed(1)}" x2="${R}" y2="${ny.toFixed(1)}" stroke="#ffc97b" stroke-width="1.6" stroke-dasharray="6 5" opacity=".85"/><text x="${R-2}" y="${(ny-5).toFixed(1)}" fill="#ffc97b" font-size="13" text-anchor="end">頸線 ${n(pat.neckline)}</text>`;
+          (pat.points||[]).forEach((d,k)=>{
+            const i=pts.findIndex(x=>x[0]===d);if(i<0)return;
+            marks+=`<circle cx="${X(i).toFixed(1)}" cy="${Y(pts[i][1]).toFixed(1)}" r="6" fill="${w?'#64e6a1':'#ff7895'}" stroke="#0b1126" stroke-width="2"/><text x="${X(i).toFixed(1)}" y="${(Y(pts[i][1])+(w?24:-14)).toFixed(1)}" fill="${w?'#64e6a1':'#ff7895'}" font-size="13" font-weight="700" text-anchor="middle">${w?'低':'高'}${k+1} ${esc(d.slice(5))}</text>`;
+          });
+          note=`<div class="small" style="margin-top:8px"><b>${esc(pat.type)}・${esc(pat.status)}</b>：圖上兩個${w?'綠點是雙重底的兩個低點':'紅點是雙重頂的兩個高點'}（${esc((pat.points||[]).join('、'))}），黃色虛線是頸線 ${n(pat.neckline)}。${pat.status==='形成中'?(w?'收盤站上頸線才算確認反轉，未站上前都只是「形成中」。':'收盤跌破頸線才算確認轉弱，未跌破前都只是「形成中」。'):(w?'已站上頸線確認，但跌回頸線之下就是假突破。':'已跌破頸線確認，但拉回頸線之上就是假跌破。')}</div>`;
+        }else{
+          note=`<div class="small" style="margin-top:8px">目前<b>未偵測到 W 底／M 頭型態</b>（依公開規則：兩低／高點價差 2% 內、間隔 8–45 個交易日、中間反彈／回落至少 4%）。沒有型態不代表不會漲跌，只是沒有這個訊號。</div>`;
+        }
+        el.innerHTML=`<h3>近 ${pts.length} 日收盤趨勢${pat?'｜'+esc(pat.type)+'・'+esc(pat.status):''}</h3>
+        <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="近60日收盤趨勢圖">
+          <polyline points="${line}" fill="none" stroke="#8fb0ff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+          ${marks}
+          <circle cx="${X(pts.length-1).toFixed(1)}" cy="${Y(vs[vs.length-1]).toFixed(1)}" r="5" fill="#ffffff" stroke="#0b1126" stroke-width="2"/>
+          <text x="${L}" y="14" fill="#9eabce" font-size="13">高 ${n(hi)}</text>
+          <text x="${L}" y="${H-6}" fill="#9eabce" font-size="13">${esc(pts[0][0])}　低 ${n(lo)}</text>
+          <text x="${R}" y="${H-6}" fill="#9eabce" font-size="13" text-anchor="end">${esc(pts[pts.length-1][0])} 收 ${n(vs[vs.length-1])}</text>
+        </svg>${note}
+        <div class="small" style="margin-top:6px">型態是機率訊號、不是保證，假突破常見，請配合量能與大盤環境判斷，非投資建議。</div>${btn}`;
+      }
+      function modal(s){$('mtitle').textContent=`${s.code||''} ${s.name||''}`;$('mbody').innerHTML=`<div class="details"><div class="metric"><span class="small">收盤價</span><b>${n(s.close)}</b></div><div class="metric"><span class="small">今日漲跌</span><b class="${c(s.pct)}">${p(s.pct)}</b></div><div class="metric"><span class="small">漲跌</span><b class="${c(s.change)}">${n(s.change)}</b></div><div class="metric"><span class="small">成交金額</span><b>${Number(s.value)>0?n(Number(s.value)/1e8,1)+' 億':'—'}</b></div><div class="metric"><span class="small">成交量</span><b>${Number(s.volume)>0?n(s.volume,0):'—'}</b></div>${s.industry?'<div class="metric"><span class="small">產業別</span><b>'+esc(s.industry)+'</b></div>':''}${s.is_positive2?'<div class="metric"><span class="small">類型</span><b><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg> 正2</b></div>':''}</div><p class="small">資料日期：${esc(tradeDate)}。點擊遮罩外部可關閉。</p><div class="mtrend" id="mtrend"><h3>近 60 日趨勢與型態</h3><div class="small">趨勢圖載入中…</div></div>`;$('modal').classList.add('show');fillTrend(s)}
       function bind(id,items,value=false){const el=$(id),a=items||[];const draw=expanded=>{const shown=expanded?a:a.slice(0,3);el.innerHTML=shown.map(s=>`<div class="row"><span><b>${esc(s.code)}</b> ${esc(s.name)}</span><span class="${c(s.pct)}">${value?(Number(s.value)>0?n(Number(s.value)/1e8,1)+' 億':'—'):p(s.pct)}</span></div>`).join('')||'<div class="small">目前沒有資料。</div>';if(a.length>3)el.innerHTML+=`<button class="expand">${expanded?'收合排行':'展開完整排行（共 '+a.length+' 名）'}</button>`;[...el.querySelectorAll('.row')].forEach((r,i)=>r.onclick=()=>modal(shown[i]));const button=el.querySelector('.expand');if(button)button.onclick=()=>draw(!expanded)};draw(false)}
       function openInfo(title,html){$('mtitle').innerHTML=title;$('mbody').innerHTML=html;$('modal').classList.add('show')}
       const SIGN=x=>x>0?'+'+x:String(x);
@@ -290,6 +334,6 @@ function tarotTab(mode){const titles={stock:'<svg class="ic" aria-hidden="true">
       if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
     })();
   </script>
-    <footer class="small" style="text-align:center;padding:16px;opacity:.7">台股星圖 v1.17.1｜更新日期 2026-12-22</footer>
+    <footer class="small" style="text-align:center;padding:16px;opacity:.7">台股星圖 v1.18.0｜更新日期 2026-12-22</footer>
 </body>
 </html>
