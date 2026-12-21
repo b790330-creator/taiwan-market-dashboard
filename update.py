@@ -404,18 +404,27 @@ def build_rotation(index,sectors,trade_date):
             if ratio[i] is None or delta[i] is None or len(dv)<5:out.append(None)
             else:out.append((round(ratio[i],2),round(100+(delta[i]-mean(dv))/(pstdev(dv) or 1),2)))
         return out
-    points=[]
+    def quad_of(x,y):
+        return 'leading' if x>=100 and y>=100 else 'improving' if x<100 and y>=100 else 'weakening' if x>=100 else 'lagging'
+    points=[];series_by_name={}
     for s in sectors:
         name=s['name'];series=rrg_series(name)
         if not series or series[-1] is None:continue
         x,y=series[-1]
-        quad='leading' if x>=100 and y>=100 else 'improving' if x<100 and y>=100 else 'weakening' if x>=100 else 'lagging'
         tail=[list(pt) for pt in series[-6:] if pt is not None]
-        points.append({'name':name.replace('類指數',''),'x':x,'y':y,'today_pct':s['pct'],'quadrant':quad,'tail':tail})
+        short=name.replace('類指數','');series_by_name[short]=series
+        points.append({'name':short,'x':x,'y':y,'today_pct':s['pct'],'quadrant':quad_of(x,y),'tail':tail})
+    # animation frames: last up to 20 sessions, coordinates per industry
+    frames=[]
+    for i in range(max(0,len(dates)-20),len(dates)):
+        fp={}
+        for short,series in series_by_name.items():
+            if series[i] is not None:fp[short]=[series[i][0],series[i][1],quad_of(*series[i])]
+        if fp:frames.append({'date':dates[i],'points':fp})
     labels={'leading':'領先','improving':'轉強','weakening':'轉弱','lagging':'落後'}
     improving=sorted([p for p in points if p['quadrant']=='improving'],key=lambda p:p['y'],reverse=True)[:5]
     full='60日正規化' if window>=60 else f'正規化累積中（目前{window}日，目標60日）'
-    return {'method':'rrg-z','days':len(dates),'window':f'RS-Ratio × RS-Momentum（{full}，以加權指數為基準）','labels':labels,'points':points,'improving_watch':improving}
+    return {'method':'rrg-z','days':len(dates),'window':f'RS-Ratio × RS-Momentum（{full}，以加權指數為基準）','labels':labels,'points':points,'improving_watch':improving,'frames':frames}
 
 def load_predictions():
     try:return json.loads(PRED_PATH.read_text(encoding='utf-8'))
