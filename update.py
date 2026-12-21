@@ -287,7 +287,98 @@ def build_institutional_streaks(trade_date,rows=None):
                   'sell':sorted(sell,key=lambda s:(s['streak'],-s['net_lots']),reverse=True)[:10]}
     return out
 
-def build_quotes(stocks,rows):
+
+STOCK_HISTORY_PATH=DATA_DIR/'stock_history.json'
+def build_stock_history(stocks,trade_date):
+    """Accumulate official daily closes per code (STOCK_DAY_ALL by date).
+
+    Backfills to ~65 sessions on first runs (official TWSE daily files),
+    keeps 90. Returns {'dates':[...],'closes':{code:[close|None,...]}}.
+    """
+    try:hist=json.loads(STOCK_HISTORY_PATH.read_text(encoding='utf-8'))
+    except Exception:hist={}
+    hist[trade_date]={s['code']:s['close'] for s in stocks}
+    if len(hist)<65:
+        from datetime import date as _date
+        d=_date.fromisoformat(trade_date);fetched=0
+        for back in range(1,140):
+            if len(hist)>=65 or fetched>=70:break
+            day=d-timedelta(days=back)
+            if day.weekday()>=5 or day.isoformat() in hist:continue
+            try:
+                rows=load_daily_stocks(day.isoformat());fetched+=1
+                hist[day.isoformat()]={s['code']:s['close'] for s in rows}
+            except Exception:continue
+    hist=dict(sorted(hist.items())[-90:])
+    DATA_DIR.mkdir(parents=True,exist_ok=True)
+    STOCK_HISTORY_PATH.write_text(json.dumps(hist,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+    dates=sorted(hist)
+    closes={code:[hist[dt].get(code) for dt in dates] for code in hist[dates[-1]]}
+    return {'dates':dates,'closes':closes}
+
+def detect_pattern(values,dates):
+    """W-bottom / M-top on the last 60 closes. Published rules:
+    two lows/highs within 2%, 8-45 sessions apart, second point within
+    the last 18 sessions, neckline rebound/pullback at least 4%.
+    Status: forming, or neckline broken (confirmed). Probability
+    signal only, false breakouts happen; not investment advice.
+    """
+    pts=[(d,v) for d,v in zip(dates,values) if v]
+    if len(pts)<35:return None
+    pts=pts[-60:];ds=[p[0] for p in pts];vs=[p[1] for p in pts];n=len(vs)
+    def extrema(kind):
+        out=[]
+        for i in range(2,n-2):
+            w=vs[i-2:i+3]
+            if kind=='low' and vs[i]==min(w):out.append(i)
+            if kind=='high' and vs[i]==max(w):out.append(i)
+        ded=[]
+        for i in out:
+            if ded and i-ded[-1]<=2:
+                if (kind=='low' and vs[i]<vs[ded[-1]]) or (kind=='high' and vs[i]>vs[ded[-1]]):ded[-1]=i
+            else:ded.append(i)
+        return ded
+    best=None
+    for kind in ('W','M'):
+        ex=extrema('low' if kind=='W' else 'high')
+        for ai in range(len(ex)):
+            for bi in range(ai+1,len(ex)):
+                a,b=ex[ai],ex[bi]
+                if not (8<=b-a<=45) or b<n-18:continue
+                va,vb=vs[a],vs[b];avg=(va+vb)/2
+                if avg<=0 or abs(va-vb)/avg>0.02:continue
+                seg=vs[a:b+1]
+                if kind=='W':
+                    neck=max(seg)
+                    if neck<avg*1.04 or vs[-1]<min(va,vb)*0.99:continue
+                    confirmed=any(v>neck for v in vs[b+1:]) and vs[-1]>=neck*0.99
+                    if not confirmed and vs[-1]<vb*1.01:continue
+                    status='已突破頸線' if confirmed else '形成中'
+                else:
+                    neck=min(seg)
+                    if neck>avg*0.96 or vs[-1]>max(va,vb)*1.01:continue
+                    confirmed=any(v<neck for v in vs[b+1:]) and vs[-1]<=neck*1.01
+                    if not confirmed and vs[-1]>vb*0.99:continue
+                    status='已跌破頸線' if confirmed else '形成中'
+                score=b-abs(va-vb)/avg*100+(5 if confirmed else 0)
+                cand={'type':'W底' if kind=='W' else 'M頭','status':status,
+                      'neckline':round(neck,2),'points':[ds[a],ds[b]]}
+                if best is None or score>best[0]:best=(score,cand)
+    return best[1] if best else None
+
+def industry_pattern(group,hist):
+    """Pattern on an equal-weight index chained from member daily returns."""
+    if not hist or len(hist['dates'])<35:return None
+    dates=hist['dates'];level=[100.0]
+    for i in range(1,len(dates)):
+        rets=[]
+        for s in group:
+            cs=hist['closes'].get(s['code'])
+            if cs and cs[i] and cs[i-1]:rets.append(cs[i]/cs[i-1]-1)
+        level.append(level[-1]*(1+(sum(rets)/len(rets) if rets else 0)))
+    return detect_pattern(level,dates)
+
+def build_quotes(stocks,rows,hist=None):
     """Compact per-code quote + institutional lots for the watchlist UI."""
     inst={r['code']:r for r in (rows or [])}
     quotes={}
@@ -296,7 +387,8 @@ def build_quotes(stocks,rows):
         quotes[s['code']]=[s['name'],s['close'],round(s['pct'],2),
             round(r['foreign']/1000,1) if r else None,
             round(r['trust']/1000,1) if r else None,
-            round(r['dealer']/1000,1) if r else None]
+            round(r['dealer']/1000,1) if r else None,
+            detect_pattern(hist['closes'].get(s['code'],[]),hist['dates']) if hist else None]
     return quotes
 
 INDUSTRY_PATH=DATA_DIR/'industry.json'
@@ -319,7 +411,7 @@ def load_industry_map():
 
 PRED_PATH=DATA_DIR/'predictions.json'
 
-def build_industry_rank(stocks):
+def build_industry_rank(stocks,hist=None):
     """Rank TWSE industries by a transparent 0-100 strength score.
 
     Score = 45% average constituent pct (capped at +/-5% -> 0..100)
@@ -348,10 +440,10 @@ def build_industry_rank(stocks):
         score=round(.45*pct_score+.35*breadth+.20*turnover_score,1)
         leaders=[{'code':s['code'],'name':s['name'],'pct':round(s['pct'],2),'close':s['close']} for s in sorted(g,key=lambda s:s['pct'],reverse=True)[:3]]
         members=[[s['code'],s['name'],round(s['pct'],2)] for s in sorted(g,key=lambda s:s['pct'],reverse=True)]
-        rows.append({'name':name,'score':score,'avg_pct':round(avg,2),'breadth':round(breadth,1),'up':up,'down':down,'count':len(g),'turnover_share':round(share*100,2),'leaders':leaders,'members':members})
+        rows.append({'name':name,'score':score,'avg_pct':round(avg,2),'breadth':round(breadth,1),'up':up,'down':down,'count':len(g),'turnover_share':round(share*100,2),'leaders':leaders,'members':members,'pattern':industry_pattern(g,hist)})
     rows.sort(key=lambda r:r['score'],reverse=True)
     for i,r in enumerate(rows,1):r['rank']=i
-    return {'formula':'分數＝45% 平均漲跌（±5% 封頂）＋35% 上漲家數比＋20% 成交值占比（對數縮放）','top':rows[:10],'bottom':rows[-5:][::-1],'total_industries':len(rows)}
+    return {'formula':'分數＝45% 平均漲跌（±5% 封頂）＋35% 上漲家數比＋20% 成交值占比（對數縮放）','top':rows[:10],'bottom':rows[-5:][::-1],'total_industries':len(rows),'pattern_days':len(hist['dates']) if hist else 0}
 
 SECTOR_HISTORY_PATH=DATA_DIR/'sector_history.json'
 def build_rotation(index,sectors,trade_date):
@@ -619,7 +711,9 @@ def main():
     institutional=load_daily_institutional(target,inst_rows)
     try:inst_streaks=build_institutional_streaks(target,inst_rows) if inst_rows else {}
     except Exception as e:print(f'Institutional streaks unavailable: {e}');inst_streaks={}
+    try:stock_hist=build_stock_history(stocks,target)
+    except Exception as e:print(f'Stock history unavailable: {e}');stock_hist=None
     pred=predict_next(index,market,margin,load_close_series(target,index)); pred['track']=update_prediction_log(target,index,pred)
-    payload={'generated_at':now.isoformat(),'trade_date':target,'source':'TWSE official RWD + OpenAPI','data_status':{'state':'current','checked_at':now.isoformat(),'message':'已取得當日官方收盤資料'},'market':{**market,'turnover_billion':market['turnover']/1e8,'index':index},'trend':trend,'watchlist':watch,'gainers':gainers,'losers':losers,'active':active,'stocks':volume_top,'etf_count':len(etfs),'etf_active':etf_active,'etf_gainers':etf_gainers,'etf_losers':etf_losers,'positive2_count':len(positive2),'positive2_rank':positive2_rank,'positive2_active':positive2_active,'industry_rank':build_industry_rank(stocks),'rotation':build_rotation(index,sectors,target),'sectors_up':sorted(sectors,key=lambda x:x['pct'],reverse=True)[:8],'sectors_down':sorted(sectors,key=lambda x:x['pct'])[:8],'margin':margin,'institutional':institutional,'institutional_streaks':inst_streaks,'quotes':build_quotes(stocks,inst_rows),'prediction':pred,'news':news,'notes':['ETF 排行使用 TWSE 官方基金基本資料與上市日成交資料交叉整理。','正2排行以槓桿型 ETF 中的單日正向兩倍商品分類；槓桿／反向 ETF 是以單日報酬目標設計，長期累積報酬不等於指數累積報酬的簡單兩倍。','趨勢思考為規則式市場統計，不是買賣訊號，也不是投資建議。']}; DATA_DIR.mkdir(parents=True,exist_ok=True); LATEST_PATH.write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding='utf-8'); print(f"Updated {target}: {len(stocks)} securities, {len(etfs)} ETFs, {len(positive2)} positive-2 ETFs, trend={trend['label']}({trend['score']})"); return 0
+    payload={'generated_at':now.isoformat(),'trade_date':target,'source':'TWSE official RWD + OpenAPI','data_status':{'state':'current','checked_at':now.isoformat(),'message':'已取得當日官方收盤資料'},'market':{**market,'turnover_billion':market['turnover']/1e8,'index':index},'trend':trend,'watchlist':watch,'gainers':gainers,'losers':losers,'active':active,'stocks':volume_top,'etf_count':len(etfs),'etf_active':etf_active,'etf_gainers':etf_gainers,'etf_losers':etf_losers,'positive2_count':len(positive2),'positive2_rank':positive2_rank,'positive2_active':positive2_active,'industry_rank':build_industry_rank(stocks,stock_hist),'rotation':build_rotation(index,sectors,target),'sectors_up':sorted(sectors,key=lambda x:x['pct'],reverse=True)[:8],'sectors_down':sorted(sectors,key=lambda x:x['pct'])[:8],'margin':margin,'institutional':institutional,'institutional_streaks':inst_streaks,'quotes':build_quotes(stocks,inst_rows,stock_hist),'prediction':pred,'news':news,'notes':['ETF 排行使用 TWSE 官方基金基本資料與上市日成交資料交叉整理。','正2排行以槓桿型 ETF 中的單日正向兩倍商品分類；槓桿／反向 ETF 是以單日報酬目標設計，長期累積報酬不等於指數累積報酬的簡單兩倍。','趨勢思考為規則式市場統計，不是買賣訊號，也不是投資建議。']}; DATA_DIR.mkdir(parents=True,exist_ok=True); LATEST_PATH.write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding='utf-8'); print(f"Updated {target}: {len(stocks)} securities, {len(etfs)} ETFs, {len(positive2)} positive-2 ETFs, trend={trend['label']}({trend['score']})"); return 0
 
 if __name__=='__main__':sys.exit(main())
