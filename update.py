@@ -347,7 +347,8 @@ def build_industry_rank(stocks):
         pct_score=(max(-5,min(5,avg))+5)/10*100
         score=round(.45*pct_score+.35*breadth+.20*turnover_score,1)
         leaders=[{'code':s['code'],'name':s['name'],'pct':round(s['pct'],2),'close':s['close']} for s in sorted(g,key=lambda s:s['pct'],reverse=True)[:3]]
-        rows.append({'name':name,'score':score,'avg_pct':round(avg,2),'breadth':round(breadth,1),'up':up,'down':down,'count':len(g),'turnover_share':round(share*100,2),'leaders':leaders})
+        members=[[s['code'],s['name'],round(s['pct'],2)] for s in sorted(g,key=lambda s:s['pct'],reverse=True)]
+        rows.append({'name':name,'score':score,'avg_pct':round(avg,2),'breadth':round(breadth,1),'up':up,'down':down,'count':len(g),'turnover_share':round(share*100,2),'leaders':leaders,'members':members})
     rows.sort(key=lambda r:r['score'],reverse=True)
     for i,r in enumerate(rows,1):r['rank']=i
     return {'formula':'分數＝45% 平均漲跌（±5% 封頂）＋35% 上漲家數比＋20% 成交值占比（對數縮放）','top':rows[:10],'bottom':rows[-5:][::-1],'total_industries':len(rows)}
@@ -423,8 +424,17 @@ def build_rotation(index,sectors,trade_date):
         if fp:frames.append({'date':dates[i],'points':fp})
     labels={'leading':'領先','improving':'轉強','weakening':'轉弱','lagging':'落後'}
     improving=sorted([p for p in points if p['quadrant']=='improving'],key=lambda p:p['y'],reverse=True)[:5]
+    transitions={'window_days':5,'to_leading':[],'to_weakening':[]}
+    for short,series in series_by_name.items():
+        for i in range(max(1,len(dates)-5),len(dates)):
+            if series[i] is None or series[i-1] is None:continue
+            prev,cur=quad_of(*series[i-1]),quad_of(*series[i])
+            if prev=='improving' and cur=='leading':transitions['to_leading'].append({'name':short,'date':dates[i]})
+            elif prev=='leading' and cur=='weakening':transitions['to_weakening'].append({'name':short,'date':dates[i]})
+    transitions['to_leading'].sort(key=lambda r:r['date'],reverse=True)
+    transitions['to_weakening'].sort(key=lambda r:r['date'],reverse=True)
     full='60日正規化' if window>=60 else f'正規化累積中（目前{window}日，目標60日）'
-    return {'method':'rrg-z','days':len(dates),'window':f'RS-Ratio × RS-Momentum（{full}，以加權指數為基準）','labels':labels,'points':points,'improving_watch':improving,'frames':frames}
+    return {'method':'rrg-z','days':len(dates),'window':f'RS-Ratio × RS-Momentum（{full}，以加權指數為基準）','labels':labels,'points':points,'improving_watch':improving,'frames':frames,'transitions':transitions}
 
 def load_predictions():
     try:return json.loads(PRED_PATH.read_text(encoding='utf-8'))
