@@ -443,7 +443,36 @@ def build_industry_rank(stocks,hist=None):
         rows.append({'name':name,'score':score,'avg_pct':round(avg,2),'breadth':round(breadth,1),'up':up,'down':down,'count':len(g),'turnover_share':round(share*100,2),'leaders':leaders,'members':members,'pattern':industry_pattern(g,hist)})
     rows.sort(key=lambda r:r['score'],reverse=True)
     for i,r in enumerate(rows,1):r['rank']=i
-    return {'formula':'分數＝45% 平均漲跌（±5% 封頂）＋35% 上漲家數比＋20% 成交值占比（對數縮放）','top':rows[:10],'bottom':rows[-5:][::-1],'total_industries':len(rows),'pattern_days':len(hist['dates']) if hist else 0}
+    all_rows=sorted(({'name':r['name'],'avg_pct':r['avg_pct'],'turnover_share':r['turnover_share'],'count':r['count'],'up':r['up'],'down':r['down']} for r in rows),key=lambda r:r['turnover_share'],reverse=True)
+    return {'formula':'分數＝45% 平均漲跌（±5% 封頂）＋35% 上漲家數比＋20% 成交值占比（對數縮放）','top':rows[:10],'bottom':rows[-5:][::-1],'all':all_rows,'total_industries':len(rows),'pattern_days':len(hist['dates']) if hist else 0}
+
+def build_inst_flow(stocks,rows,trade_date):
+    """Institutional net flow aggregated by TWSE industry.
+
+    Amount per industry = sum(net shares x close) / 1e8 (NT$ 100M, 億),
+    an estimate using closing prices; lots = net shares / 1000.
+    ETFs and codes without an industry classification are excluded
+    (counted in 'excluded'). Source: official T86 + industry map.
+    """
+    if not rows:return {}
+    by_code={s['code']:s for s in stocks}
+    agg={};excluded=0
+    for r in rows:
+        s=by_code.get(r['code']);ind=(s or {}).get('industry')
+        if not s or not ind or ind=='管理股票' or not s.get('close'):
+            excluded+=1;continue
+        a=agg.setdefault(ind,{'name':ind,'foreign':0.0,'trust':0.0,'dealer':0.0,
+                              'foreign_lots':0.0,'trust_lots':0.0,'dealer_lots':0.0})
+        for k in ('foreign','trust','dealer'):
+            a[k]+=r[k]*s['close']/1e8
+            a[k+'_lots']+=r[k]/1000
+    if not agg:return {}
+    out={'date':trade_date,'unit':'億元','excluded':excluded,
+         'formula':'金額＝Σ（買賣超股數 × 收盤價）÷ 1 億，為收盤價換算估計；ETF 與無產業分類者不計入'}
+    for k in ('foreign','trust','dealer'):
+        items=[{'name':a['name'],'amount':round(a[k],2),'lots':round(a[k+'_lots'],1)} for a in agg.values()]
+        out[k]=sorted(items,key=lambda x:x['amount'],reverse=True)
+    return out
 
 SECTOR_HISTORY_PATH=DATA_DIR/'sector_history.json'
 def build_rotation(index,sectors,trade_date):
@@ -614,6 +643,14 @@ def backfill_missing_fields(trade_date,now=None):
                     if r and len(q)>=6:q[3]=round(r['foreign']/1000,1);q[4]=round(r['trust']/1000,1);q[5]=round(r['dealer']/1000,1)
             except Exception as e:print(f'Streak backfill failed: {e}')
         else:print(f'Institutional data for {trade_date} still not published yet.')
+    if not payload.get('inst_flow'):
+        try:
+            rows=load_institutional_rows(trade_date)
+            imap=load_industry_map()
+            synth=[{'code':code,'close':q[1],'industry':imap.get(code)} for code,q in (payload.get('quotes') or {}).items() if len(q)>=2]
+            flow=build_inst_flow(synth,rows,trade_date)
+            if flow:payload['inst_flow']=flow;changed.append('inst_flow')
+        except Exception as e:print(f'Inst flow backfill failed: {e}')
     if not payload.get('news'):
         try:news=parse_news(get_json(ENDPOINTS['news'],attempts=4))
         except Exception as e:news=[];print(f'News backfill failed: {e}')
@@ -714,6 +751,6 @@ def main():
     try:stock_hist=build_stock_history(stocks,target)
     except Exception as e:print(f'Stock history unavailable: {e}');stock_hist=None
     pred=predict_next(index,market,margin,load_close_series(target,index)); pred['track']=update_prediction_log(target,index,pred)
-    payload={'generated_at':now.isoformat(),'trade_date':target,'source':'TWSE official RWD + OpenAPI','data_status':{'state':'current','checked_at':now.isoformat(),'message':'已取得當日官方收盤資料'},'market':{**market,'turnover_billion':market['turnover']/1e8,'index':index},'trend':trend,'watchlist':watch,'gainers':gainers,'losers':losers,'active':active,'stocks':volume_top,'etf_count':len(etfs),'etf_active':etf_active,'etf_gainers':etf_gainers,'etf_losers':etf_losers,'positive2_count':len(positive2),'positive2_rank':positive2_rank,'positive2_active':positive2_active,'industry_rank':build_industry_rank(stocks,stock_hist),'rotation':build_rotation(index,sectors,target),'sectors_up':sorted(sectors,key=lambda x:x['pct'],reverse=True)[:8],'sectors_down':sorted(sectors,key=lambda x:x['pct'])[:8],'margin':margin,'institutional':institutional,'institutional_streaks':inst_streaks,'quotes':build_quotes(stocks,inst_rows,stock_hist),'prediction':pred,'news':news,'notes':['ETF 排行使用 TWSE 官方基金基本資料與上市日成交資料交叉整理。','正2排行以槓桿型 ETF 中的單日正向兩倍商品分類；槓桿／反向 ETF 是以單日報酬目標設計，長期累積報酬不等於指數累積報酬的簡單兩倍。','趨勢思考為規則式市場統計，不是買賣訊號，也不是投資建議。']}; DATA_DIR.mkdir(parents=True,exist_ok=True); LATEST_PATH.write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding='utf-8'); print(f"Updated {target}: {len(stocks)} securities, {len(etfs)} ETFs, {len(positive2)} positive-2 ETFs, trend={trend['label']}({trend['score']})"); return 0
+    payload={'generated_at':now.isoformat(),'trade_date':target,'source':'TWSE official RWD + OpenAPI','data_status':{'state':'current','checked_at':now.isoformat(),'message':'已取得當日官方收盤資料'},'market':{**market,'turnover_billion':market['turnover']/1e8,'index':index},'trend':trend,'watchlist':watch,'gainers':gainers,'losers':losers,'active':active,'stocks':volume_top,'etf_count':len(etfs),'etf_active':etf_active,'etf_gainers':etf_gainers,'etf_losers':etf_losers,'positive2_count':len(positive2),'positive2_rank':positive2_rank,'positive2_active':positive2_active,'industry_rank':build_industry_rank(stocks,stock_hist),'rotation':build_rotation(index,sectors,target),'sectors_up':sorted(sectors,key=lambda x:x['pct'],reverse=True)[:8],'sectors_down':sorted(sectors,key=lambda x:x['pct'])[:8],'margin':margin,'institutional':institutional,'institutional_streaks':inst_streaks,'inst_flow':build_inst_flow(stocks,inst_rows,target),'quotes':build_quotes(stocks,inst_rows,stock_hist),'prediction':pred,'news':news,'notes':['ETF 排行使用 TWSE 官方基金基本資料與上市日成交資料交叉整理。','正2排行以槓桿型 ETF 中的單日正向兩倍商品分類；槓桿／反向 ETF 是以單日報酬目標設計，長期累積報酬不等於指數累積報酬的簡單兩倍。','趨勢思考為規則式市場統計，不是買賣訊號，也不是投資建議。']}; DATA_DIR.mkdir(parents=True,exist_ok=True); LATEST_PATH.write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding='utf-8'); print(f"Updated {target}: {len(stocks)} securities, {len(etfs)} ETFs, {len(positive2)} positive-2 ETFs, trend={trend['label']}({trend['score']})"); return 0
 
 if __name__=='__main__':sys.exit(main())
