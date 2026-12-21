@@ -354,59 +354,68 @@ def build_industry_rank(stocks):
 
 SECTOR_HISTORY_PATH=DATA_DIR/'sector_history.json'
 def build_rotation(index,sectors,trade_date):
-    """RRG-style industry rotation vs TAIEX from official sector indices.
+    """RRG industry rotation vs TAIEX (100/100 center), official sector indices.
 
-    Maintains docs/data/sector_history.json (daily sector pct). On first
-    run it backfills up to ~25 trading days from TWSE MI_INDEX files;
-    holidays simply fail and are skipped. X = 20-day relative return vs
-    TAIEX (%), Y = last-5-day relative return minus prior-5-day (%).
-    Quadrants: leading (x>0,y>0), improving (x<0,y>0), weakening
-    (x>0,y<0), lagging (x<0,y<0). Not investment advice.
+    Maintains docs/data/sector_history.json (daily sector pct), backfilled
+    from TWSE MI_INDEX to ~90 trading days, retained 120. Published
+    approximation of the JdK RRG method (exact JdK normalization is
+    proprietary): RS = cumulative relative index of the sector vs TAIEX;
+    RS-Ratio = 100 + z-score of RS over up to 60 sessions;
+    RS-Momentum = 100 + z-score of the 10-session change in RS-Ratio
+    (5-session while history is under 40 days). Quadrants split at
+    100/100: leading, improving, weakening, lagging. Not investment advice.
     """
     try:hist=json.loads(SECTOR_HISTORY_PATH.read_text(encoding='utf-8'))
     except Exception:hist={}
     hist[trade_date]={'index_pct':index['pct'],'sectors':{s['name']:s['pct'] for s in sectors}}
-    if len(hist)<15:
+    if len(hist)<90:
         from datetime import date as _date
         d=_date.fromisoformat(trade_date)
-        for back in range(1,45):
-            if len(hist)>=25:break
+        for back in range(1,175):
+            if len(hist)>=90:break
             day=d-timedelta(days=back)
             if day.weekday()>=5 or day.isoformat() in hist:continue
             try:
                 idx,sec=load_daily_indices(day.isoformat())
                 hist[day.isoformat()]={'index_pct':idx['pct'],'sectors':{s['name']:s['pct'] for s in sec}}
             except Exception:continue
-    hist=dict(sorted(hist.items())[-60:])
+    hist=dict(sorted(hist.items())[-120:])
     DATA_DIR.mkdir(parents=True,exist_ok=True)
     SECTOR_HISTORY_PATH.write_text(json.dumps(hist,ensure_ascii=False),encoding='utf-8')
     dates=sorted(hist)
-    def rel(name,days):
-        r=1.0
-        for dt in dates[-days:]:
-            sp=hist[dt]['sectors'].get(name); ip=hist[dt]['index_pct']
+    def mean(v):return sum(v)/len(v)
+    def pstdev(v):
+        m=mean(v);return (sum((x-m)**2 for x in v)/len(v))**0.5
+    window=min(60,len(dates));lag=10 if len(dates)>=40 else 5
+    def rrg_series(name):
+        rs=[];v=100.0
+        for dt in dates:
+            sp=hist[dt]['sectors'].get(name)
             if sp is None:return None
-            r*=(1+sp/100)/(1+ip/100)
-        return (r-1)*100
+            v*=(1+sp/100)/(1+hist[dt]['index_pct']/100);rs.append(v)
+        ratio=[]
+        for i in range(len(rs)):
+            w=rs[max(0,i-window+1):i+1]
+            ratio.append(100+(rs[i]-mean(w))/(pstdev(w) or 1) if len(w)>=15 else None)
+        delta=[(ratio[i]-ratio[i-lag]) if ratio[i] is not None and ratio[i-lag] is not None else None for i in range(len(rs))]
+        out=[]
+        for i in range(len(rs)):
+            dv=[x for x in delta[:i+1] if x is not None][-60:]
+            if ratio[i] is None or delta[i] is None or len(dv)<5:out.append(None)
+            else:out.append((round(ratio[i],2),round(100+(delta[i]-mean(dv))/(pstdev(dv) or 1),2)))
+        return out
     points=[]
     for s in sectors:
-        name=s['name']; x=rel(name,20)
-        if x is None:continue
-        recent=rel(name,5)
-        # prior 5 days: recompute on the window ending 5 days ago
-        saved=dates[:]; dates_local=saved[:-5]
-        r=1.0; ok=True
-        for dt in dates_local[-5:]:
-            sp=hist[dt]['sectors'].get(name)
-            if sp is None:ok=False;break
-            r*=(1+sp/100)/(1+hist[dt]['index_pct']/100)
-        if not ok or recent is None:continue
-        y=recent-(r-1)*100
-        quad='leading' if x>0 and y>0 else 'improving' if x<0 and y>0 else 'weakening' if x>0 else 'lagging'
-        points.append({'name':name.replace('類指數',''),'x':round(x,2),'y':round(y,2),'today_pct':s['pct'],'quadrant':quad})
+        name=s['name'];series=rrg_series(name)
+        if not series or series[-1] is None:continue
+        x,y=series[-1]
+        quad='leading' if x>=100 and y>=100 else 'improving' if x<100 and y>=100 else 'weakening' if x>=100 else 'lagging'
+        tail=[list(pt) for pt in series[-6:] if pt is not None]
+        points.append({'name':name.replace('類指數',''),'x':x,'y':y,'today_pct':s['pct'],'quadrant':quad,'tail':tail})
     labels={'leading':'領先','improving':'轉強','weakening':'轉弱','lagging':'落後'}
     improving=sorted([p for p in points if p['quadrant']=='improving'],key=lambda p:p['y'],reverse=True)[:5]
-    return {'days':len(dates),'window':'近20日相對大盤（X）× 近5日動能變化（Y）','labels':labels,'points':points,'improving_watch':improving}
+    full='60日正規化' if window>=60 else f'正規化累積中（目前{window}日，目標60日）'
+    return {'method':'rrg-z','days':len(dates),'window':f'RS-Ratio × RS-Momentum（{full}，以加權指數為基準）','labels':labels,'points':points,'improving_watch':improving}
 
 def load_predictions():
     try:return json.loads(PRED_PATH.read_text(encoding='utf-8'))
