@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-22T11:59:00.489765+08:00",
+  "generated_at": "2026-12-22T13:16:55.767025+08:00",
   "trade_date": "2026-12-21",
   "source": "TWSE official RWD + OpenAPI",
   "data_status": {
     "state": "current",
-    "checked_at": "2026-12-22T11:59:00.489765+08:00",
+    "checked_at": "2026-12-22T13:16:55.767025+08:00",
     "message": "已取得當日官方收盤資料"
   },
   "market": {
@@ -16093,5 +16093,239 @@
         "trust_lots": 5030.6
       }
     ]
+  },
+  "signals": {
+    "date": "2026-12-21",
+    "formula": "評分：產業強勢榜前10（第1名20分遞減）＋題材強勢前5（最高10分）＋輪動圖所屬類股領先10/轉強12分（轉弱扣10、落後扣5）＋外資/投信連買3日以上（每類最高15分）＋W底形成中10/已突破頸線15分（M頭扣20）＋站上月線5分；漲停（≥9.5%）扣5分避免追高。取前5檔且至少2個理由。退場：原入選理由類別全部消失、或跌破月線、或報酬≤-7%、或持有滿20個交易日，標記退場並記錄報酬。勝率＝已退場訊號中報酬>0占比，另追蹤入選後5/20日報酬。",
+    "today": [
+      {
+        "code": "2451",
+        "name": "創見",
+        "close": 280.5,
+        "pct": 7.68,
+        "score": 45,
+        "reasons": [
+          "所屬半導體業強勢榜第1名",
+          "輪動圖所屬類股在領先區",
+          "投信連買9日（累計+13,735張）"
+        ],
+        "industry": "半導體業"
+      },
+      {
+        "code": "3661",
+        "name": "世芯-KY",
+        "close": 4695.0,
+        "pct": 2.4,
+        "score": 45,
+        "reasons": [
+          "所屬半導體業強勢榜第1名",
+          "輪動圖所屬類股在領先區",
+          "投信連買16日（累計+1,909張）"
+        ],
+        "industry": "半導體業"
+      },
+      {
+        "code": "3413",
+        "name": "京鼎",
+        "close": 245.5,
+        "pct": 2.08,
+        "score": 45,
+        "reasons": [
+          "所屬半導體業強勢榜第1名",
+          "輪動圖所屬類股在領先區",
+          "外資連買11日（累計+921張）"
+        ],
+        "industry": "半導體業"
+      },
+      {
+        "code": "6579",
+        "name": "研揚",
+        "close": 167.0,
+        "pct": 5.36,
+        "score": 39,
+        "reasons": [
+          "所屬電腦及週邊設備業強勢榜第4名",
+          "輪動圖所屬類股在領先區",
+          "外資連買15日（累計+1,270張）"
+        ],
+        "industry": "電腦及週邊設備業"
+      },
+      {
+        "code": "2382",
+        "name": "廣達",
+        "close": 285.5,
+        "pct": 1.6,
+        "score": 39,
+        "reasons": [
+          "所屬電腦及週邊設備業強勢榜第4名",
+          "輪動圖所屬類股在領先區",
+          "投信連買10日（累計+45,009張）"
+        ],
+        "industry": "電腦及週邊設備業"
+      }
+    ],
+    "active": [
+      {
+        "date": "2026-12-21",
+        "code": "2451",
+        "name": "創見",
+        "entry_price": 280.5,
+        "score": 45,
+        "reasons": [
+          "所屬半導體業強勢榜第1名",
+          "輪動圖所屬類股在領先區",
+          "投信連買9日（累計+13,735張）"
+        ],
+        "factors": [
+          "industry",
+          "inst",
+          "rotation"
+        ],
+        "status": "active",
+        "last_checked": "2026-12-21",
+        "current_price": 280.5,
+        "return_pct": 0.0,
+        "held_sessions": 0,
+        "ret5": null,
+        "ret20": null,
+        "exit_date": null,
+        "exit_price": null,
+        "exit_return": null,
+        "exit_reasons": []
+      },
+      {
+        "date": "2026-12-21",
+        "code": "3661",
+        "name": "世芯-KY",
+        "entry_price": 4695.0,
+        "score": 45,
+        "reasons": [
+          "所屬半導體業強勢榜第1名",
+          "輪動圖所屬類股在領先區",
+          "投信連買16日（累計+1,909張）"
+        ],
+        "factors": [
+          "industry",
+          "inst",
+          "rotation"
+        ],
+        "status": "active",
+        "last_checked": "2026-12-21",
+        "current_price": 4695.0,
+        "return_pct": 0.0,
+        "held_sessions": 0,
+        "ret5": null,
+        "ret20": null,
+        "exit_date": null,
+        "exit_price": null,
+        "exit_return": null,
+        "exit_reasons": []
+      },
+      {
+        "date": "2026-12-21",
+        "code": "3413",
+        "name": "京鼎",
+        "entry_price": 245.5,
+        "score": 45,
+        "reasons": [
+          "所屬半導體業強勢榜第1名",
+          "輪動圖所屬類股在領先區",
+          "外資連買11日（累計+921張）"
+        ],
+        "factors": [
+          "industry",
+          "inst",
+          "rotation"
+        ],
+        "status": "active",
+        "last_checked": "2026-12-21",
+        "current_price": 245.5,
+        "return_pct": 0.0,
+        "held_sessions": 0,
+        "ret5": null,
+        "ret20": null,
+        "exit_date": null,
+        "exit_price": null,
+        "exit_return": null,
+        "exit_reasons": []
+      },
+      {
+        "date": "2026-12-21",
+        "code": "6579",
+        "name": "研揚",
+        "entry_price": 167.0,
+        "score": 39,
+        "reasons": [
+          "所屬電腦及週邊設備業強勢榜第4名",
+          "輪動圖所屬類股在領先區",
+          "外資連買15日（累計+1,270張）"
+        ],
+        "factors": [
+          "industry",
+          "inst",
+          "rotation"
+        ],
+        "status": "active",
+        "last_checked": "2026-12-21",
+        "current_price": 167.0,
+        "return_pct": 0.0,
+        "held_sessions": 0,
+        "ret5": null,
+        "ret20": null,
+        "exit_date": null,
+        "exit_price": null,
+        "exit_return": null,
+        "exit_reasons": []
+      },
+      {
+        "date": "2026-12-21",
+        "code": "2382",
+        "name": "廣達",
+        "entry_price": 285.5,
+        "score": 39,
+        "reasons": [
+          "所屬電腦及週邊設備業強勢榜第4名",
+          "輪動圖所屬類股在領先區",
+          "投信連買10日（累計+45,009張）"
+        ],
+        "factors": [
+          "industry",
+          "inst",
+          "rotation"
+        ],
+        "status": "active",
+        "last_checked": "2026-12-21",
+        "current_price": 285.5,
+        "return_pct": 0.0,
+        "held_sessions": 0,
+        "ret5": null,
+        "ret20": null,
+        "exit_date": null,
+        "exit_price": null,
+        "exit_return": null,
+        "exit_reasons": []
+      }
+    ],
+    "exited": [],
+    "stats": {
+      "total": 5,
+      "active": 5,
+      "closed": {
+        "n": 0,
+        "win_rate": null,
+        "avg": null
+      },
+      "ret5": {
+        "n": 0,
+        "win_rate": null,
+        "avg": null
+      },
+      "ret20": {
+        "n": 0,
+        "win_rate": null,
+        "avg": null
+      }
+    },
+    "note": "訊號自上線日起累積、不回填歷史；入選價為訊號日官方收盤。勝率不保證、非投資建議。"
   }
 }
