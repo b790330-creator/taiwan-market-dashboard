@@ -614,6 +614,154 @@ def build_inst_switch(trade_date):
     return {'from':dates[0],'to':dates[-1],'days':len(dates),'unit':'張',
             'trust_buy_foreign_sell':switch,'both_buy':both}
 
+
+SIGNALS_PATH=DATA_DIR/'signals.json'
+SIGNAL_FORMULA=('評分：產業強勢榜前10（第1名20分遞減）＋題材強勢前5（最高10分）'
+  '＋輪動圖所屬類股領先10/轉強12分（轉弱扣10、落後扣5）'
+  '＋外資/投信連買3日以上（每類最高15分）＋W底形成中10/已突破頸線15分（M頭扣20）'
+  '＋站上月線5分；漲停（≥9.5%）扣5分避免追高。取前5檔且至少2個理由。'
+  '退場：原入選理由類別全部消失、或跌破月線、或報酬≤-7%、或持有滿20個交易日，'
+  '標記退場並記錄報酬。勝率＝已退場訊號中報酬>0占比，另追蹤入選後5/20日報酬。')
+
+def _signal_candidates(stocks,industry_rank,theme_rank,rotation,inst_streaks,stock_hist):
+    """Score every listed company stock; return {code: candidate}."""
+    ind_rank={r['name']:r['rank'] for r in (industry_rank or {}).get('top',[])}
+    theme_best={}
+    for t in (theme_rank or {}).get('themes',[])[:5]:
+        for m in t.get('members',[]):
+            if m[0] not in theme_best or t['rank']<theme_best[m[0]][0]:
+                theme_best[m[0]]=(t['rank'],t['name'],t['score'])
+    quad={}
+    for pt in (rotation or {}).get('points',[]):
+        quad[pt['name']]=pt['quadrant']
+    def quad_of(ind):
+        if not ind:return None
+        core=ind.replace('工業','').replace('業','')
+        for name,q in quad.items():
+            if name in ind or core in name:return q
+        return None
+    streak={}
+    for key,label in (('foreign','外資'),('trust','投信')):
+        for x in ((inst_streaks or {}).get(key) or {}).get('buy',[]):
+            if x['streak']>=3:streak.setdefault(x['code'],[]).append((label,x['streak'],x['net_lots']))
+    out={}
+    for s in stocks or []:
+        ind=s.get('industry')
+        if not ind or ind=='管理股票' or not s.get('close'):continue
+        score=0;reasons=[];factors=[]
+        r=ind_rank.get(ind)
+        if r:
+            score+=(11-r)*2;reasons.append(f"所屬{ind}強勢榜第{r}名");factors.append('industry')
+        tb=theme_best.get(s['code'])
+        if tb:
+            score+=(6-tb[0])*2;reasons.append(f"題材「{tb[1]}」強勢第{tb[0]}名（{tb[2]}分）");factors.append('theme')
+        q=quad_of(ind)
+        if q=='leading':score+=10;reasons.append('輪動圖所屬類股在領先區');factors.append('rotation')
+        elif q=='improving':score+=12;reasons.append('輪動圖所屬類股在轉強區');factors.append('rotation')
+        elif q=='weakening':score-=10
+        elif q=='lagging':score-=5
+        for label,days,lots in streak.get(s['code'],[]):
+            score+=min(15,days*3);reasons.append(f"{label}連買{days}日（累計{lots:+,.0f}張）");factors.append('inst')
+        pat=None;ma20=None
+        if stock_hist:
+            series=[v for v in stock_hist['closes'].get(s['code'],[]) if v]
+            if len(series)>=20:ma20=sum(series[-20:])/20
+            pat=detect_pattern(stock_hist['closes'].get(s['code'],[]),stock_hist['dates'])
+        if pat and pat['type']=='W底':
+            score+=15 if pat['status']=='已突破頸線' else 10
+            reasons.append(f"W底{pat['status']}（頸線{pat['neckline']}）");factors.append('pattern')
+        elif pat and pat['type']=='M頭':
+            score-=20
+        if ma20 and s['close']>ma20:
+            score+=5;reasons.append('站上月線');factors.append('ma20')
+        if s.get('pct',0)>=9.5:score-=5
+        out[s['code']]={'code':s['code'],'name':s['name'],'close':s['close'],'pct':round(s.get('pct',0),2),
+                        'industry':ind,'score':score,'reasons':reasons,'factors':sorted(set(factors)),
+                        'pattern':pat,'ma20':round(ma20,2) if ma20 else None}
+    return out
+
+def build_signals(stocks,industry_rank,theme_rank,rotation,inst_streaks,stock_hist,trade_date):
+    """Daily focus signals + exit checks + win-rate tracking.
+
+    History lives in docs/data/signals.json and accumulates from launch;
+    no past signals are fabricated. Entry price = signal-day official
+    close. Returns the summary embedded in latest.json.
+    """
+    cands=_signal_candidates(stocks,industry_rank,theme_rank,rotation,inst_streaks,stock_hist)
+    try:store=json.loads(SIGNALS_PATH.read_text(encoding='utf-8'))
+    except Exception:store={'signals':[]}
+    sigs=store.get('signals',[])
+    dates=(stock_hist or {}).get('dates',[])
+    def sessions_since(d0):
+        if d0 in dates and trade_date in dates:
+            return dates.index(trade_date)-dates.index(d0)
+        return None
+    def close_on(code,idx):
+        if not stock_hist or idx<0 or idx>=len(dates):return None
+        return stock_hist['closes'].get(code,[None]*len(dates))[idx]
+    # daily re-check of active signals from earlier days
+    for sig in sigs:
+        if sig['status']!='active':continue
+        cur=cands.get(sig['code'])
+        price=cur['close'] if cur else sig.get('current_price')
+        if price:
+            sig['current_price']=price
+            sig['return_pct']=round((price/sig['entry_price']-1)*100,2)
+        sig['last_checked']=trade_date
+        held=sessions_since(sig['date'])
+        if held is not None:
+            sig['held_sessions']=held
+            base=dates.index(sig['date'])
+            for k in (5,20):
+                if held>=k and sig.get(f'ret{k}') is None:
+                    px=close_on(sig['code'],base+k)
+                    if px:sig[f'ret{k}']=round((px/sig['entry_price']-1)*100,2)
+        if sig['date']>=trade_date:continue
+        gone=[f for f in sig.get('factors',[]) if not cur or f not in cur['factors']]
+        hard=[]
+        if cur and cur['ma20'] and cur['close']<cur['ma20']:hard.append('跌破月線')
+        if sig.get('return_pct') is not None and sig['return_pct']<=-7:hard.append('報酬達-7%停損界線')
+        if held is not None and held>=20:hard.append('持有滿20個交易日')
+        all_gone=bool(sig.get('factors')) and len(gone)>=len(sig['factors'])
+        if all_gone or hard:
+            labels={'industry':'產業掉出強勢榜前10','theme':'題材掉出強勢前5','rotation':'輪動象限轉弱',
+                    'inst':'法人連買中斷','pattern':'W底型態失效','ma20':'跌破月線'}
+            sig['status']='exited';sig['exit_date']=trade_date
+            sig['exit_price']=price;sig['exit_return']=sig.get('return_pct')
+            sig['exit_reasons']=(['理由消失：'+'、'.join(labels.get(f,f) for f in gone)] if all_gone else [])+hard
+    # today's picks
+    ranked=sorted([c for c in cands.values() if len(c['reasons'])>=2],
+                  key=lambda c:(c['score'],c['pct']),reverse=True)[:5]
+    active_codes={s['code'] for s in sigs if s['status']=='active'}
+    today=[]
+    for c in ranked:
+        today.append({'code':c['code'],'name':c['name'],'close':c['close'],'pct':c['pct'],
+                      'score':c['score'],'reasons':c['reasons'],'industry':c['industry']})
+        if c['code'] not in active_codes:
+            sigs.append({'date':trade_date,'code':c['code'],'name':c['name'],
+                         'entry_price':c['close'],'score':c['score'],'reasons':c['reasons'],
+                         'factors':c['factors'],'status':'active','last_checked':trade_date,
+                         'current_price':c['close'],'return_pct':0.0,'held_sessions':0,
+                         'ret5':None,'ret20':None,'exit_date':None,'exit_price':None,
+                         'exit_return':None,'exit_reasons':[]})
+            active_codes.add(c['code'])
+    sigs=sigs[-300:]
+    store={'updated':trade_date,'formula':SIGNAL_FORMULA,'signals':sigs}
+    DATA_DIR.mkdir(parents=True,exist_ok=True)
+    SIGNALS_PATH.write_text(json.dumps(store,ensure_ascii=False,indent=1),encoding='utf-8')
+    closed=[s for s in sigs if s['status']=='exited' and s.get('exit_return') is not None]
+    def stat(key,rows):
+        vals=[s[key] for s in rows if s.get(key) is not None]
+        if not vals:return {'n':0,'win_rate':None,'avg':None}
+        return {'n':len(vals),'win_rate':round(sum(1 for v in vals if v>0)/len(vals)*100,1),
+                'avg':round(sum(vals)/len(vals),2)}
+    return {'date':trade_date,'formula':SIGNAL_FORMULA,'today':today,
+            'active':[s for s in sigs if s['status']=='active'][-20:],
+            'exited':[s for s in sigs if s['status']=='exited'][-10:][::-1],
+            'stats':{'total':len(sigs),'active':sum(1 for s in sigs if s['status']=='active'),
+                     'closed':stat('exit_return',closed),'ret5':stat('ret5',sigs),'ret20':stat('ret20',sigs)},
+            'note':'訊號自上線日起累積、不回填歷史；入選價為訊號日官方收盤。勝率不保證、非投資建議。'}
+
 def build_inst_flow(stocks,rows,trade_date):
     """Institutional net flow aggregated by TWSE industry.
 
@@ -840,6 +988,18 @@ def backfill_missing_fields(trade_date,now=None):
             sw=build_inst_switch(trade_date)
             if sw and not sw.get('waiting_days'):payload['inst_switch']=sw;changed.append('inst_switch')
         except Exception as e:print(f'Inst switch backfill failed: {e}')
+    if not payload.get('signals'):
+        try:
+            imap=load_industry_map()
+            synth=[{'code':code,'name':q[0],'close':q[1],'pct':q[2],'value':0,'industry':imap.get(code)} for code,q in (payload.get('quotes') or {}).items() if len(q)>=3]
+            hist=None
+            try:
+                raw=json.loads(STOCK_HISTORY_PATH.read_text(encoding='utf-8'))
+                ds=sorted(raw);hist={'dates':ds,'closes':{code:[raw[dt].get(code) for dt in ds] for code in raw[ds[-1]]}}
+            except Exception:hist=None
+            sg=build_signals(synth,payload.get('industry_rank'),payload.get('theme_rank'),payload.get('rotation'),payload.get('institutional_streaks'),hist,trade_date)
+            if sg and sg.get('today'):payload['signals']=sg;changed.append('signals')
+        except Exception as e:print(f'Signals backfill failed: {e}')
     if not payload.get('news'):
         try:news=parse_news(get_json(ENDPOINTS['news'],attempts=4))
         except Exception as e:news=[];print(f'News backfill failed: {e}')
@@ -940,6 +1100,7 @@ def main():
     try:stock_hist=build_stock_history(stocks,target)
     except Exception as e:print(f'Stock history unavailable: {e}');stock_hist=None
     pred=predict_next(index,market,margin,load_close_series(target,index)); pred['track']=update_prediction_log(target,index,pred)
-    payload={'generated_at':now.isoformat(),'trade_date':target,'source':'TWSE official RWD + OpenAPI','data_status':{'state':'current','checked_at':now.isoformat(),'message':'已取得當日官方收盤資料'},'market':{**market,'turnover_billion':market['turnover']/1e8,'index':index},'trend':trend,'watchlist':watch,'gainers':gainers,'losers':losers,'active':active,'stocks':volume_top,'etf_count':len(etfs),'etf_active':etf_active,'etf_gainers':etf_gainers,'etf_losers':etf_losers,'positive2_count':len(positive2),'positive2_rank':positive2_rank,'positive2_active':positive2_active,'industry_rank':build_industry_rank(stocks,stock_hist),'rotation':build_rotation(index,sectors,target),'key_levels':build_key_levels(index,target),'group_rank':build_group_rank(stocks,stock_hist),'inst_switch':build_inst_switch(target),'sectors_up':sorted(sectors,key=lambda x:x['pct'],reverse=True)[:8],'sectors_down':sorted(sectors,key=lambda x:x['pct'])[:8],'margin':margin,'institutional':institutional,'institutional_streaks':inst_streaks,'inst_flow':build_inst_flow(stocks,inst_rows,target),'theme_rank':build_theme_rank(stocks),'quotes':build_quotes(stocks,inst_rows,stock_hist),'prediction':pred,'news':news,'notes':['ETF 排行使用 TWSE 官方基金基本資料與上市日成交資料交叉整理。','正2排行以槓桿型 ETF 中的單日正向兩倍商品分類；槓桿／反向 ETF 是以單日報酬目標設計，長期累積報酬不等於指數累積報酬的簡單兩倍。','趨勢思考為規則式市場統計，不是買賣訊號，也不是投資建議。']}; DATA_DIR.mkdir(parents=True,exist_ok=True); LATEST_PATH.write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding='utf-8'); print(f"Updated {target}: {len(stocks)} securities, {len(etfs)} ETFs, {len(positive2)} positive-2 ETFs, trend={trend['label']}({trend['score']})"); return 0
+    ind_rank=build_industry_rank(stocks,stock_hist);theme_rk=build_theme_rank(stocks);rotation_rk=build_rotation(index,sectors,target)
+    payload={'generated_at':now.isoformat(),'trade_date':target,'source':'TWSE official RWD + OpenAPI','data_status':{'state':'current','checked_at':now.isoformat(),'message':'已取得當日官方收盤資料'},'market':{**market,'turnover_billion':market['turnover']/1e8,'index':index},'trend':trend,'watchlist':watch,'gainers':gainers,'losers':losers,'active':active,'stocks':volume_top,'etf_count':len(etfs),'etf_active':etf_active,'etf_gainers':etf_gainers,'etf_losers':etf_losers,'positive2_count':len(positive2),'positive2_rank':positive2_rank,'positive2_active':positive2_active,'industry_rank':ind_rank,'rotation':rotation_rk,'key_levels':build_key_levels(index,target),'group_rank':build_group_rank(stocks,stock_hist),'inst_switch':build_inst_switch(target),'sectors_up':sorted(sectors,key=lambda x:x['pct'],reverse=True)[:8],'sectors_down':sorted(sectors,key=lambda x:x['pct'])[:8],'margin':margin,'institutional':institutional,'institutional_streaks':inst_streaks,'inst_flow':build_inst_flow(stocks,inst_rows,target),'theme_rank':theme_rk,'quotes':build_quotes(stocks,inst_rows,stock_hist),'signals':build_signals(stocks,ind_rank,theme_rk,rotation_rk,inst_streaks,stock_hist,target),'prediction':pred,'news':news,'notes':['ETF 排行使用 TWSE 官方基金基本資料與上市日成交資料交叉整理。','正2排行以槓桿型 ETF 中的單日正向兩倍商品分類；槓桿／反向 ETF 是以單日報酬目標設計，長期累積報酬不等於指數累積報酬的簡單兩倍。','趨勢思考為規則式市場統計，不是買賣訊號，也不是投資建議。']}; DATA_DIR.mkdir(parents=True,exist_ok=True); LATEST_PATH.write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding='utf-8'); print(f"Updated {target}: {len(stocks)} securities, {len(etfs)} ETFs, {len(positive2)} positive-2 ETFs, trend={trend['label']}({trend['score']})"); return 0
 
 if __name__=='__main__':sys.exit(main())
