@@ -446,6 +446,66 @@ def build_industry_rank(stocks,hist=None):
     all_rows=sorted(({'name':r['name'],'avg_pct':r['avg_pct'],'turnover_share':r['turnover_share'],'count':r['count'],'up':r['up'],'down':r['down']} for r in rows),key=lambda r:r['turnover_share'],reverse=True)
     return {'formula':'分數＝45% 平均漲跌（±5% 封頂）＋35% 上漲家數比＋20% 成交值占比（對數縮放）','top':rows[:10],'bottom':rows[-5:][::-1],'all':all_rows,'total_industries':len(rows),'pattern_days':len(hist['dates']) if hist else 0}
 
+
+# 題材概念股清單:人工整理、僅供參考,非證交所官方分類;成分股為上市股,
+# 同一檔可屬多個題材。價格與漲跌一律用官方收盤資料計算。
+THEMES={
+ 'AI伺服器':['2317','2382','3231','6669','2376','2356','2324','4938','2345','3706'],
+ '輝達概念':['2330','2317','2382','3231','6669','2308','3017','3037','3711','2449'],
+ '散熱':['3017','6230','3653','2421','8996','2308'],
+ 'CoWoS先進封裝':['3711','6239','8150','2449','3037','2330'],
+ '光通訊':['3450','6426','4977','6442','2455','6285','3596','2345'],
+ 'AI眼鏡':['3019','3406','3008','4915','3504','2399','6205'],
+ '機器人':['2359','2395','2049','4583','6215','2464','1597','8374','1504','6166'],
+ '低軌衛星':['6285','3596','4906','3704','8033','5222','2345'],
+ '無人機':['8033','2634','8222','2645','6753','2630'],
+ '記憶體DRAM':['2408','2344','2337','3006','6531','2342','6770'],
+ 'NAND/SSD':['4967','2451','8271','2337','2344','3006'],
+ '被動元件':['2327','2492','3026','2472','2428','3090','2375'],
+ '矽晶圓':['3532','3016','2303','6770','2342'],
+ '重電':['1513','1519','1503','1611','1514','2371','1504','1605'],
+ '軍工':['2634','8033','2645','5222','8222','6753','2630'],
+ '電動車':['2308','2317','1536','3665','1319','1522','2201','2204','2206'],
+ '綠能儲能':['2308','1504','1513','6443','3576','6477','1611'],
+ '資安/量子':['6214','6183','2480','3029','2412','4904','3045','3704'],
+ '觀光餐飲':['2707','2727','2731','5706','2723','2701','2705','9943'],
+ '生技':['6446','1795','1762','1789','4746','6550'],
+}
+
+def build_theme_rank(stocks):
+    """Rank manually-curated concept themes by the industry-rank formula.
+
+    Theme membership is hand-curated (not an official TWSE classification);
+    prices/changes are official closes. Limit-up counted at pct>=9.5
+    (tick-size rounding). Score = 45% avg pct + 35% breadth + 20%
+    turnover share (log-scaled vs the largest theme).
+    """
+    import math
+    by_code={s['code']:s for s in stocks if s.get('close',0)>0}
+    total_value=sum(s.get('value',0) for s in by_code.values()) or 1
+    groups={}
+    for name,codes in THEMES.items():
+        g=[by_code[c] for c in codes if c in by_code]
+        if len(g)>=3:groups[name]=g
+    if not groups:return {}
+    max_share=max((sum(s.get('value',0) for s in g)/total_value for g in groups.values()),default=0) or 1
+    rows=[]
+    for name,g in groups.items():
+        avg=sum(s['pct'] for s in g)/len(g)
+        up=sum(s['pct']>0 for s in g);down=sum(s['pct']<0 for s in g)
+        breadth=up/(up+down)*100 if up+down else 50
+        share=sum(s.get('value',0) for s in g)/total_value
+        turnover_score=math.log1p(share*100)/math.log1p(max_share*100)*100 if max_share>0 else 0
+        pct_score=(max(-5,min(5,avg))+5)/10*100
+        score=round(.45*pct_score+.35*breadth+.20*turnover_score,1)
+        limit_up=sum(1 for s in g if s['pct']>=9.5)
+        leaders=[{'code':s['code'],'name':s['name'],'pct':round(s['pct'],2)} for s in sorted(g,key=lambda s:s['pct'],reverse=True)[:3]]
+        members=[[s['code'],s['name'],round(s['pct'],2),1 if s['pct']>=9.5 else 0] for s in sorted(g,key=lambda s:s['pct'],reverse=True)]
+        rows.append({'name':name,'score':score,'avg_pct':round(avg,2),'breadth':round(breadth,1),'up':up,'down':down,'count':len(g),'limit_up':limit_up,'turnover_share':round(share*100,2),'leaders':leaders,'members':members})
+    rows.sort(key=lambda r:r['score'],reverse=True)
+    for i,r in enumerate(rows,1):r['rank']=i
+    return {'formula':'分數＝45% 平均漲跌（±5% 封頂）＋35% 上漲家數比＋20% 成交值占比（對數縮放），與產業強勢榜同公式','note':'題材分類為人工整理、僅供參考，非證交所官方分類；同一檔可屬多個題材。價格與漲跌為官方收盤資料，漲停以漲幅≥9.5% 計。','themes':rows,'total_themes':len(rows)}
+
 def build_inst_flow(stocks,rows,trade_date):
     """Institutional net flow aggregated by TWSE industry.
 
@@ -651,6 +711,12 @@ def backfill_missing_fields(trade_date,now=None):
             flow=build_inst_flow(synth,rows,trade_date)
             if flow:payload['inst_flow']=flow;changed.append('inst_flow')
         except Exception as e:print(f'Inst flow backfill failed: {e}')
+    if not payload.get('theme_rank'):
+        try:
+            synth=[{'code':code,'name':q[0],'close':q[1],'pct':q[2],'value':0} for code,q in (payload.get('quotes') or {}).items() if len(q)>=3]
+            tr=build_theme_rank(synth)
+            if tr:payload['theme_rank']=tr;changed.append('theme_rank')
+        except Exception as e:print(f'Theme rank backfill failed: {e}')
     if not payload.get('news'):
         try:news=parse_news(get_json(ENDPOINTS['news'],attempts=4))
         except Exception as e:news=[];print(f'News backfill failed: {e}')
@@ -751,6 +817,6 @@ def main():
     try:stock_hist=build_stock_history(stocks,target)
     except Exception as e:print(f'Stock history unavailable: {e}');stock_hist=None
     pred=predict_next(index,market,margin,load_close_series(target,index)); pred['track']=update_prediction_log(target,index,pred)
-    payload={'generated_at':now.isoformat(),'trade_date':target,'source':'TWSE official RWD + OpenAPI','data_status':{'state':'current','checked_at':now.isoformat(),'message':'已取得當日官方收盤資料'},'market':{**market,'turnover_billion':market['turnover']/1e8,'index':index},'trend':trend,'watchlist':watch,'gainers':gainers,'losers':losers,'active':active,'stocks':volume_top,'etf_count':len(etfs),'etf_active':etf_active,'etf_gainers':etf_gainers,'etf_losers':etf_losers,'positive2_count':len(positive2),'positive2_rank':positive2_rank,'positive2_active':positive2_active,'industry_rank':build_industry_rank(stocks,stock_hist),'rotation':build_rotation(index,sectors,target),'sectors_up':sorted(sectors,key=lambda x:x['pct'],reverse=True)[:8],'sectors_down':sorted(sectors,key=lambda x:x['pct'])[:8],'margin':margin,'institutional':institutional,'institutional_streaks':inst_streaks,'inst_flow':build_inst_flow(stocks,inst_rows,target),'quotes':build_quotes(stocks,inst_rows,stock_hist),'prediction':pred,'news':news,'notes':['ETF 排行使用 TWSE 官方基金基本資料與上市日成交資料交叉整理。','正2排行以槓桿型 ETF 中的單日正向兩倍商品分類；槓桿／反向 ETF 是以單日報酬目標設計，長期累積報酬不等於指數累積報酬的簡單兩倍。','趨勢思考為規則式市場統計，不是買賣訊號，也不是投資建議。']}; DATA_DIR.mkdir(parents=True,exist_ok=True); LATEST_PATH.write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding='utf-8'); print(f"Updated {target}: {len(stocks)} securities, {len(etfs)} ETFs, {len(positive2)} positive-2 ETFs, trend={trend['label']}({trend['score']})"); return 0
+    payload={'generated_at':now.isoformat(),'trade_date':target,'source':'TWSE official RWD + OpenAPI','data_status':{'state':'current','checked_at':now.isoformat(),'message':'已取得當日官方收盤資料'},'market':{**market,'turnover_billion':market['turnover']/1e8,'index':index},'trend':trend,'watchlist':watch,'gainers':gainers,'losers':losers,'active':active,'stocks':volume_top,'etf_count':len(etfs),'etf_active':etf_active,'etf_gainers':etf_gainers,'etf_losers':etf_losers,'positive2_count':len(positive2),'positive2_rank':positive2_rank,'positive2_active':positive2_active,'industry_rank':build_industry_rank(stocks,stock_hist),'rotation':build_rotation(index,sectors,target),'sectors_up':sorted(sectors,key=lambda x:x['pct'],reverse=True)[:8],'sectors_down':sorted(sectors,key=lambda x:x['pct'])[:8],'margin':margin,'institutional':institutional,'institutional_streaks':inst_streaks,'inst_flow':build_inst_flow(stocks,inst_rows,target),'theme_rank':build_theme_rank(stocks),'quotes':build_quotes(stocks,inst_rows,stock_hist),'prediction':pred,'news':news,'notes':['ETF 排行使用 TWSE 官方基金基本資料與上市日成交資料交叉整理。','正2排行以槓桿型 ETF 中的單日正向兩倍商品分類；槓桿／反向 ETF 是以單日報酬目標設計，長期累積報酬不等於指數累積報酬的簡單兩倍。','趨勢思考為規則式市場統計，不是買賣訊號，也不是投資建議。']}; DATA_DIR.mkdir(parents=True,exist_ok=True); LATEST_PATH.write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding='utf-8'); print(f"Updated {target}: {len(stocks)} securities, {len(etfs)} ETFs, {len(positive2)} positive-2 ETFs, trend={trend['label']}({trend['score']})"); return 0
 
 if __name__=='__main__':sys.exit(main())
