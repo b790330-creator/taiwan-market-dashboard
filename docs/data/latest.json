@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-22T11:33:08.899305+08:00",
+  "generated_at": "2026-12-22T11:59:00.489765+08:00",
   "trade_date": "2026-12-21",
   "source": "TWSE official RWD + OpenAPI",
   "data_status": {
     "state": "current",
-    "checked_at": "2026-12-22T11:33:08.899305+08:00",
+    "checked_at": "2026-12-22T11:59:00.489765+08:00",
     "message": "已取得當日官方收盤資料"
   },
   "market": {
@@ -15994,5 +15994,104 @@
       }
     ],
     "total_themes": 20
+  },
+  "key_levels": {
+    "date": "2026-12-21",
+    "close": 39520.69,
+    "ma5": 37839.07,
+    "ma10": 37952.19,
+    "ma20": 39104.18,
+    "vs_ma20_pct": 1.07,
+    "prev_high20": 42042.24,
+    "prev_low20": 36102.07,
+    "days": 25,
+    "formula": "均線＝近5/10/20個交易日加權指數收盤平均（收盤由官方每日漲跌幅回推，與官方收盤僅有四捨五入差）；前高/前低＝近20個交易日最高/最低收盤",
+    "scenarios": [
+      {
+        "name": "轉強",
+        "cond": "收盤突破前高 42,042",
+        "note": "短線趨勢延續，留意量能是否跟上"
+      },
+      {
+        "name": "震盪",
+        "cond": "在月線 39,104 與前高 42,042 之間",
+        "note": "區間整理，方向未定"
+      },
+      {
+        "name": "轉弱",
+        "cond": "收盤跌破月線 39,104",
+        "note": "中期趨勢轉弱，留意前低 36,102 支撐"
+      }
+    ]
+  },
+  "inst_switch": {
+    "from": "2026-12-15",
+    "to": "2026-12-21",
+    "days": 5,
+    "unit": "張",
+    "trust_buy_foreign_sell": [
+      {
+        "code": "1301",
+        "name": "台塑",
+        "foreign_lots": -135064.1,
+        "trust_lots": 118992.5
+      },
+      {
+        "code": "3702",
+        "name": "大聯大",
+        "foreign_lots": -61963.0,
+        "trust_lots": 64116.6
+      },
+      {
+        "code": "2303",
+        "name": "聯電",
+        "foreign_lots": -32642.9,
+        "trust_lots": 48774.9
+      },
+      {
+        "code": "3036",
+        "name": "文曄",
+        "foreign_lots": -42292.3,
+        "trust_lots": 47537.8
+      },
+      {
+        "code": "2382",
+        "name": "廣達",
+        "foreign_lots": -33957.0,
+        "trust_lots": 42357.2
+      }
+    ],
+    "both_buy": [
+      {
+        "code": "2317",
+        "name": "鴻海",
+        "foreign_lots": 15446.8,
+        "trust_lots": 23104.4
+      },
+      {
+        "code": "6285",
+        "name": "啟碁",
+        "foreign_lots": 16444.0,
+        "trust_lots": 19318.0
+      },
+      {
+        "code": "3481",
+        "name": "群創",
+        "foreign_lots": 32333.6,
+        "trust_lots": 47.3
+      },
+      {
+        "code": "00988A",
+        "name": "主動統一全球創新",
+        "foreign_lots": 17948.3,
+        "trust_lots": 600.0
+      },
+      {
+        "code": "2412",
+        "name": "中華電",
+        "foreign_lots": 13424.4,
+        "trust_lots": 5030.6
+      }
+    ]
   }
 }
