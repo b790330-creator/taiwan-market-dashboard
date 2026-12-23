@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "formula": "評分：產業強勢榜前10（第1名20分遞減）＋題材強勢前5（最高10分）＋輪動圖所屬類股領先10/轉強12分（轉弱扣10、落後扣5）＋外資/投信連買3日以上（每類最高15分）＋W底形成中10/已突破頸線15分（M頭扣20）＋站上月線5分；漲停（≥9.5%）扣5分避免追高。取前5檔且至少2個理由。退場：原入選理由類別全部消失、或跌破月線、或報酬≤-7%、或持有滿20個交易日，標記退場並記錄報酬。勝率＝已退場訊號中報酬>0占比，另追蹤入選後5/20日報酬。",
  "signals": [
   {
@@ -19,9 +19,9 @@
     "rotation"
    ],
    "status": "active",
-   "last_checked": "2026-12-22",
-   "current_price": 287.5,
-   "return_pct": 2.5,
+   "last_checked": "2026-12-23",
+   "current_price": 291.5,
+   "return_pct": 3.92,
    "held_sessions": 0,
    "ret5": null,
    "ret20": null,
@@ -46,17 +46,19 @@
     "inst",
     "rotation"
    ],
-   "status": "active",
-   "last_checked": "2026-12-22",
-   "current_price": 4665.0,
-   "return_pct": -0.64,
+   "status": "exited",
+   "last_checked": "2026-12-23",
+   "current_price": 4200.0,
+   "return_pct": -10.54,
    "held_sessions": 0,
    "ret5": null,
    "ret20": null,
-   "exit_date": null,
-   "exit_price": null,
-   "exit_return": null,
-   "exit_reasons": []
+   "exit_date": "2026-12-23",
+   "exit_price": 4200.0,
+   "exit_return": -10.54,
+   "exit_reasons": [
+    "報酬達-7%停損界線"
+   ]
   },
   {
    "date": "2026-12-21",
@@ -75,9 +77,9 @@
     "rotation"
    ],
    "status": "active",
-   "last_checked": "2026-12-22",
-   "current_price": 246.0,
-   "return_pct": 0.2,
+   "last_checked": "2026-12-23",
+   "current_price": 242.0,
+   "return_pct": -1.43,
    "held_sessions": 0,
    "ret5": null,
    "ret20": null,
@@ -103,9 +105,9 @@
     "rotation"
    ],
    "status": "active",
-   "last_checked": "2026-12-22",
-   "current_price": 169.5,
-   "return_pct": 1.5,
+   "last_checked": "2026-12-23",
+   "current_price": 165.0,
+   "return_pct": -1.2,
    "held_sessions": 0,
    "ret5": null,
    "ret20": null,
@@ -131,9 +133,9 @@
     "rotation"
    ],
    "status": "active",
-   "last_checked": "2026-12-22",
-   "current_price": 286.5,
-   "return_pct": 0.35,
+   "last_checked": "2026-12-23",
+   "current_price": 289.5,
+   "return_pct": 1.4,
    "held_sessions": 0,
    "ret5": null,
    "ret20": null,
@@ -160,17 +162,19 @@
     "rotation",
     "theme"
    ],
-   "status": "active",
-   "last_checked": "2026-12-22",
-   "current_price": 411.0,
-   "return_pct": 0.0,
-   "held_sessions": 0,
+   "status": "exited",
+   "last_checked": "2026-12-23",
+   "current_price": 379.0,
+   "return_pct": -7.79,
+   "held_sessions": 1,
    "ret5": null,
    "ret20": null,
-   "exit_date": null,
-   "exit_price": null,
-   "exit_return": null,
-   "exit_reasons": []
+   "exit_date": "2026-12-23",
+   "exit_price": 379.0,
+   "exit_return": -7.79,
+   "exit_reasons": [
+    "報酬達-7%停損界線"
+   ]
   },
   {
    "date": "2026-12-22",
@@ -189,8 +193,150 @@
     "rotation"
    ],
    "status": "active",
-   "last_checked": "2026-12-22",
-   "current_price": 169.0,
+   "last_checked": "2026-12-23",
+   "current_price": 168.0,
+   "return_pct": -0.59,
+   "held_sessions": 1,
+   "ret5": null,
+   "ret20": null,
+   "exit_date": null,
+   "exit_price": null,
+   "exit_return": null,
+   "exit_reasons": []
+  },
+  {
+   "date": "2026-12-23",
+   "code": "6446",
+   "name": "藥華藥",
+   "entry_price": 1445.0,
+   "score": 53,
+   "reasons": [
+    "所屬生技醫療業強勢榜第2名",
+    "題材「生技」強勢第1名（83.7分）",
+    "輪動圖所屬類股在領先區",
+    "投信連買14日（累計+2,462張）"
+   ],
+   "factors": [
+    "industry",
+    "inst",
+    "rotation",
+    "theme"
+   ],
+   "status": "active",
+   "last_checked": "2026-12-23",
+   "current_price": 1445.0,
+   "return_pct": 0.0,
+   "held_sessions": 0,
+   "ret5": null,
+   "ret20": null,
+   "exit_date": null,
+   "exit_price": null,
+   "exit_return": null,
+   "exit_reasons": []
+  },
+  {
+   "date": "2026-12-23",
+   "code": "6472",
+   "name": "保瑞",
+   "entry_price": 372.0,
+   "score": 43,
+   "reasons": [
+    "所屬生技醫療業強勢榜第2名",
+    "輪動圖所屬類股在領先區",
+    "投信連買11日（累計+1,446張）"
+   ],
+   "factors": [
+    "industry",
+    "inst",
+    "rotation"
+   ],
+   "status": "active",
+   "last_checked": "2026-12-23",
+   "current_price": 372.0,
+   "return_pct": 0.0,
+   "held_sessions": 0,
+   "ret5": null,
+   "ret20": null,
+   "exit_date": null,
+   "exit_price": null,
+   "exit_return": null,
+   "exit_reasons": []
+  },
+  {
+   "date": "2026-12-23",
+   "code": "4746",
+   "name": "台耀",
+   "entry_price": 46.2,
+   "score": 38,
+   "reasons": [
+    "所屬生技醫療業強勢榜第2名",
+    "題材「生技」強勢第1名（83.7分）",
+    "輪動圖所屬類股在領先區"
+   ],
+   "factors": [
+    "industry",
+    "rotation",
+    "theme"
+   ],
+   "status": "active",
+   "last_checked": "2026-12-23",
+   "current_price": 46.2,
+   "return_pct": 0.0,
+   "held_sessions": 0,
+   "ret5": null,
+   "ret20": null,
+   "exit_date": null,
+   "exit_price": null,
+   "exit_return": null,
+   "exit_reasons": []
+  },
+  {
+   "date": "2026-12-23",
+   "code": "1795",
+   "name": "美時",
+   "entry_price": 183.0,
+   "score": 38,
+   "reasons": [
+    "所屬生技醫療業強勢榜第2名",
+    "題材「生技」強勢第1名（83.7分）",
+    "輪動圖所屬類股在領先區"
+   ],
+   "factors": [
+    "industry",
+    "rotation",
+    "theme"
+   ],
+   "status": "active",
+   "last_checked": "2026-12-23",
+   "current_price": 183.0,
+   "return_pct": 0.0,
+   "held_sessions": 0,
+   "ret5": null,
+   "ret20": null,
+   "exit_date": null,
+   "exit_price": null,
+   "exit_return": null,
+   "exit_reasons": []
+  },
+  {
+   "date": "2026-12-23",
+   "code": "1789",
+   "name": "神隆",
+   "entry_price": 18.0,
+   "score": 38,
+   "reasons": [
+    "所屬生技醫療業強勢榜第2名",
+    "題材「生技」強勢第1名（83.7分）",
+    "輪動圖所屬類股在領先區"
+   ],
+   "factors": [
+    "industry",
+    "rotation",
+    "theme"
+   ],
+   "status": "active",
+   "last_checked": "2026-12-23",
+   "current_price": 18.0,
    "return_pct": 0.0,
    "held_sessions": 0,
    "ret5": null,
