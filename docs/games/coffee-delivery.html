@@ -25,7 +25,7 @@ h1{font-size:24px;margin:8px 0 2px}.sub{color:#9eabce;font-size:13px;margin-bott
 <button id="save" style="width:100%;padding:12px;border:0;border-radius:12px;background:#64e6a1;font-weight:800;cursor:pointer">存入排行榜</button></div>
 <div class="card"><h2>🏆 本機排行榜 TOP 10</h2><div id="board"></div>
 <p class="note">排行榜目前存在這台裝置的瀏覽器（localStorage），同裝置家人朋友可輪流挑戰；全球公開排行榜需要後端伺服器，尚未開放，不假裝全球榜。暱稱預設空白、不上傳。</p></div>
-<p class="note">操作：點地圖上的咖啡點排送達順序（共 5 點），想最短路線再按出發；咖啡溫度一直下降，送越快、路線越短分越高。小希主理。</p></div>
+<p class="note">操作：點地圖上的咖啡點排送達順序（共 5 點），想最短路線再按出發；咖啡溫度一直下降，送越快、路線越短分越高。</p></div>
 <script>
 const KEY="game-coffee-delivery",$=id=>document.getElementById(id),cv=$('cv'),ctx=cv.getContext('2d');
 function board(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
@@ -55,7 +55,7 @@ function draw(){ctx.clearRect(0,0,420,560);ctx.fillStyle='#171126';ctx.fillRect(
   let cur=SHOP;for(const p of queue){ctx.lineTo(p.x,cur.y);ctx.lineTo(p.x,p.y);cur=p}ctx.stroke()}
  ctx.setLineDash([]);
  ctx.font='38px serif';ctx.textAlign='center';ctx.fillText('🏪',SHOP.x,SHOP.y+13);
- ctx.font='bold 13px sans-serif';ctx.fillStyle='#fff';ctx.fillText('小希咖啡店',SHOP.x,SHOP.y+34);
+ ctx.font='bold 13px sans-serif';ctx.fillStyle='#fff';ctx.fillText('咖啡店',SHOP.x,SHOP.y+34);
  pts.forEach((p,i)=>{ctx.beginPath();ctx.arc(p.x,p.y,24,0,7);
   ctx.fillStyle=p.done?'#2e7d52':(queue.includes(p)?'#ff9d6c':'#26366e');ctx.fill();
   ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
@@ -95,7 +95,7 @@ function go(){if(!playing||anim||queue.length<5)return;
  for(const p of queue){segs.push({x1:cur.x,y1:cur.y,x2:p.x,y2:cur.y,dur:Math.abs(p.x-cur.x)/520});
   segs.push({x1:p.x,y1:cur.y,x2:p.x,y2:p.y,dur:Math.abs(p.y-cur.y)/520,deliver:true});cur=p}
  segs.forEach(s=>s.dur=Math.max(.12,s.dur));
- anim={x:SHOP.x,y:SHOP.y,segs,i:0,t:0,delivered:0};$('msg').textContent='小希出發！趁熱送！'}
+ anim={x:SHOP.x,y:SHOP.y,segs,i:0,t:0,delivered:0};$('msg').textContent='外送員出發！趁熱送！'}
 cv.addEventListener('pointerdown',e=>{if(!playing||anim)return;
  const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*420,y=(e.clientY-r.top)/r.height*560;
  const p=pts.find(p=>!p.done&&!queue.includes(p)&&Math.hypot(p.x-x,p.y-y)<38);
