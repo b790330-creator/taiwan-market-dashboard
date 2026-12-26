@@ -443,7 +443,7 @@ def build_industry_rank(stocks,hist=None):
         rows.append({'name':name,'score':score,'avg_pct':round(avg,2),'breadth':round(breadth,1),'up':up,'down':down,'count':len(g),'turnover_share':round(share*100,2),'leaders':leaders,'members':members,'pattern':industry_pattern(g,hist)})
     rows.sort(key=lambda r:r['score'],reverse=True)
     for i,r in enumerate(rows,1):r['rank']=i
-    all_rows=sorted(({'name':r['name'],'avg_pct':r['avg_pct'],'turnover_share':r['turnover_share'],'count':r['count'],'up':r['up'],'down':r['down']} for r in rows),key=lambda r:r['turnover_share'],reverse=True)
+    all_rows=sorted(({'name':r['name'],'rank':r['rank'],'score':r['score'],'avg_pct':r['avg_pct'],'turnover_share':r['turnover_share'],'count':r['count'],'up':r['up'],'down':r['down']} for r in rows),key=lambda r:r['turnover_share'],reverse=True)
     return {'formula':'分數＝45% 平均漲跌（±5% 封頂）＋35% 上漲家數比＋20% 成交值占比（對數縮放）','top':rows[:10],'bottom':rows[-5:][::-1],'all':all_rows,'total_industries':len(rows),'pattern_days':len(hist['dates']) if hist else 0}
 
 
@@ -644,6 +644,23 @@ def _signal_candidates(stocks,industry_rank,theme_rank,rotation,inst_streaks,sto
     for key,label in (('foreign','外資'),('trust','投信')):
         for x in ((inst_streaks or {}).get(key) or {}).get('buy',[]):
             if x['streak']>=3:streak.setdefault(x['code'],[]).append((label,x['streak'],x['net_lots']))
+    # early streaks (1-2 days) from accumulated T86 history, for watch list
+    early_streak={}
+    try:
+        _ih=json.loads(INST_HISTORY_PATH.read_text(encoding='utf-8'))
+        _dates=sorted(_ih,reverse=True)
+        if _dates:
+            for code in _ih[_dates[0]]:
+                for idx,label in ((1,'外資'),(2,'投信')):
+                    st=0;tot=0
+                    for dt in _dates:
+                        rec=_ih[dt].get(code)
+                        if not rec or rec[idx]<=0:break
+                        st+=1;tot+=rec[idx]
+                    if 1<=st<=2:early_streak.setdefault(code,[]).append((label,st,round(tot/1000,1)))
+    except Exception:
+        early_streak={}
+    ind_all={r['name']:r['rank'] for r in (industry_rank or {}).get('all',[]) if r.get('rank')}
     out={}
     for s in stocks or []:
         ind=s.get('industry')
@@ -655,9 +672,14 @@ def _signal_candidates(stocks,industry_rank,theme_rank,rotation,inst_streaks,sto
         tb=theme_best.get(s['code'])
         if tb:
             score+=(6-tb[0])*2;reasons.append(f"題材「{tb[1]}」強勢第{tb[0]}名（{tb[2]}分）");factors.append('theme')
+        early=[]
+        ra=ind_all.get(ind)
+        if ra and 11<=ra<=20:early.append(f"所屬{ind}強勢榜第{ra}名（接近前10）")
+        for label,days,lots in early_streak.get(s['code'],[]):
+            early.append(f"{label}連買{days}日（累計{lots:+,.0f}張，尚未達3日）")
         q=quad_of(ind)
         if q=='leading':score+=10;reasons.append('輪動圖所屬類股在領先區');factors.append('rotation')
-        elif q=='improving':score+=12;reasons.append('輪動圖所屬類股在轉強區');factors.append('rotation')
+        elif q=='improving':score+=12;reasons.append('輪動圖所屬類股在轉強區');factors.append('rotation');early.append('輪動圖所屬類股在轉強區')
         elif q=='weakening':score-=10
         elif q=='lagging':score-=5
         for label,days,lots in streak.get(s['code'],[]):
@@ -677,7 +699,7 @@ def _signal_candidates(stocks,industry_rank,theme_rank,rotation,inst_streaks,sto
         if s.get('pct',0)>=9.5:score-=5
         out[s['code']]={'code':s['code'],'name':s['name'],'close':s['close'],'pct':round(s.get('pct',0),2),
                         'industry':ind,'score':score,'reasons':reasons,'factors':sorted(set(factors)),
-                        'pattern':pat,'ma20':round(ma20,2) if ma20 else None}
+                        'early':early,'pattern':pat,'ma20':round(ma20,2) if ma20 else None}
     return out
 
 def build_signals(stocks,industry_rank,theme_rank,rotation,inst_streaks,stock_hist,trade_date):
@@ -691,6 +713,7 @@ def build_signals(stocks,industry_rank,theme_rank,rotation,inst_streaks,stock_hi
     try:store=json.loads(SIGNALS_PATH.read_text(encoding='utf-8'))
     except Exception:store={'signals':[]}
     sigs=store.get('signals',[])
+    watch=store.get('watch',[])
     dates=(stock_hist or {}).get('dates',[])
     def sessions_since(d0):
         if d0 in dates and trade_date in dates:
@@ -745,8 +768,51 @@ def build_signals(stocks,industry_rank,theme_rank,rotation,inst_streaks,stock_hi
                          'ret5':None,'ret20':None,'exit_date':None,'exit_price':None,
                          'exit_return':None,'exit_reasons':[]})
             active_codes.add(c['code'])
+    # ---- watch list: early traces, not yet formal signals (not buy signals) ----
+    ranked_codes={c['code'] for c in ranked}
+    for w in watch:
+        if w['status']!='watching':continue
+        cur=cands.get(w['code'])
+        price=cur['close'] if cur else w.get('current_price')
+        if price:
+            w['current_price']=price
+            w['return_pct']=round((price/w['entry_price']-1)*100,2)
+        w['last_checked']=trade_date
+        held=sessions_since(w['date'])
+        if held is not None:w['held_sessions']=held
+        if w['date']>=trade_date:continue
+        if w['code'] in ranked_codes:
+            w['status']='upgraded';w['exit_date']=trade_date;w['exit_price']=price
+            w['exit_return']=w.get('return_pct');w['exit_reasons']=['升級為今日關注正式訊號']
+        elif cur and cur['ma20'] and cur['close']<cur['ma20']:
+            w['status']='expired';w['exit_date']=trade_date;w['exit_price']=price
+            w['exit_return']=w.get('return_pct');w['exit_reasons']=['跌破月線，跡象失效（假訊號）']
+        elif w.get('return_pct') is not None and w['return_pct']<=-7:
+            w['status']='expired';w['exit_date']=trade_date;w['exit_price']=price
+            w['exit_return']=w.get('return_pct');w['exit_reasons']=['報酬達-7%（假訊號）']
+        elif held is not None and held>=5:
+            w['status']='expired';w['exit_date']=trade_date;w['exit_price']=price
+            w['exit_return']=w.get('return_pct');w['exit_reasons']=['觀察滿5個交易日未升級（假訊號）']
+    watching_codes={w['code'] for w in watch if w['status']=='watching'}
+    watch_new=[]
+    eligible=sorted([c for c in cands.values()
+                     if 15<=c['score']<=29 and c.get('early') and len(c['reasons'])>=2
+                     and c['ma20'] and c['close']>c['ma20'] and c['pct']<9.5
+                     and c['code'] not in ranked_codes and c['code'] not in active_codes
+                     and c['code'] not in watching_codes],
+                    key=lambda c:(c['score'],c['pct']),reverse=True)
+    for c in eligible:
+        if len(watch_new)>=5:break
+        if sum(1 for w in watch if w['status']=='watching')>=15:break
+        rec={'date':trade_date,'code':c['code'],'name':c['name'],'entry_price':c['close'],
+             'score':c['score'],'reasons':c['reasons'],'early':c['early'],'industry':c['industry'],
+             'status':'watching','last_checked':trade_date,'current_price':c['close'],
+             'return_pct':0.0,'held_sessions':0,'exit_date':None,'exit_price':None,
+             'exit_return':None,'exit_reasons':[]}
+        watch.append(rec);watch_new.append(rec);watching_codes.add(c['code'])
+    watch=watch[-300:]
     sigs=sigs[-300:]
-    store={'updated':trade_date,'formula':SIGNAL_FORMULA,'signals':sigs}
+    store={'updated':trade_date,'formula':SIGNAL_FORMULA,'signals':sigs,'watch':watch}
     DATA_DIR.mkdir(parents=True,exist_ok=True)
     SIGNALS_PATH.write_text(json.dumps(store,ensure_ascii=False,indent=1),encoding='utf-8')
     closed=[s for s in sigs if s['status']=='exited' and s.get('exit_return') is not None]
@@ -759,7 +825,24 @@ def build_signals(stocks,industry_rank,theme_rank,rotation,inst_streaks,stock_hi
     sim={'per':10000,'total_n':len(sigs),'invested':len(sigs)*10000,
          'closed_n':len(closed),'closed_pnl':round(sum((s.get('exit_return') or 0)*100 for s in closed)),
          'active_n':len(active_rows),'active_pnl':round(sum((s.get('return_pct') or 0)*100 for s in active_rows))}
-    return {'date':trade_date,'formula':SIGNAL_FORMULA,'today':today,'sim':sim,
+    w_closed=[w for w in watch if w['status'] in ('upgraded','expired') and w.get('exit_return') is not None]
+    w_up=[w for w in watch if w['status']=='upgraded']
+    w_exp=[w for w in watch if w['status']=='expired']
+    w_act=[w for w in watch if w['status']=='watching']
+    watch_summary={
+        'formula':('觀察中＝提前跡象但理由未齊全，不是買進訊號。條件：正式評分15~29分（正式入選約34分起）'
+                   '＋早期跡象至少一項（外資/投信連買1~2日、產業強勢榜第11~20名、輪動轉強區）'
+                   '＋至少2個理由＋站上月線＋當日未漲停；每日最多新增5檔、同時觀察上限15檔。'
+                   '5個交易日內升級正式訊號記升級，跌破月線/-7%/滿5日未升級記假訊號移除。'
+                   '每筆1萬假設模擬與正式訊號分開計算，非投資建議、不保證獲利。'),
+        'new':watch_new,'watching':w_act[-15:],
+        'closed':w_closed[-10:][::-1],
+        'stats':{'total':len(watch),'watching':len(w_act),'upgraded':len(w_up),'expired':len(w_exp),
+                 'upgrade_rate':round(len(w_up)/(len(w_up)+len(w_exp))*100,1) if (len(w_up)+len(w_exp)) else None},
+        'sim':{'per':10000,'total_n':len(watch),'invested':len(watch)*10000,
+               'closed_n':len(w_closed),'closed_pnl':round(sum((w.get('exit_return') or 0)*100 for w in w_closed)),
+               'active_n':len(w_act),'active_pnl':round(sum((w.get('return_pct') or 0)*100 for w in w_act))}}
+    return {'date':trade_date,'formula':SIGNAL_FORMULA,'today':today,'sim':sim,'watch':watch_summary,
             'active':[s for s in sigs if s['status']=='active'][-20:],
             'exited':[s for s in sigs if s['status']=='exited'][-10:][::-1],
             'stats':{'total':len(sigs),'active':sum(1 for s in sigs if s['status']=='active'),

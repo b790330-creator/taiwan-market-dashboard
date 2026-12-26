@@ -498,6 +498,16 @@ draw(frames?frames.length-1:0);dyn.closest('svg').addEventListener('click',e=>{c
         sim.total_pct=sim.invested?sim.total_pnl/sim.invested*100:0;
         sim.fee_est=(sim.total_n||0)*58.5;
         h+=`<div class="small" style="margin-top:10px;padding:10px;border:1px solid #ffffff22;border-radius:12px"><b>假設模擬：每筆投入 NT$10,000</b><br>總投入 NT$${Math.round(sim.invested).toLocaleString('zh-TW')}（${sim.total_n} 筆）・總損益 <span class="${c(sim.total_pnl)}"><b>${money(sim.total_pnl)}（${p(sim.total_pct)}）</b></span><br>已出場 ${sim.closed_n} 筆、勝率 ${cl.n?n(cl.win_rate,0)+'%':'累積中'}、損益 <span class="${c(sim.closed_pnl)}">${money(sim.closed_pnl)}</span><br>持有中 ${sim.active_n} 筆、未實現損益 <span class="${c(sim.active_pnl)}">${money(sim.active_pnl)}</span><br>未計手續費與證交稅；若全數賣出，含費估算約再扣 NT$${Math.round(sim.fee_est).toLocaleString('zh-TW')}（每筆約 0.585%，依券商折扣而異）。假設模擬、非投資建議、不保證獲利。</div>`;
+        const wt=sg.watch;
+        if(wt&&wt.stats){
+          const ws=wt.stats,wsm=wt.sim||{};wsm.total_pnl=(wsm.closed_pnl||0)+(wsm.active_pnl||0);
+          h+=`<div class="small" style="margin-top:12px;padding:10px;border:1px dashed #ffffff33;border-radius:12px"><b>觀察中（提前跡象）</b> <span class="sig-exit">不是買進訊號</span><br>理由還沒齊全、先觀察市場風向：累計 ${ws.total||0} 檔、觀察中 ${ws.watching||0} 檔、已升級正式訊號 ${ws.upgraded||0} 檔、假訊號移除 ${ws.expired||0} 檔、升級率 ${ws.upgrade_rate==null?'累積中':n(ws.upgrade_rate,1)+'%'}<br>每筆1萬假設模擬（與正式訊號分開算）：投入 NT$${Math.round(wsm.invested||0).toLocaleString('zh-TW')}、總損益 <span class="${c(wsm.total_pnl)}"><b>${money(wsm.total_pnl||0)}</b></span>（已結束 ${money(wsm.closed_pnl||0)}、觀察中未實現 ${money(wsm.active_pnl||0)}，未計費用）<br><span class="small">${esc(wt.formula||'')}</span></div>`;
+          if(wt.watching&&wt.watching.length)h+=wt.watching.map(x=>`<div class="row" style="align-items:flex-start"><span><b>${esc(x.code+' '+x.name)}</b> <span class="small">${esc(x.date)} 觀察・${esc(x.industry||'')}・入選 ${n(x.entry_price)} → ${n(x.current_price)}</span><br>${(x.early||[]).map(r=>`<span class="sig-reason">${esc(r)}</span>`).join('')}</span><span><b>${x.score}</b><span class="small"> 分</span><br><span class="${c(x.return_pct)}">${p(x.return_pct)}</span></span></div>`).join('');
+          else h+=`<div class="small" style="margin-top:6px">目前沒有符合提前跡象條件的觀察股（條件加嚴、每日上限5檔，避免洗版）。</div>`;
+          if(wt.closed&&wt.closed.length)h+=`<details class="more"><summary><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg> 觀察結束紀錄（升級/假訊號，最近 ${wt.closed.length} 檔）</summary>${wt.closed.map(s=>`<div class="row" style="align-items:flex-start"><span>${esc(s.code+' '+s.name)} <span class="small">${esc(s.date)} 觀察 → ${esc(s.exit_date||'')} ${s.status==='upgraded'?'升級':'移除'}</span><br><span class="small sig-exit">${esc((s.exit_reasons||[]).join('；'))}</span></span><span class="${c(s.exit_return)}">${p(s.exit_return)}<br><span class="small">模擬 ${(s.exit_return||0)>=0?'+':'-'}NT$${Math.abs(Math.round((s.exit_return||0)*100)).toLocaleString('zh-TW')}</span></span></div>`).join('')}</details>`;
+        }else{
+          h+=`<div class="small" style="margin-top:12px;padding:10px;border:1px dashed #ffffff33;border-radius:12px"><b>觀察中（提前跡象）</b> 不是買進訊號：待下一個交易日收盤更新後開始公開追蹤升級率與每筆1萬模擬損益。</div>`;
+        }
         const act=(sg.active||[]).filter(s=>s.date!==sg.date);
         if(act.length)h+=`<details class="more"><summary><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg> 追蹤中（先前入選 ${act.length} 檔）</summary>${act.map(s=>`<div class="row"><span>${esc(s.date+' '+s.code+' '+s.name)} <span class="small">入選 ${n(s.entry_price)} → ${n(s.current_price)}</span></span><span class="${c(s.return_pct)}">${p(s.return_pct)}<br><span class="small">模擬 ${(s.return_pct||0)>=0?'+':'-'}NT$${Math.abs(Math.round((s.return_pct||0)*100)).toLocaleString('zh-TW')}</span></span></div>`).join('')}</details>`;
         if(sg.exited&&sg.exited.length)h+=`<details class="more"><summary><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg> 已退場紀錄（最近 ${sg.exited.length} 檔）</summary>${sg.exited.map(s=>`<div class="row" style="align-items:flex-start"><span>${esc(s.code+' '+s.name)} <span class="small">${esc(s.date)} 入選 → ${esc(s.exit_date||'')} 退場</span><br><span class="small sig-exit">${esc((s.exit_reasons||[]).join('；'))}</span></span><span class="${c(s.exit_return)}">${p(s.exit_return)}<br><span class="small">模擬 ${(s.exit_return||0)>=0?'+':'-'}NT$${Math.abs(Math.round((s.exit_return||0)*100)).toLocaleString('zh-TW')}</span></span></div>`).join('')}</details>`;
@@ -556,6 +566,6 @@ draw(frames?frames.length-1:0);dyn.closest('svg').addEventListener('click',e=>{c
       if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
     })();
   </script>
-    <footer class="small" style="text-align:center;padding:16px;opacity:.7">台股星圖 v1.25.0｜更新日期 2026-12-26</footer>
+    <footer class="small" style="text-align:center;padding:16px;opacity:.7">台股星圖 v1.26.0｜更新日期 2026-12-26</footer>
 </body>
 </html>
