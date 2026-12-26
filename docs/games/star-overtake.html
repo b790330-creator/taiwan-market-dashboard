@@ -17,9 +17,9 @@ a{color:#a9c2ff;text-decoration:none;font-size:14px}h1{font-size:24px;margin:8px
 </style></head><body><div class="wrap">
 <div class="top"><a href="../">← 回台股星圖</a><a href="./">🎮 遊戲大廳</a></div>
 <h1>🚀 星際超車王</h1><div class="sub">反應型：星空賽道左右滑躲車，連續超車衝高分</div>
-<div class="hud"><div><b id="time">60</b><span>秒</span></div><div><b id="score">0</b><span>分數</span></div><div><b id="extra">0</b><span>超車/擦撞</span></div></div>
+<div class="hud"><div><b id="time">30</b><span>秒</span></div><div><b id="score">0</b><span>分數</span></div><div><b id="extra">0</b><span>超車/擦撞</span></div></div>
 <canvas id="cv" width="420" height="620"></canvas>
-<button id="start">▶ 開始 60 秒挑戰</button>
+<button id="start">▶ 開始 30 秒挑戰</button>
 <div class="btns"><button id="left">◀ 左</button><button id="right">右 ▶</button></div>
 <div class="card" id="end"><h2>🏁 結算：<span id="final"></span> 分</h2>
 <input id="nick" maxlength="12" placeholder="輸入暱稱上排行榜（只存這台裝置）">
@@ -60,13 +60,13 @@ if(CFG.driver){ctx.font='bold 14px sans-serif';ctx.fillStyle='#fff';ctx.textAlig
 if(!playing){ctx.fillStyle='rgba(3,6,20,.45)';ctx.fillRect(0,0,420,620);
 ctx.font='64px serif';ctx.textAlign='center';ctx.fillText(CFG.icon,210,270);
 ctx.font='bold 30px sans-serif';ctx.fillStyle='#fff';ctx.fillText(CFG.title,210,330);
-ctx.font='16px sans-serif';ctx.fillStyle='#cfe0ff';ctx.fillText('60 秒挑戰・左右滑動閃避收集',210,362)}}
+ctx.font='16px sans-serif';ctx.fillStyle='#cfe0ff';ctx.fillText('30 秒挑戰・左右滑動閃避收集',210,362)}}
 function spawn(now){if(now-lastSpawn<CFG.spawnMs)return;lastSpawn=now;
 const lane=[100,210,320][Math.floor(Math.random()*3)]+(Math.random()*30-15);
 const r=Math.random();
 if(r<CFG.carRate)items.push({type:'car',x:lane,y:-50,color:CFG.cars[Math.floor(Math.random()*CFG.cars.length)],passed:false});
 else items.push({type:'item',x:lane,y:-40,icon:CFG.items[Math.floor(Math.random()*CFG.items.length)]})}
-function loop(now){if(!playing)return;const el=(now-t0)/1000,left=Math.max(0,60-el);
+function loop(now){if(!playing)return;const el=(now-t0)/1000,left=Math.max(0,30-el);
 $('time').textContent=Math.ceil(left);
 if(keys.left)px-=6;if(keys.right)px+=6;px=Math.max(75,Math.min(345,px));
 spawn(now);const sp=CFG.speed+el*.045;

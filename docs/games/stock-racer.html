@@ -16,10 +16,10 @@ h1{font-size:24px;margin:8px 0 2px}.sub{color:#9eabce;font-size:13px;margin-bott
 </style></head><body><div class="wrap">
 <div class="top"><a href="../">← 回台股星圖</a><a href="./">🎮 遊戲大廳</a></div>
 <h1>📈 台股賽車手</h1><div class="sub">買賣時機型：看走勢線低買高賣，車速隨損益變化</div>
-<div class="hud"><div><b id="time">60</b><span>秒</span></div><div><b id="score">0</b><span>損益（元）</span></div><div><b id="extra">0</b><span>交易次數</span></div></div>
+<div class="hud"><div><b id="time">30</b><span>秒</span></div><div><b id="score">0</b><span>損益（元）</span></div><div><b id="extra">0</b><span>交易次數</span></div></div>
 <canvas id="cv" width="420" height="560"></canvas><div id="msg">低買高賣賺差價，不再撿金幣躲車</div>
 <div class="btns"><button id="buy" style="background:#ff5c7a;color:#fff">🔴 買進</button><button id="sell" style="background:#2e9e68;color:#fff">🟢 賣出</button></div>
-<button id="start">▶ 開始 60 秒挑戰</button>
+<button id="start">▶ 開始 30 秒挑戰</button>
 <div class="card" id="end"><h2>🏁 結算：<span id="final"></span> 分</h2>
 <input id="nick" maxlength="12" placeholder="輸入暱稱上排行榜（只存這台裝置）">
 <button id="save" style="width:100%;padding:12px;border:0;border-radius:12px;background:#64e6a1;font-weight:800;cursor:pointer">存入排行榜</button></div>
@@ -70,7 +70,7 @@ function draw(){ctx.clearRect(0,0,420,560);ctx.fillStyle='#04160f';ctx.fillRect(
   ctx.font='bold 28px sans-serif';ctx.fillStyle='#fff';ctx.fillText('買賣時機大賽',210,305);
   ctx.font='16px sans-serif';ctx.fillStyle='#cfe0ff';
   ctx.fillText('低買高賣賺差價，車速跟損益走',210,338)}}
-function tick(now){if(!playing)return;const el=(now-t0)/1000,left=Math.max(0,60-el);
+function tick(now){if(!playing)return;const el=(now-t0)/1000,left=Math.max(0,30-el);
  $('time').textContent=Math.ceil(left);
  if(now-lastTick>160){lastTick=now;
   if(Math.random()<.06)trend=(Math.random()-.5)*.9;
