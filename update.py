@@ -11,7 +11,7 @@ from urllib.request import Request, urlopen
 
 ROOT=Path(__file__).resolve().parent; DOCS=ROOT/'docs'; DATA_DIR=DOCS/'data'; LATEST_PATH=DATA_DIR/'latest.json'
 BASE='https://openapi.twse.com.tw/v1'
-ENDPOINTS={'index':f'{BASE}/exchangeReport/MI_INDEX','stocks':f'{BASE}/exchangeReport/STOCK_DAY_ALL','margin':f'{BASE}/exchangeReport/MI_MARGN','news':f'{BASE}/news/newsList','funds':f'{BASE}/opendata/t187ap47_L','companies':f'{BASE}/opendata/t187ap03_L'}
+ENDPOINTS={'index':f'{BASE}/exchangeReport/MI_INDEX','stocks':f'{BASE}/exchangeReport/STOCK_DAY_ALL','margin':f'{BASE}/exchangeReport/MI_MARGN','news':f'{BASE}/news/newsList','funds':f'{BASE}/opendata/t187ap47_L','companies':f'{BASE}/opendata/t187ap03_L','exdiv':f'{BASE}/exchangeReport/TWT48U_ALL'}
 WATCHLIST=['0050','2330','2317','2454','2308','2382']; TAIPEI=timezone(timedelta(hours=8))
 
 def cache_busted_url(url):
@@ -924,6 +924,40 @@ def update_prediction_log(target,index,pred):
     done=[e for e in log if e.get('resolved')]
     return {'n':len(done),'hits':sum(1 for e in done if e.get('hit'))}
 
+
+
+def _exdiv_ok(target):
+    try:
+        _exdiv_cache[target]=build_exdiv(target);return True
+    except Exception as e:
+        print(f'Exdiv fetch failed: {e}');return False
+_exdiv_cache={}
+def build_exdiv(trade_date):
+    """TWSE ex-rights/ex-dividend forecast (TWT48U_ALL), next 14 days.
+
+    Official forecast table for listed stocks/ETFs. Dates arrive in ROC
+    format (e.g. 1160105 = 2027-01-05). Empty cash dividend means the
+    amount is not announced yet; it is kept as None, never guessed.
+    """
+    from datetime import date as _date
+    start=_date.fromisoformat(trade_date); end=start+timedelta(days=14)
+    items=[]
+    for r in records(get_json(ENDPOINTS['exdiv'])):
+        raw=str(r.get('Date') or '').strip()
+        if len(raw)!=7 or not raw.isdigit():continue
+        try:d=_date(int(raw[:3])+1911,int(raw[3:5]),int(raw[5:7]))
+        except ValueError:continue
+        if not (start<=d<=end):continue
+        cash=num(r.get('CashDividend'))
+        items.append({'date':d.isoformat(),'code':str(r.get('Code') or '').strip(),
+            'name':str(r.get('Name') or '').strip(),'kind':str(r.get('Exdividend') or '').strip(),
+            'cash_dividend':cash,'stock_dividend_ratio':num(r.get('StockDividendRatio')),
+            'subscription_ratio':num(r.get('SubscriptionRatio')),
+            'subscription_price':str(r.get('SubscriptionPricePerShare') or '').strip() or None})
+    items.sort(key=lambda x:(x['date'],x['code']))
+    return {'source':'TWSE OpenAPI TWT48U_ALL 除權除息預告表','window_days':14,
+            'from':start.isoformat(),'to':end.isoformat(),'items':items}
+
 def backfill_missing_fields(trade_date,now=None):
     """Patch late-publishing fields into an already-saved snapshot.
 
@@ -1000,6 +1034,11 @@ def backfill_missing_fields(trade_date,now=None):
             sg=build_signals(synth,payload.get('industry_rank'),payload.get('theme_rank'),payload.get('rotation'),payload.get('institutional_streaks'),hist,trade_date)
             if sg and sg.get('today'):payload['signals']=sg;changed.append('signals')
         except Exception as e:print(f'Signals backfill failed: {e}')
+    ex=payload.get('exdiv')
+    if not ex or ex.get('from')!=trade_date:
+        try:
+            ex=build_exdiv(trade_date);payload['exdiv']=ex;changed.append('exdiv')
+        except Exception as e:print(f'Exdiv backfill failed: {e}')
     if not payload.get('news'):
         try:news=parse_news(get_json(ENDPOINTS['news'],attempts=4))
         except Exception as e:news=[];print(f'News backfill failed: {e}')
@@ -1101,6 +1140,6 @@ def main():
     except Exception as e:print(f'Stock history unavailable: {e}');stock_hist=None
     pred=predict_next(index,market,margin,load_close_series(target,index)); pred['track']=update_prediction_log(target,index,pred)
     ind_rank=build_industry_rank(stocks,stock_hist);theme_rk=build_theme_rank(stocks);rotation_rk=build_rotation(index,sectors,target)
-    payload={'generated_at':now.isoformat(),'trade_date':target,'source':'TWSE official RWD + OpenAPI','data_status':{'state':'current','checked_at':now.isoformat(),'message':'已取得當日官方收盤資料'},'market':{**market,'turnover_billion':market['turnover']/1e8,'index':index},'trend':trend,'watchlist':watch,'gainers':gainers,'losers':losers,'active':active,'stocks':volume_top,'etf_count':len(etfs),'etf_active':etf_active,'etf_gainers':etf_gainers,'etf_losers':etf_losers,'positive2_count':len(positive2),'positive2_rank':positive2_rank,'positive2_active':positive2_active,'industry_rank':ind_rank,'rotation':rotation_rk,'key_levels':build_key_levels(index,target),'group_rank':build_group_rank(stocks,stock_hist),'inst_switch':build_inst_switch(target),'sectors_up':sorted(sectors,key=lambda x:x['pct'],reverse=True)[:8],'sectors_down':sorted(sectors,key=lambda x:x['pct'])[:8],'margin':margin,'institutional':institutional,'institutional_streaks':inst_streaks,'inst_flow':build_inst_flow(stocks,inst_rows,target),'theme_rank':theme_rk,'quotes':build_quotes(stocks,inst_rows,stock_hist),'signals':build_signals(stocks,ind_rank,theme_rk,rotation_rk,inst_streaks,stock_hist,target),'prediction':pred,'news':news,'notes':['ETF 排行使用 TWSE 官方基金基本資料與上市日成交資料交叉整理。','正2排行以槓桿型 ETF 中的單日正向兩倍商品分類；槓桿／反向 ETF 是以單日報酬目標設計，長期累積報酬不等於指數累積報酬的簡單兩倍。','趨勢思考為規則式市場統計，不是買賣訊號，也不是投資建議。']}; DATA_DIR.mkdir(parents=True,exist_ok=True); LATEST_PATH.write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding='utf-8'); print(f"Updated {target}: {len(stocks)} securities, {len(etfs)} ETFs, {len(positive2)} positive-2 ETFs, trend={trend['label']}({trend['score']})"); return 0
+    payload={'generated_at':now.isoformat(),'trade_date':target,'source':'TWSE official RWD + OpenAPI','data_status':{'state':'current','checked_at':now.isoformat(),'message':'已取得當日官方收盤資料'},'market':{**market,'turnover_billion':market['turnover']/1e8,'index':index},'trend':trend,'watchlist':watch,'gainers':gainers,'losers':losers,'active':active,'stocks':volume_top,'etf_count':len(etfs),'etf_active':etf_active,'etf_gainers':etf_gainers,'etf_losers':etf_losers,'positive2_count':len(positive2),'positive2_rank':positive2_rank,'positive2_active':positive2_active,'industry_rank':ind_rank,'rotation':rotation_rk,'key_levels':build_key_levels(index,target),'group_rank':build_group_rank(stocks,stock_hist),'inst_switch':build_inst_switch(target),'sectors_up':sorted(sectors,key=lambda x:x['pct'],reverse=True)[:8],'sectors_down':sorted(sectors,key=lambda x:x['pct'])[:8],'margin':margin,'institutional':institutional,'institutional_streaks':inst_streaks,'inst_flow':build_inst_flow(stocks,inst_rows,target),'theme_rank':theme_rk,'quotes':build_quotes(stocks,inst_rows,stock_hist),'signals':build_signals(stocks,ind_rank,theme_rk,rotation_rk,inst_streaks,stock_hist,target),'exdiv':_exdiv_cache.get(target) if _exdiv_ok(target) else None,'prediction':pred,'news':news,'notes':['ETF 排行使用 TWSE 官方基金基本資料與上市日成交資料交叉整理。','正2排行以槓桿型 ETF 中的單日正向兩倍商品分類；槓桿／反向 ETF 是以單日報酬目標設計，長期累積報酬不等於指數累積報酬的簡單兩倍。','趨勢思考為規則式市場統計，不是買賣訊號，也不是投資建議。']}; DATA_DIR.mkdir(parents=True,exist_ok=True); LATEST_PATH.write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding='utf-8'); print(f"Updated {target}: {len(stocks)} securities, {len(etfs)} ETFs, {len(positive2)} positive-2 ETFs, trend={trend['label']}({trend['score']})"); return 0
 
 if __name__=='__main__':sys.exit(main())

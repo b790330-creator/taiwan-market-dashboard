@@ -24942,5 +24942,173 @@
     "ETF 排行使用 TWSE 官方基金基本資料與上市日成交資料交叉整理。",
     "正2排行以槓桿型 ETF 中的單日正向兩倍商品分類；槓桿／反向 ETF 是以單日報酬目標設計，長期累積報酬不等於指數累積報酬的簡單兩倍。",
     "趨勢思考為規則式市場統計，不是買賣訊號，也不是投資建議。"
-  ]
+  ],
+  "exdiv": {
+    "source": "TWSE OpenAPI TWT48U_ALL 除權除息預告表",
+    "window_days": 14,
+    "from": "2026-12-24",
+    "to": "2027-01-07",
+    "items": [
+      {
+        "date": "2026-12-30",
+        "code": "1707",
+        "name": "葡萄王",
+        "kind": "息",
+        "cash_dividend": 1.9,
+        "stock_dividend_ratio": null,
+        "subscription_ratio": null,
+        "subscription_price": null
+      },
+      {
+        "date": "2026-12-30",
+        "code": "2247",
+        "name": "汎德永業",
+        "kind": "息",
+        "cash_dividend": 5.0,
+        "stock_dividend_ratio": null,
+        "subscription_ratio": null,
+        "subscription_price": null
+      },
+      {
+        "date": "2026-12-30",
+        "code": "6831",
+        "name": "邁科",
+        "kind": "權",
+        "cash_dividend": 0,
+        "stock_dividend_ratio": null,
+        "subscription_ratio": 0.05925925,
+        "subscription_price": "190.0000"
+      },
+      {
+        "date": "2026-12-30",
+        "code": "7631",
+        "name": "聚賢研發-創",
+        "kind": "息",
+        "cash_dividend": 1.986552,
+        "stock_dividend_ratio": null,
+        "subscription_ratio": null,
+        "subscription_price": null
+      },
+      {
+        "date": "2026-12-31",
+        "code": "6885",
+        "name": "全福生技",
+        "kind": "權",
+        "cash_dividend": 0,
+        "stock_dividend_ratio": null,
+        "subscription_ratio": 0.29302598,
+        "subscription_price": "22.0000"
+      },
+      {
+        "date": "2027-01-04",
+        "code": "00406A",
+        "name": "主動中信台灣收益",
+        "kind": "息",
+        "cash_dividend": null,
+        "stock_dividend_ratio": null,
+        "subscription_ratio": null,
+        "subscription_price": null
+      },
+      {
+        "date": "2027-01-04",
+        "code": "00939",
+        "name": "統一台灣高息動能",
+        "kind": "息",
+        "cash_dividend": null,
+        "stock_dividend_ratio": null,
+        "subscription_ratio": null,
+        "subscription_price": null
+      },
+      {
+        "date": "2027-01-04",
+        "code": "00984D",
+        "name": "主動聯博全球非投",
+        "kind": "息",
+        "cash_dividend": null,
+        "stock_dividend_ratio": null,
+        "subscription_ratio": null,
+        "subscription_price": null
+      },
+      {
+        "date": "2027-01-05",
+        "code": "2454",
+        "name": "聯發科",
+        "kind": "息",
+        "cash_dividend": 24.5,
+        "stock_dividend_ratio": null,
+        "subscription_ratio": null,
+        "subscription_price": null
+      },
+      {
+        "date": "2027-01-05",
+        "code": "3026",
+        "name": "禾伸堂",
+        "kind": "權",
+        "cash_dividend": 0,
+        "stock_dividend_ratio": null,
+        "subscription_ratio": 0.04219655,
+        "subscription_price": "尚未公告"
+      },
+      {
+        "date": "2027-01-05",
+        "code": "4919",
+        "name": "新唐",
+        "kind": "權",
+        "cash_dividend": 0,
+        "stock_dividend_ratio": null,
+        "subscription_ratio": 0.1105222,
+        "subscription_price": "尚未公告"
+      },
+      {
+        "date": "2027-01-06",
+        "code": "00946",
+        "name": "群益科技高息成長",
+        "kind": "息",
+        "cash_dividend": null,
+        "stock_dividend_ratio": null,
+        "subscription_ratio": null,
+        "subscription_price": null
+      },
+      {
+        "date": "2027-01-06",
+        "code": "00953B",
+        "name": "群益優選非投等債",
+        "kind": "息",
+        "cash_dividend": null,
+        "stock_dividend_ratio": null,
+        "subscription_ratio": null,
+        "subscription_price": null
+      },
+      {
+        "date": "2027-01-06",
+        "code": "00985B",
+        "name": "群益ESG投等債0-5",
+        "kind": "息",
+        "cash_dividend": null,
+        "stock_dividend_ratio": null,
+        "subscription_ratio": null,
+        "subscription_price": null
+      },
+      {
+        "date": "2027-01-07",
+        "code": "00400A",
+        "name": "主動國泰動能高息",
+        "kind": "息",
+        "cash_dividend": null,
+        "stock_dividend_ratio": null,
+        "subscription_ratio": null,
+        "subscription_price": null
+      },
+      {
+        "date": "2027-01-07",
+        "code": "00940",
+        "name": "元大台灣價值高息",
+        "kind": "息",
+        "cash_dividend": null,
+        "stock_dividend_ratio": null,
+        "subscription_ratio": null,
+        "subscription_price": null
+      }
+    ]
+  }
 }
