@@ -491,9 +491,16 @@ draw(frames?frames.length-1:0);dyn.closest('svg').addEventListener('click',e=>{c
         let h=`<div class="small" style="margin:6px 0">${esc(sg.date)} 入選（入選價＝當日官方收盤）・累計訊號 ${st.total||0} 檔、追蹤中 ${st.active||0} 檔</div>`;
         h+=sg.today.map((x,i)=>`<div class="row" style="align-items:flex-start"><span><b>${i+1}. ${esc(x.code+' '+x.name)}</b> <span class="${c(x.pct)}">${p(x.pct)}</span> <span class="small">${esc(x.industry||'')}・收盤 ${n(x.close)}</span><br>${(x.reasons||[]).map(r=>`<span class="sig-reason">${esc(r)}</span>`).join('')}</span><span><b>${x.score}</b><span class="small"> 分</span></span></div>`).join('');
         h+=`<div class="small" style="margin-top:8px"><b>勝率追蹤</b>（樣本少時僅供參考）<br>${statLine('已退場',cl)}<br>${statLine('入選後5日',r5)}<br>${statLine('入選後20日',r20)}</div>`;
+        const money=v=>(v>=0?'+':'-')+'NT$'+Math.abs(Math.round(v)).toLocaleString('zh-TW');
+        const actAll=sg.active||[],exAll=sg.exited||[];
+        const sim=sg.sim||{per:10000,total_n:(st.total||actAll.length+exAll.length),invested:(st.total||actAll.length+exAll.length)*10000,closed_n:cl.n||exAll.length,closed_pnl:exAll.reduce((a,x)=>a+(x.exit_return||0)*100,0),active_n:st.active||actAll.length,active_pnl:actAll.reduce((a,x)=>a+(x.return_pct||0)*100,0)};
+        sim.total_pnl=(sim.closed_pnl||0)+(sim.active_pnl||0);
+        sim.total_pct=sim.invested?sim.total_pnl/sim.invested*100:0;
+        sim.fee_est=(sim.total_n||0)*58.5;
+        h+=`<div class="small" style="margin-top:10px;padding:10px;border:1px solid #ffffff22;border-radius:12px"><b>假設模擬：每筆投入 NT$10,000</b><br>總投入 NT$${Math.round(sim.invested).toLocaleString('zh-TW')}（${sim.total_n} 筆）・總損益 <span class="${c(sim.total_pnl)}"><b>${money(sim.total_pnl)}（${p(sim.total_pct)}）</b></span><br>已出場 ${sim.closed_n} 筆、勝率 ${cl.n?n(cl.win_rate,0)+'%':'累積中'}、損益 <span class="${c(sim.closed_pnl)}">${money(sim.closed_pnl)}</span><br>持有中 ${sim.active_n} 筆、未實現損益 <span class="${c(sim.active_pnl)}">${money(sim.active_pnl)}</span><br>未計手續費與證交稅；若全數賣出，含費估算約再扣 NT$${Math.round(sim.fee_est).toLocaleString('zh-TW')}（每筆約 0.585%，依券商折扣而異）。假設模擬、非投資建議、不保證獲利。</div>`;
         const act=(sg.active||[]).filter(s=>s.date!==sg.date);
-        if(act.length)h+=`<details class="more"><summary><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg> 追蹤中（先前入選 ${act.length} 檔）</summary>${act.map(s=>`<div class="row"><span>${esc(s.date+' '+s.code+' '+s.name)} <span class="small">入選 ${n(s.entry_price)} → ${n(s.current_price)}</span></span><span class="${c(s.return_pct)}">${p(s.return_pct)}</span></div>`).join('')}</details>`;
-        if(sg.exited&&sg.exited.length)h+=`<details class="more"><summary><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg> 已退場紀錄（最近 ${sg.exited.length} 檔）</summary>${sg.exited.map(s=>`<div class="row" style="align-items:flex-start"><span>${esc(s.code+' '+s.name)} <span class="small">${esc(s.date)} 入選 → ${esc(s.exit_date||'')} 退場</span><br><span class="small sig-exit">${esc((s.exit_reasons||[]).join('；'))}</span></span><span class="${c(s.exit_return)}">${p(s.exit_return)}</span></div>`).join('')}</details>`;
+        if(act.length)h+=`<details class="more"><summary><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg> 追蹤中（先前入選 ${act.length} 檔）</summary>${act.map(s=>`<div class="row"><span>${esc(s.date+' '+s.code+' '+s.name)} <span class="small">入選 ${n(s.entry_price)} → ${n(s.current_price)}</span></span><span class="${c(s.return_pct)}">${p(s.return_pct)}<br><span class="small">模擬 ${(s.return_pct||0)>=0?'+':'-'}NT$${Math.abs(Math.round((s.return_pct||0)*100)).toLocaleString('zh-TW')}</span></span></div>`).join('')}</details>`;
+        if(sg.exited&&sg.exited.length)h+=`<details class="more"><summary><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg> 已退場紀錄（最近 ${sg.exited.length} 檔）</summary>${sg.exited.map(s=>`<div class="row" style="align-items:flex-start"><span>${esc(s.code+' '+s.name)} <span class="small">${esc(s.date)} 入選 → ${esc(s.exit_date||'')} 退場</span><br><span class="small sig-exit">${esc((s.exit_reasons||[]).join('；'))}</span></span><span class="${c(s.exit_return)}">${p(s.exit_return)}<br><span class="small">模擬 ${(s.exit_return||0)>=0?'+':'-'}NT$${Math.abs(Math.round((s.exit_return||0)*100)).toLocaleString('zh-TW')}</span></span></div>`).join('')}</details>`;
         el.innerHTML=h;
       }
       function bindSectors(id,items,color){const el=$(id),a=items||[];const draw=expanded=>{const shown=expanded?a:a.slice(0,3);el.innerHTML=shown.map(s=>`<div class="row"><span>${esc(s.name)}</span><span class="${color}">${p(s.pct)}</span></div>`).join('');if(a.length>3)el.innerHTML+=`<button class="expand">${expanded?'收合類股':'展開完整類股（共 '+a.length+' 個）'}</button>`;const button=el.querySelector('.expand');if(button)button.onclick=()=>draw(!expanded)};draw(false)}
@@ -502,7 +509,7 @@ draw(frames?frames.length-1:0);dyn.closest('svg').addEventListener('click',e=>{c
       function bindReadings(d){
         const m=d.market||{},ix=m.index||{};
         const sg=d.signals||{},today=sg.today||[],st=sg.stats||{},closed=st.closed||{};
-        if(today.length)setReading('signals',`今日入選 ${today.length} 檔（${today.map(x=>esc(x.name)).join('、')}），理由在下方展開看；已退場 ${closed.n||0} 檔${closed.n?`、勝率 ${Math.round((closed.win_rate||0)*100)}%（樣本還小）`:''}。這是規則篩選的描述，不是買進建議，理由消失就退場。`);
+        if(today.length)setReading('signals',`今日入選 ${today.length} 檔（${today.map(x=>esc(x.name)).join('、')}），理由在下方展開看；已退場 ${closed.n||0} 檔${closed.n?`、勝率 ${Math.round(closed.win_rate||0)}%（樣本還小）`:''}。這是規則篩選的描述，不是買進建議，理由消失就退場。`);
         const ir=d.industry_rank||{},top=ir.top||[];
         if(top.length){const t=top[0],share=top.slice(0,3).reduce((a,x)=>a+(Number(x.turnover_share)||0),0);setReading('industry-rank',`資金最集中在「${esc(t.name)}」（${n(t.score,1)} 分、平均 ${p(t.avg_pct)}、${t.up}/${t.count} 檔上漲），前三名產業吃下約 ${n(share,1)}% 成交值。強勢是相對排名，不代表明天續強。`)}
         const rot=d.rotation||{},pts=rot.points||[];
@@ -549,6 +556,6 @@ draw(frames?frames.length-1:0);dyn.closest('svg').addEventListener('click',e=>{c
       if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
     })();
   </script>
-    <footer class="small" style="text-align:center;padding:16px;opacity:.7">台股星圖 v1.24.0｜更新日期 2026-12-26</footer>
+    <footer class="small" style="text-align:center;padding:16px;opacity:.7">台股星圖 v1.25.0｜更新日期 2026-12-26</footer>
 </body>
 </html>

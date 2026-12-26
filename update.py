@@ -755,7 +755,11 @@ def build_signals(stocks,industry_rank,theme_rank,rotation,inst_streaks,stock_hi
         if not vals:return {'n':0,'win_rate':None,'avg':None}
         return {'n':len(vals),'win_rate':round(sum(1 for v in vals if v>0)/len(vals)*100,1),
                 'avg':round(sum(vals)/len(vals),2)}
-    return {'date':trade_date,'formula':SIGNAL_FORMULA,'today':today,
+    active_rows=[s for s in sigs if s['status']=='active']
+    sim={'per':10000,'total_n':len(sigs),'invested':len(sigs)*10000,
+         'closed_n':len(closed),'closed_pnl':round(sum((s.get('exit_return') or 0)*100 for s in closed)),
+         'active_n':len(active_rows),'active_pnl':round(sum((s.get('return_pct') or 0)*100 for s in active_rows))}
+    return {'date':trade_date,'formula':SIGNAL_FORMULA,'today':today,'sim':sim,
             'active':[s for s in sigs if s['status']=='active'][-20:],
             'exited':[s for s in sigs if s['status']=='exited'][-10:][::-1],
             'stats':{'total':len(sigs),'active':sum(1 for s in sigs if s['status']=='active'),
