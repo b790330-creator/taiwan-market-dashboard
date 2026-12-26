@@ -3,15 +3,15 @@
 <title>星際超車王｜台股星圖遊戲</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#050816;color:#edf2ff;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;background-image:radial-gradient(circle at 15% 8%,#27377d66,transparent 30%),radial-gradient(circle at 85% 20%,#633a9a55,transparent 32%)}
-.wrap{max-width:480px;margin:auto;padding:12px}.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-a{color:#a9c2ff;text-decoration:none;font-size:14px}h1{font-size:24px;margin:8px 0 2px}.sub{color:#9eabce;font-size:13px;margin-bottom:10px}
-.hud{display:flex;gap:8px;margin:8px 0}.hud div{flex:1;text-align:center;background:#111a34cc;border:1px solid #ffffff22;border-radius:12px;padding:8px 4px}
+.wrap{max-width:480px;margin:auto;padding:8px 12px}.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+a{color:#a9c2ff;text-decoration:none;font-size:14px}h1{font-size:22px;margin:4px 0 0}.sub{color:#9eabce;font-size:13px;margin-bottom:4px}
+.hud{display:flex;gap:8px;margin:4px 0}.hud div{flex:1;text-align:center;background:#111a34cc;border:1px solid #ffffff22;border-radius:12px;padding:8px 4px}
 .hud b{display:block;font-size:20px}.hud span{font-size:11px;color:#9eabce}
-#cv{width:100%;aspect-ratio:420/620;display:block;border-radius:18px;border:1px solid #ffffff2a;touch-action:none;background:#0a1030}
-.btns{display:flex;gap:10px;margin-top:10px}.btns button{flex:1;padding:16px;font-size:20px;border-radius:14px;border:1px solid #ffffff2a;background:#18234d;color:#fff;touch-action:none}
+#cv{width:100%;aspect-ratio:420/500;display:block;border-radius:18px;border:1px solid #ffffff2a;touch-action:none;background:#0a1030}
+.ctlhint{text-align:center;color:#9eabce;font-size:12px;margin-top:8px}.btns{display:flex;gap:10px;margin-top:10px}.btns button{flex:1;padding:16px;font-size:20px;border-radius:14px;border:1px solid #ffffff2a;background:#18234d;color:#fff;touch-action:none}
 #start{width:100%;padding:15px;margin-top:10px;font-size:18px;font-weight:800;border:0;border-radius:14px;background:linear-gradient(90deg,#ffd27a,#ff9d6c);color:#241300;cursor:pointer}
-.card{margin-top:12px;background:#0d1429cc;border:1px solid #ffffff1c;border-radius:16px;padding:13px}
-.card h2{margin:0 0 8px;font-size:17px}.row{display:flex;justify-content:space-between;padding:6px 2px;border-bottom:1px solid #ffffff12;font-size:14px}
+.card{margin-top:8px;background:#0d1429cc;border:1px solid #ffffff1c;border-radius:16px;padding:13px}
+.card h2{margin:0 0 8px;font-size:17px}.row{display:flex;justify-content:space-between;padding:3px 2px;border-bottom:1px solid #ffffff12;font-size:14px}
 .note{color:#9eabce;font-size:12px;line-height:1.6}input{width:100%;padding:11px;border-radius:10px;border:1px solid #555;background:transparent;color:#fff;margin:8px 0}
 #end{display:none}.medal{font-size:22px}
 </style></head><body><div class="wrap">
@@ -20,12 +20,12 @@ a{color:#a9c2ff;text-decoration:none;font-size:14px}h1{font-size:24px;margin:8px
 <div class="hud"><div><b id="time">30</b><span>秒</span></div><div><b id="score">0</b><span>分數</span></div><div><b id="extra">0</b><span>超車/擦撞</span></div></div>
 <canvas id="cv" width="420" height="620"></canvas>
 <button id="start">▶ 開始 30 秒挑戰</button>
-<div class="btns"><button id="left">◀ 左</button><button id="right">右 ▶</button></div>
+<div class="ctlhint">操作按鈕：按住移動車子（也可直接滑動畫面）</div><div class="btns"><button id="left" aria-label="向左移動">◀ 向左移</button><button id="right" aria-label="向右移動">向右移 ▶</button></div>
 <div class="card" id="end"><h2>🏁 結算：<span id="final"></span> 分</h2>
 <input id="nick" maxlength="12" placeholder="輸入暱稱上排行榜（只存這台裝置）">
 <button id="save" style="width:100%;padding:12px;border:0;border-radius:12px;background:#64e6a1;font-weight:800;cursor:pointer">存入排行榜</button></div>
 <div class="card"><h2>🏆 本機排行榜 TOP 10</h2><div id="board"></div>
-<p class="note">排行榜目前存在這台裝置的瀏覽器（localStorage），同裝置家人朋友可輪流挑戰；全球公開排行榜需要後端伺服器，尚未開放，不假裝全球榜。暱稱預設空白、不上傳。</p></div>
+<p class="note">本機排行榜（只存這台裝置，暱稱空白不上傳）；全球公開排行榜需後端，尚未開放。</p></div>
 <p class="note">操作：手指在畫面左右滑動，或按左右按鈕；電腦可用 ← → 鍵。超車加分，擦撞扣分，星星是獎勵。</p>
 </div>
 <script>
