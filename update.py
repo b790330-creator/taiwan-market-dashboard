@@ -1120,7 +1120,7 @@ def backfill_missing_fields(trade_date,now=None):
     if not payload.get('theme_rank') or (payload['theme_rank'].get('total_themes') or 0)<len(THEMES):
         try:
             synth=[{'code':code,'name':q[0],'close':q[1],'pct':q[2],'value':0} for code,q in (payload.get('quotes') or {}).items() if len(q)>=3]
-            tr=build_theme_rank(synth,load_tpex_theme_stocks(trade_date,{x['code'] for x in synth}))
+            tr=build_theme_rank(synth,[{**x,'value':0} for x in load_tpex_theme_stocks(trade_date,{x['code'] for x in synth})])
             if tr:payload['theme_rank']=tr;changed.append('theme_rank')
         except Exception as e:print(f'Theme rank backfill failed: {e}')
     if not payload.get('key_levels'):
