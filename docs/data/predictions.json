@@ -399,8 +399,18 @@
   "date": "2026-12-29",
   "close": 38774.44,
   "prob_up": 49,
-  "resolved": false,
+  "resolved": true,
   "model": "v3-calibrated",
-  "prob_down": 51
+  "prob_down": 51,
+  "actual_up": true,
+  "hit": false
+ },
+ {
+  "date": "2026-12-30",
+  "close": 39075.91,
+  "prob_up": 50,
+  "prob_down": 50,
+  "model": "v3-calibrated",
+  "resolved": false
  }
 ]
