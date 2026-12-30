@@ -1003,42 +1003,68 @@ def load_close_series(target,index):
     return [h[d] for d in sorted(h)]
 
 def trend_steps(closes,pct):
-    """Trend-following score. Backtest on ~210 trading days: 'MA5 > MA20' called next-day direction
-    right ~60% of the time, dip-rebound ('reversal') rules were no better than a coin flip (~44-47%)."""
+    """v3 factor score (deduped): MA5/MA20 cross is the trend signal; close-vs-MA20 is
+    shown for reference only (same trend, was double-counted in v2). Momentum is minor.
+    Diagnosis 2026-12-30: v2 hit 9/26, no scheme beat a coin flip over last 60/120 days,
+    so the score is shrunk by 0.3 in predict_next and presented as neutral."""
     if len(closes)<21:return []
     ma=lambda k:sum(closes[-k:])/k; c=closes[-1]; steps=[]
     m5,m20=ma(5),ma(20)
-    steps.append({'key':'ma_cross','name':'短中期趨勢（5日均線 vs 20日均線）','reading':f'5日 {m5:,.0f}／20日 {m20:,.0f}（{"短線強於中線" if m5>m20 else "短線弱於中線"}）','delta':4 if m5>m20 else -4,'why':'短期均線在中期均線之上，代表近期走勢偏多、順勢上漲的機率較高；反之偏空。這是回測中表現最穩的一項。'})
-    steps.append({'key':'vs_ma20','name':'收盤 vs 20日均線','reading':f'收盤 {c:,.0f}（{"站上" if c>m20 else "跌破"}月線 {m20:,.0f}）','delta':2 if c>m20 else -2,'why':'站上月線代表中期趨勢仍在，跌破則偏弱。'})
-    steps.append({'key':'momentum','name':'今日方向（順勢）','reading':f'{pct:+.2f}%','delta':1 if pct>0 else -1 if pct<0 else 0,'why':'回測顯示隔日有輕微延續今日方向的傾向（約 56%），所以只給 ±1 的小幅加減。'})
+    steps.append({'key':'ma_cross','name':'短中期趨勢（5日均線 vs 20日均線）','reading':f'5日 {m5:,.0f}／20日 {m20:,.0f}（{"短線強於中線" if m5>m20 else "短線弱於中線"}）','delta':4 if m5>m20 else -4,'why':'趨勢因子（v3 唯一計分的趨勢項）。近 60／120 日回測未穩定贏過擲硬幣，所以只給縮小後的影響。'})
+    steps.append({'key':'vs_ma20','name':'收盤 vs 20日均線（僅參考）','reading':f'收盤 {c:,.0f}（{"站上" if c>m20 else "跌破"}月線 {m20:,.0f}）','delta':0,'why':'與上一項是同一個趨勢，v2 重複計分放大信心；v3 改為僅參考、不計分。站上月線代表中期趨勢仍在，跌破則偏弱。'})
+    steps.append({'key':'momentum','name':'今日方向（順勢）','reading':f'{pct:+.2f}%','delta':1 if pct>0 else -1 if pct<0 else 0,'why':'隔日延續今日方向的傾向很弱，只給 ±1，且同樣經 0.3 校準縮小。'})
     return steps
 
+def rolling_base(closes):
+    """Rolling 120-day up-rate (%) as base, replacing v2's fixed 55%."""
+    if len(closes)<31:return 50.0,0
+    seg=closes[-121:]
+    ups=sum(1 for a,b in zip(seg,seg[1:]) if b>a); n=len(seg)-1
+    return round(ups/n*100,1),n
+
 def predict_next(index,market,margin,closes=None):
-    """Next-day TAIEX up-probability. v2 (2026-11): base rate + trend-following steps, validated by
-    backtest.py; breadth/margin are shown for reference only (no demonstrated predictive power)."""
-    base=55.0; p=base; steps=[]; pct=index.get('pct') or 0
-    for st in trend_steps(closes or [],pct):p+=st['delta']; steps.append(st)
+    """Next-day TAIEX up/down probability, v3 calibrated (2026-12-30).
+    prob_up = 50 + 0.3*((rolling120_base-50) + factor_score), clamped 45-55.
+    44-56% is labelled neutral: direction is close to a coin flip, both
+    up% and down% are shown, never a one-sided 'up' claim."""
+    closes=closes or []; pct=index.get('pct') or 0
+    base,base_n=rolling_base(closes)
+    steps=trend_steps(closes,pct)
     if not steps:steps.append({'key':'move','name':'今日指數漲跌','reading':f'{pct:+.2f}%','delta':0,'why':'歷史資料不足，暫時只用基準機率。'})
     den=market['up']+market['down']; br=market['up']/den if den else .5
     steps.append({'key':'breadth','name':'上漲家數比例（僅參考）','reading':f'{br*100:.0f}%','delta':0,'why':'今天約 '+f'{br*100:.0f}%'+' 的股票上漲。回測沒有顯示它對隔日方向有穩定預測力，所以不計分，只供你判斷市場情緒。'})
     fin=(margin or {}).get('financing_lots') or {}; cp=fin.get('change_pct')
     steps.append({'key':'margin','name':'融資餘額變化（僅參考）','reading':'尚未公布' if cp is None else f'{cp:+.2f}%','delta':0,'why':'融資大增代表槓桿變多、波動風險上升；但歷史上對隔日漲跌沒有穩定關係，所以不計分，只供參考。'})
-    raw=p; p=max(40.0,min(62.0,p)); label='偏多' if p>=57 else '中性偏多' if p>=53 else '中性' if p>=48 else '偏空'
+    score=sum(x['delta'] for x in steps)
+    raw=50+0.3*((base-50)+score); p=max(45.0,min(55.0,raw)); prob=round(p)
+    label='偏多' if prob>=57 else '偏空' if prob<=43 else '中性（方向接近擲硬幣）'
     f=[f"{x['name']} {x['reading']}：{x['why']} ({x['delta']:+d})" for x in steps]
-    return {'prob_up':round(p),'label':label,'factors':f,'base':base,'steps':steps,'raw':round(raw,1),'clamped':raw!=p,'model':'v2-trend','inputs':{'pct':pct,'breadth':round(br*100,1),'financing_change_pct':cp}}
+    return {'prob_up':prob,'prob_down':100-prob,'label':label,'factors':f,'base':base,'base_n':base_n,'score':score,'steps':steps,'raw':round(raw,1),'clamped':raw!=p,'model':'v3-calibrated','inputs':{'pct':pct,'breadth':round(br*100,1),'financing_change_pct':cp}}
+
+MODEL_SPLIT=[('2026-11-12','v1'),('2026-12-29','v2')]  # resolved history tags; values never rewritten
+def _model_of(e):
+    if e.get('model'):return e['model'].split('-')[0]
+    for until,name in MODEL_SPLIT:
+        if e['date']<=until:return name
+    return 'v3'
 
 def update_prediction_log(target,index,pred):
     log=load_predictions()
     for e in log:
+        e.setdefault('model',_model_of(e))
         if not e.get('resolved') and e['date']<target:
             e['resolved']=True; e['actual_up']=index['close']>e['close']; e['hit']=(e['prob_up']>=50)==e['actual_up']
     cur=next((e for e in log if e['date']==target),None)
-    if cur is None:log.append({'date':target,'close':index['close'],'prob_up':pred['prob_up'],'resolved':False})
-    elif not cur.get('resolved'):cur['prob_up']=pred['prob_up']
+    if cur is None:log.append({'date':target,'close':index['close'],'prob_up':pred['prob_up'],'prob_down':pred['prob_down'],'model':pred['model'],'resolved':False})
+    elif not cur.get('resolved'):cur['prob_up']=pred['prob_up'];cur['prob_down']=pred['prob_down'];cur['model']=pred['model']
     log=log[-120:]
     PRED_PATH.write_text(json.dumps(log,ensure_ascii=False,indent=1),encoding='utf-8')
     done=[e for e in log if e.get('resolved')]
-    return {'n':len(done),'hits':sum(1 for e in done if e.get('hit'))}
+    versions={}
+    for name in ('v1','v2','v3'):
+        xs=[e for e in done if _model_of(e)==name]
+        versions[name]={'n':len(xs),'hits':sum(1 for e in xs if e.get('hit'))}
+    return {'n':len(done),'hits':sum(1 for e in done if e.get('hit')),'versions':versions}
 
 
 

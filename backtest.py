@@ -20,7 +20,14 @@ def main():
     def model_v2(i):
         p = 55 + (4 if ma(i,5) > ma(i,20) else -4) + (2 if c[i] > ma(i,20) else -2) + (1 if c[i] > c[i-1] else -1 if c[i] < c[i-1] else 0)
         return max(40, min(62, p)) >= 50
+    def model_v3(i):
+        seg=c[max(0,i-120):i+1]
+        base=(sum(1 for a,b in zip(seg,seg[1:]) if b>a)/max(1,len(seg)-1)*100) if len(seg)>30 else 50.0
+        score=(4 if ma(i,5)>ma(i,20) else -4)+(1 if c[i]>c[i-1] else -1 if c[i]<c[i-1] else 0)
+        prob=max(45.0,min(55.0,50+0.3*((base-50)+score)))
+        return prob>=50
     rules = {
+        'model_v3': model_v3,
         'model_v2': model_v2,
         'always_up': lambda i: True,
         'continue_1d': lambda i: c[i] > c[i-1],
