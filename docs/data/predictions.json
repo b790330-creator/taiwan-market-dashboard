@@ -411,6 +411,16 @@
   "prob_up": 50,
   "prob_down": 50,
   "model": "v3-calibrated",
+  "resolved": true,
+  "actual_up": false,
+  "hit": false
+ },
+ {
+  "date": "2026-12-31",
+  "close": 38835.27,
+  "prob_up": 51,
+  "prob_down": 49,
+  "model": "v3-calibrated",
   "resolved": false
  }
 ]
