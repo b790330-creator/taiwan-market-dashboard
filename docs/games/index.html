@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星圖遊戲大廳｜卡片成就展示區 v1.57.0</title><style>
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星圖遊戲大廳｜卡片成就展示區 v1.58.0</title><style>
 *{box-sizing:border-box}body{margin:0;color:#edf2ff;font-family:system-ui,'Noto Sans TC',sans-serif;background:radial-gradient(ellipse at 20% -10%,#3b2a7a88,transparent 55%),radial-gradient(ellipse at 90% 10%,#0e4a7a77,transparent 50%),radial-gradient(ellipse at 50% 110%,#6a1b5e66,transparent 55%),linear-gradient(#02040f,#050816 45%,#0a1030);min-height:100vh;overflow-x:hidden}
 .stars,.stars2{position:fixed;inset:0;pointer-events:none;background-repeat:repeat}
 .stars{background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 130px 90px,#cfe0ff,transparent),radial-gradient(2px 2px at 240px 50px,#ffe9b8,transparent),radial-gradient(1px 1px at 330px 140px,#fff,transparent),radial-gradient(1.5px 1.5px at 70px 190px,#ffd7f2,transparent);background-size:380px 260px;animation:tw 3s ease-in-out infinite alternate}
@@ -106,7 +106,7 @@ a{color:#d8c08a!important}.sub,.small,.label,.note,.snap-src{color:#98a5c2!impor
 .chip{width:100%;padding:10px 12px!important;border-radius:14px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:380px){.face h3{font-size:29px!important}.chips{grid-template-columns:1fr 1fr}}
 
-/* v1.57.0 正面圖比例不變形＋華麗邊框＋背面卡片說明 */
+/* v1.58.0 正面圖比例不變形＋華麗邊框＋背面卡片說明 */
 .flip{width:min(94vw,430px)!important;height:min(92dvh,640px)!important}
 .face{border:3px solid #e8cf8f!important;outline:1px solid rgba(255,240,200,.75);outline-offset:-9px;box-shadow:0 30px 80px #000,0 0 46px rgba(255,210,122,.38),inset 0 0 0 2px rgba(90,60,0,.55),inset 0 0 34px rgba(255,210,122,.16)!important}
 .face.front{justify-content:flex-start!important;padding:20px 20px 14px!important;background:radial-gradient(ellipse at 50% -8%,rgba(255,210,122,.30),transparent 52%),radial-gradient(ellipse at 88% 92%,rgba(124,58,237,.40),transparent 55%),linear-gradient(165deg,#171038,#050816 58%,#0d1b3d)!important}
@@ -136,7 +136,7 @@ a{color:#d8c08a!important}.sub,.small,.label,.note,.snap-src{color:#98a5c2!impor
 .spec .prog2 i{display:block;height:100%;background:linear-gradient(90deg,#d8a93c,#ff7ab8);border-radius:999px}
 @media(max-height:700px){.face .art{aspect-ratio:1/0.82!important}.face.front h3{font-size:27px!important;margin-top:12px!important}}
 
-/* v1.57.0 滿版高解析卡面＋背面不截斷 */
+/* v1.58.0 滿版高解析卡面＋背面不截斷 */
 .flip{width:min(94vw,430px,calc(92dvh*.8))!important;height:auto!important;aspect-ratio:4/5!important}
 .face{border-radius:24px!important}
 .face.front{justify-content:flex-end!important;padding:0 18px 16px!important;background:#050816!important}
@@ -158,7 +158,7 @@ a{color:#d8c08a!important}.sub,.small,.label,.note,.snap-src{color:#98a5c2!impor
 .spec .car span{font-size:13px}
 .face.back .hint{flex:0 0 auto;margin:10px auto 0!important}
 
-/* v1.57.0 未取得卡鎖定剪影：不可點開看圖 */
+/* v1.58.0 未取得卡鎖定剪影：不可點開看圖 */
 .face.front.locked .artimg{filter:grayscale(1) brightness(.16) contrast(1.25) blur(7px);transform:scale(1.06)}
 .face.front.locked::before{animation:none;background:radial-gradient(ellipse at 50% 38%,transparent 30%,rgba(2,3,14,.55) 78%)}
 .face .lockbig{display:none}
@@ -183,14 +183,25 @@ a{color:#d8c08a!important}.sub,.small,.label,.note,.snap-src{color:#98a5c2!impor
 #zoomImg{max-width:100vw;max-height:100dvh;touch-action:none;user-select:none;-webkit-user-drag:none;transform-origin:center}
 #zoomClose{position:absolute;top:16px;right:16px;z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid #e8cf8f;background:rgba(5,8,24,.8);color:#ffe9b8;font-size:22px;cursor:pointer}
 #zoomHint{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#ffe9b8;font-size:14px;pointer-events:none;text-shadow:0 2px 8px #000}
+
+/* v1.58.0 不變形滿版＋放大檢視修復：前景圖 cover 等比裁切，禁止 100% 100% 拉伸 */
+.artfg{inset:0!important;height:100%!important;background-size:cover!important;background-position:center 22%!important;-webkit-mask-image:none!important;mask-image:none!important;filter:saturate(1.06) contrast(1.04)}
+.artimg{background-size:cover!important;background-position:center 22%!important}
+.face.front.locked .artfg{filter:grayscale(1) brightness(.16) contrast(1.25) blur(7px)}
+#zoomBtn{position:relative;z-index:5;pointer-events:auto;touch-action:manipulation;min-height:44px}
+#zoomOverlay{touch-action:none}
+#zoomImg{width:auto;height:auto;object-fit:contain}
+
+/* v1.58.0 星座小怪獸全拿掉 */
+.monster,.monster3d,.zmonster,[class*='monster']{display:none!important}
 </style></head><body><div class="stars"></div><div class="stars2"></div><div class="wrap">
 <a href="../">← 回台股星圖</a><h1>🌌 星圖遊戲大廳</h1><p class="sub">三種玩法不同，每款30秒，排行榜在各遊戲畫面下方（本機）</p>
 <div class="grid"><a href="zodiac-racer.html"><span>星曜賽車</span><small>12星座技能・闖關抽卡</small></a><a href="beidou.html"><span>北斗連星</span><small>連線解謎・星空收集</small></a><a href="stock-racer.html"><span>台股賽車手</span><small>買賣時機・暴富／破產卡</small></a></div>
-<div class="card"><h2>🏆 卡片成就展示區 v1.57.0</h2><p class="note">三遊戲收集都在這裡展示（只存這台裝置）。點卡片放大，再點一下翻面看介紹。</p><div id="show"></div></div>
+<div class="card"><h2>🏆 卡片成就展示區 v1.58.0</h2><p class="note">三遊戲收集都在這裡展示（只存這台裝置）。點卡片放大，再點一下翻面看介紹。</p><div id="show"></div></div>
 <div class="card"><h2>🃏 101張圖鑑</h2><p class="note">三款遊戲完成一局抽一張未收集卡，分段收集；集滿100張，解鎖第101張。</p><div id="dex"></div></div><div class="card"><h2>🔗 跨遊戲連動加成</h2><div id="bonus"></div></div>
 <div class="card"><h2>🎖️ 成就</h2><div id="ach"></div><p class="note">🔒？？？ 是隱藏成就，解鎖才揭曉。</p></div>
 </div><div class="modal" id="modal" role="dialog" aria-modal="true"><button class="close" id="close" aria-label="關閉">×</button><div class="flip" id="flip" title="點一下翻面"><div class="flip-inner"><div class="face front"><div class="art" id="mArt"></div><div class="lockbig">🔒<small>尚未取得</small></div><div class="icon" id="mIcon">✨</div><h3 id="mTitle"></h3><p id="mState"></p><div class="frontinfo" id="mFrontInfo"></div><div class="hint">點一下翻面看介紹</div><button id="zoomBtn" type="button">🔍 放大檢視</button></div><div class="face back"><h3 id="mTitle2"></h3><div class="spec" id="mDesc"></div><div class="hint">點一下翻回正面・點外面關閉</div></div></div></div></div>
-<script src="cards101.js"></script><script>
+<div id="zoomOverlay" role="dialog" aria-label="卡面放大檢視"><img id="zoomImg" alt="收集卡高解析卡面"><button id="zoomClose" type="button" aria-label="關閉放大檢視">×</button><div id="zoomHint">雙指縮放・拖曳移動・雙擊放大・點空白處關閉</div></div><script src="cards101.js"></script><script>
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch(e){return d}};
 const zod=J('zodiacCards',[]),stock=J('stockCards',[]),bei=J('beidouAch',[]),rich=J('game-stock-racer-rich',{}),bank=J('game-stock-racer-bankrupt',{});
 const tiers=['C','R','SR','SSR'];
@@ -245,7 +256,7 @@ const artLoading={};
 function loadArt(n,el){
  const done=()=>{if(el.isConnected&&window.CARD_ART[n]){const u='url('+window.CARD_ART[n]+')';el.style.backgroundImage=u;const fg=el.querySelector('.artfg');if(fg)fg.style.backgroundImage=u;const ld=el.querySelector('.artload');if(ld)ld.remove()}};
  if(window.CARD_ART[n]){done();return}
- if(!artLoading[n])artLoading[n]=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='art101/c'+n+'.js?v=1570';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
+ if(!artLoading[n])artLoading[n]=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='art101/c'+n+'.js?v=1580';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
  artLoading[n].then(done).catch(()=>{if(el.isConnected){const ld=el.querySelector('.artload');if(ld)ld.textContent='卡面載入失敗，關閉再試'}});
 }
 function artSVG(title){
@@ -339,7 +350,7 @@ document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
  document.getElementById('mIcon').textContent=c.dataset.icon;document.getElementById('mArt').innerHTML=artSVG(c.dataset.title);const _ai=document.querySelector('#mArt .artimg');if(_ai){_curCardN=+_ai.dataset.n;loadArt(_curCardN,_ai)}_zoomOwned=_owned;document.getElementById('zoomBtn').style.display=_owned?'':'none';document.getElementById('mDesc').scrollTop=0;
  document.getElementById('mState').textContent=_owned?'已收集 ✨':'尚未收集 🔒・取得後解鎖卡面';document.getElementById('mFrontInfo').textContent=_owned?c.dataset.desc:'🔒 尚未取得，取得後解鎖完整卡面與技能。';
  flip.classList.remove('flipped');document.querySelectorAll('.face').forEach(f=>f.classList.toggle('noble',c.dataset.title.includes('No.101')));modal.classList.add('open');});
-let _ty=0,_moved=false;flip.addEventListener('touchstart',e=>{_ty=e.touches[0].clientY;_moved=false},{passive:true});flip.addEventListener('touchmove',e=>{if(Math.abs(e.touches[0].clientY-_ty)>8)_moved=true},{passive:true});flip.onclick=e=>{e.stopPropagation();if(_moved){_moved=false;return}flip.classList.toggle('flipped')};
+let _ty=0,_moved=false;flip.addEventListener('touchstart',e=>{_ty=e.touches[0].clientY;_moved=false},{passive:true});flip.addEventListener('touchmove',e=>{if(Math.abs(e.touches[0].clientY-_ty)>8)_moved=true},{passive:true});flip.onclick=e=>{e.stopPropagation();if(e.target.closest('#zoomBtn'))return;if(_moved){_moved=false;return}flip.classList.toggle('flipped')};
 modal.onclick=()=>modal.classList.remove('open');
 document.getElementById('close').onclick=()=>modal.classList.remove('open');
 document.addEventListener('keydown',e=>{if(e.key=='Escape')modal.classList.remove('open')});
@@ -348,7 +359,7 @@ const zoomOverlay=document.getElementById('zoomOverlay'),zoomImg=document.getEle
 let _zs=1,_zx=0,_zy=0;const _pts=new Map();let _pinchD=0,_lastTap=0;
 function zoomApply(){zoomImg.style.transform=`translate(${_zx}px,${_zy}px) scale(${_zs})`}
 function zoomReset(){_zs=1;_zx=0;_zy=0;zoomApply()}
-document.getElementById('zoomBtn').addEventListener('click',e=>{e.stopPropagation();if(!_zoomOwned||!window.CARD_ART||!window.CARD_ART[_curCardN])return;zoomImg.src=window.CARD_ART[_curCardN];zoomReset();zoomOverlay.classList.add('open')});
+document.getElementById('zoomBtn').addEventListener('click',async e=>{e.stopPropagation();e.preventDefault();if(!_zoomOwned||!_curCardN)return;const btn=e.currentTarget;if(!window.CARD_ART||!window.CARD_ART[_curCardN]){btn.textContent='✨ 載入高解析…';const ai=document.querySelector('#mArt .artimg');if(ai)loadArt(_curCardN,ai);for(let i=0;i<60&&!(window.CARD_ART&&window.CARD_ART[_curCardN]);i++)await new Promise(r=>setTimeout(r,100));btn.textContent='🔍 放大檢視'}if(window.CARD_ART&&window.CARD_ART[_curCardN]){zoomImg.src=window.CARD_ART[_curCardN];zoomReset();zoomOverlay.classList.add('open')}});
 document.getElementById('zoomClose').addEventListener('click',e=>{e.stopPropagation();zoomOverlay.classList.remove('open')});
 zoomOverlay.addEventListener('click',e=>{if(e.target===zoomOverlay)zoomOverlay.classList.remove('open')});
 zoomImg.addEventListener('pointerdown',e=>{zoomImg.setPointerCapture(e.pointerId);_pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(_pts.size===2){const a=[..._pts.values()];_pinchD=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}});
@@ -363,5 +374,5 @@ zoomImg.addEventListener('wheel',e=>{e.preventDefault();_zs=Math.min(5,Math.max(
 document.addEventListener('keydown',e=>{if(e.key==='Escape')zoomOverlay.classList.remove('open')});
 
 </script><script>try{document.querySelectorAll(".grid a").forEach(function(a,i){a.style.backgroundImage="url("+ART[i]+")";});}catch(e){}</script>
-<script src="monsters3d.js?v=1570"></script>
+
 </body></html>
