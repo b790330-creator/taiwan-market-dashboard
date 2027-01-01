@@ -156,7 +156,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
   .reading{margin:8px 0 10px;padding:9px 12px;border-left:3px solid #8fb0ff;background:rgba(143,176,255,.10);border-radius:0 10px 10px 0;font-size:14px;line-height:1.55}
 .reading b{color:#cfe0ff}
 .exdiv-date{margin:12px 0 4px;font-weight:700;color:#cfe0ff}
-/* v1.42.0 華麗遊戲入口卡 */
+/* v1.43.0 華麗遊戲入口卡 */
 .games-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .game-entry{position:relative;display:block;overflow:hidden;border-radius:18px;border:1px solid #ffd27a99;color:#fff;text-decoration:none;aspect-ratio:3/4.4;background:#0d1730;box-shadow:0 12px 30px #000a,0 0 0 1px #000 inset,0 0 18px #ffd27a33;isolation:isolate}
 .game-entry img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;z-index:-2;transition:transform .35s}
@@ -169,6 +169,27 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .game-entry span{display:block;margin-top:3px;font-size:11px;color:#ffe9b8;text-shadow:0 1px 6px #000}
 @media(max-width:480px){.games-grid{gap:8px}.game-entry{border-radius:14px}.game-entry b{font-size:14px}.game-entry span{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.game-entry img{transition:none}}
+
+/* v1.43.0 全站華麗版：金框星空玻璃卡華麗標題 */
+body{background:
+ radial-gradient(1.8px 1.8px at 24px 36px,#fff,transparent 60%),
+ radial-gradient(1.2px 1.2px at 132px 92px,#cfe0ff,transparent 60%),
+ radial-gradient(1.5px 1.5px at 72px 168px,#ffe9b8,transparent 60%),
+ radial-gradient(1px 1px at 208px 208px,#fff,transparent 60%),
+ radial-gradient(1.3px 1.3px at 168px 48px,#ffd7f2,transparent 60%),
+ radial-gradient(ellipse 75% 48% at 86% 6%,rgba(147,64,220,.40),transparent 65%),
+ radial-gradient(ellipse 68% 52% at 6% 30%,rgba(43,94,220,.42),transparent 65%),
+ radial-gradient(ellipse 62% 46% at 58% 96%,rgba(24,140,160,.34),transparent 65%),
+ linear-gradient(180deg,#02040f,#050816 45%,#0a1030)!important;
+ background-size:380px 260px,340px 300px,420px 320px,360px 280px,400px 300px,auto,auto,auto,auto!important;
+ background-attachment:fixed!important}
+h1,h2,.title{background:linear-gradient(92deg,#fff3c4,#ffd27a 35%,#ffb7e6 68%,#a9c2ff);-webkit-background-clip:text;background-clip:text;color:transparent!important;letter-spacing:.05em;text-shadow:none;filter:drop-shadow(0 2px 10px rgba(255,210,122,.35))}
+.card,.panel{background:linear-gradient(155deg,rgba(38,28,92,.62),rgba(10,16,44,.72))!important;border:1px solid rgba(255,210,122,.55)!important;border-radius:20px!important;box-shadow:0 16px 44px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 34px rgba(122,84,255,.18),0 0 18px rgba(255,210,122,.14)!important;backdrop-filter:blur(10px) saturate(1.35);-webkit-backdrop-filter:blur(10px) saturate(1.35)}
+button,.btn{border-color:rgba(255,210,122,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 16px rgba(0,0,0,.4)}
+button.on,.btn.on{background:linear-gradient(120deg,#8a6200,#ffd27a,#ffb7e6)!important;color:#2a1c00!important;font-weight:900}
+a{color:#ffd98a}
+::selection{background:#ffd27a;color:#2a1c00}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body id="top">
@@ -600,9 +621,9 @@ el.innerHTML=cats.map(([name,items],ci)=>`<div class="snap-cat"><h3>${ci+1}. ${n
       function render(d){lastData=d;tradeDate=d.trade_date;const m=d.market,i=m.index,etf=(d.etf_gainers||[])[0],leveraged=(d.positive2_rank||[])[0],marketNote=Number(i.pct)>=0?'明日先看開盤後的承接力與量能是否延續。':'明日先看指數能否止穩與跌勢是否收斂。';$('status').textContent=`${d.trade_date}｜14:30 收盤｜上市市場＋ETF 分析`;$('cards').innerHTML=`<div class="card"><div class="label">加權指數</div><div class="big">${n(i.close)}</div><div class="${c(i.pct)}">${n(i.change)} 點　${p(i.pct)}</div></div><div class="card"><div class="label">成交金額</div><div class="big">${n(m.turnover_billion,0)} 億</div></div><div class="card"><div class="label">上漲 / 下跌</div><div class="big">${m.up} / ${m.down}</div><div class="small">共 ${m.stocks} 檔</div></div><div class="card"><div class="label">市場熱度</div><div class="big">${d.trend.score}/100</div><div class="small">${esc(d.trend.label)}</div></div>`;$('focus-grid').innerHTML=`<article class="focus-card"><div class="label"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg> 大盤定位</div><div class="focus-title ${c(i.pct)}">${esc(d.trend.label)} ${p(i.pct)}</div><div class="small">${marketNote}</div></article><article class="focus-card"><div class="label"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg> ETF 焦點</div><div class="focus-title ${c(etf?.pct)}">${etf?esc(etf.code+' '+etf.name):'暫無資料'}</div><div class="small">${etf?'今日漲幅 '+p(etf.pct)+'；明日留意是否續強。':'等待 ETF 資料更新。'}</div></article><article class="focus-card"><div class="label"><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg> 正2 風向</div><div class="focus-title ${c(leveraged?.pct)}">${leveraged?esc(leveraged.code+' '+leveraged.name):'暫無資料'}</div><div class="small">${leveraged?'今日 '+p(leveraged.pct)+'；先看大盤方向再看槓桿商品。':'等待正2 ETF 資料更新。'}</div></article>`;$('trend').innerHTML=`<div class="score">${d.trend.score}</div><b>${esc(d.trend.label)}</b><details class="more"><summary><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg> 展開熱度理由</summary>${(d.trend.reasons||[]).slice(0,4).map(x=>`<div>• ${esc(x)}</div>`).join('')}</details>`;$('news').innerHTML=(d.news||[]).slice(0,3).map(x=>`<div class="row"><span>${esc(x.title)}</span></div>`).join('')||'<div class="small">目前沒有公開新聞資料。</div>';bindWatch(d);bindMargin(d.margin);bindInstitutional(d.institutional);bindStreaks(d.institutional_streaks);bindPredict(d.prediction);bind('etf-active',d.etf_active,true);bind('etf-gainers',d.etf_gainers);bind('etf-losers',d.etf_losers);$('positive2-count').textContent=`目前抓到 ${d.positive2_count||0} 檔正2 商品；點擊可看單日收盤資料。`;bind('positive2',d.positive2_rank);bind('positive2-active',d.positive2_active,true);bind('gainers',d.gainers);bind('losers',d.losers);bind('active',d.active,true);bind('volume',[...(d.stocks||[])].sort((a,b)=>(Number(b.volume)||0)-(Number(a.volume)||0)).slice(0,10));bindRotation(d.rotation);bindIndustryRank(d.industry_rank);bindHeatmap(d.industry_rank);bindInstFlow(d.inst_flow);bindThemeRank(d.theme_rank);bindKeyLevels(d.key_levels);bindGroupRank(d.group_rank);bindInstSwitch(d.inst_switch);bindSignals(d.signals);bindSnapshot(d);bindReadings(d);bindExdiv(d.exdiv);zodiacMine();zodiacRank();bindSectors('up',d.sectors_up,'pos');bindSectors('down',d.sectors_down,'neg')}
       document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>$(b.dataset.go).scrollIntoView({behavior:'smooth'}));document.querySelector('[data-top]').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});$('watch-add').onclick=()=>{const v=$('watch-input').value.trim().toUpperCase();if(!v)return;const codes=watchCodes();if(!codes.includes(v)){codes.push(v);saveWatch(codes)}$('watch-input').value='';bindWatch(lastData)};$('draw-tarot').onclick=tarotDeal;$('draw-love').onclick=loveDeal;$('draw-life').onclick=()=>modeDeal('life');$('draw-fortune').onclick=()=>modeDeal('fortune');['stock','love','life','fortune','zodiac'].forEach(m=>$('tab-'+m).onclick=()=>tarotTab(m));tarotInit();zodiacInit();$('close-modal').onclick=()=>$('modal').classList.remove('show');$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').classList.remove('show')};
       fetch(`./data/latest.json?v=${Date.now()}`,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(d=>{render(d);renderFreshness(d)}).catch(()=>{$('status').textContent='尚未完成最新收盤資料更新；GitHub Actions 成功後會自動出現。'});
-      if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=1420').catch(()=>{}));
+      if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=1430').catch(()=>{}));
     })();
   </script>
-    <footer class="small" style="text-align:center;padding:16px;opacity:.7">台股星圖 v1.42.0｜更新日期 2027-01-01</footer>
+    <footer class="small" style="text-align:center;padding:16px;opacity:.7">台股星圖 v1.43.0｜更新日期 2027-01-01</footer>
 </body>
 </html>

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星圖遊戲大廳｜卡片成就展示區 v1.42.0</title><style>
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星圖遊戲大廳｜卡片成就展示區 v1.43.0</title><style>
 *{box-sizing:border-box}body{margin:0;color:#edf2ff;font-family:system-ui,'Noto Sans TC',sans-serif;background:radial-gradient(ellipse at 20% -10%,#3b2a7a88,transparent 55%),radial-gradient(ellipse at 90% 10%,#0e4a7a77,transparent 50%),radial-gradient(ellipse at 50% 110%,#6a1b5e66,transparent 55%),linear-gradient(#02040f,#050816 45%,#0a1030);min-height:100vh;overflow-x:hidden}
 .stars,.stars2{position:fixed;inset:0;pointer-events:none;background-repeat:repeat}
 .stars{background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 130px 90px,#cfe0ff,transparent),radial-gradient(2px 2px at 240px 50px,#ffe9b8,transparent),radial-gradient(1px 1px at 330px 140px,#fff,transparent),radial-gradient(1.5px 1.5px at 70px 190px,#ffd7f2,transparent);background-size:380px 260px;animation:tw 3s ease-in-out infinite alternate}
@@ -34,10 +34,31 @@ h1{font-size:24px;margin:6px 0;background:linear-gradient(90deg,#ffe9b8,#a9c2ff,
 .grid a{position:relative;overflow:hidden;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;background-size:cover;background-position:center 22%;border:1px solid #ffd27a99;box-shadow:0 12px 30px #000a,0 0 18px #ffd27a33;text-shadow:0 2px 8px #000}
 .grid a::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,#02040fe6)}
 .grid a>*{position:relative}.grid a small{color:#ffe9b8}
+
+/* v1.43.0 全站華麗版：金框星空玻璃卡華麗標題 */
+body{background:
+ radial-gradient(1.8px 1.8px at 24px 36px,#fff,transparent 60%),
+ radial-gradient(1.2px 1.2px at 132px 92px,#cfe0ff,transparent 60%),
+ radial-gradient(1.5px 1.5px at 72px 168px,#ffe9b8,transparent 60%),
+ radial-gradient(1px 1px at 208px 208px,#fff,transparent 60%),
+ radial-gradient(1.3px 1.3px at 168px 48px,#ffd7f2,transparent 60%),
+ radial-gradient(ellipse 75% 48% at 86% 6%,rgba(147,64,220,.40),transparent 65%),
+ radial-gradient(ellipse 68% 52% at 6% 30%,rgba(43,94,220,.42),transparent 65%),
+ radial-gradient(ellipse 62% 46% at 58% 96%,rgba(24,140,160,.34),transparent 65%),
+ linear-gradient(180deg,#02040f,#050816 45%,#0a1030)!important;
+ background-size:380px 260px,340px 300px,420px 320px,360px 280px,400px 300px,auto,auto,auto,auto!important;
+ background-attachment:fixed!important}
+h1,h2,.title{background:linear-gradient(92deg,#fff3c4,#ffd27a 35%,#ffb7e6 68%,#a9c2ff);-webkit-background-clip:text;background-clip:text;color:transparent!important;letter-spacing:.05em;text-shadow:none;filter:drop-shadow(0 2px 10px rgba(255,210,122,.35))}
+.card,.panel{background:linear-gradient(155deg,rgba(38,28,92,.62),rgba(10,16,44,.72))!important;border:1px solid rgba(255,210,122,.55)!important;border-radius:20px!important;box-shadow:0 16px 44px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 34px rgba(122,84,255,.18),0 0 18px rgba(255,210,122,.14)!important;backdrop-filter:blur(10px) saturate(1.35);-webkit-backdrop-filter:blur(10px) saturate(1.35)}
+button,.btn{border-color:rgba(255,210,122,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 16px rgba(0,0,0,.4)}
+button.on,.btn.on{background:linear-gradient(120deg,#8a6200,#ffd27a,#ffb7e6)!important;color:#2a1c00!important;font-weight:900}
+a{color:#ffd98a}
+::selection{background:#ffd27a;color:#2a1c00}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><div class="stars"></div><div class="stars2"></div><div class="wrap">
 <a href="../">← 回台股星圖</a><h1>🌌 星圖遊戲大廳</h1><p class="sub">三種玩法不同，每款30秒，排行榜在各遊戲畫面下方（本機）</p>
 <div class="grid"><a href="zodiac-racer.html"><span>星曜賽車</span><small>12星座技能・闖關抽卡</small></a><a href="beidou.html"><span>北斗連星</span><small>連線解謎・星空收集</small></a><a href="stock-racer.html"><span>台股賽車手</span><small>買賣時機・暴富／破產卡</small></a></div>
-<div class="card"><h2>🏆 卡片成就展示區 v1.42.0</h2><p class="note">三遊戲收集都在這裡展示（只存這台裝置）。點卡片放大，再點一下翻面看介紹。</p><div id="show"></div></div>
+<div class="card"><h2>🏆 卡片成就展示區 v1.43.0</h2><p class="note">三遊戲收集都在這裡展示（只存這台裝置）。點卡片放大，再點一下翻面看介紹。</p><div id="show"></div></div>
 <div class="card"><h2>🃏 101張圖鑑</h2><p class="note">三款遊戲完成一局抽一張未收集卡，分段收集；集滿100張，解鎖第101張。</p><div id="dex"></div></div><div class="card"><h2>🔗 跨遊戲連動加成</h2><div id="bonus"></div></div>
 <div class="card"><h2>🎖️ 成就</h2><div id="ach"></div><p class="note">🔒？？？ 是隱藏成就，解鎖才揭曉。</p></div>
 </div><div class="modal" id="modal" role="dialog" aria-modal="true"><button class="close" id="close" aria-label="關閉">×</button><div class="flip" id="flip" title="點一下翻面"><div class="flip-inner"><div class="face front"><div class="art" id="mArt"></div><div class="icon" id="mIcon">✨</div><h3 id="mTitle"></h3><p id="mState"></p><div class="hint">點一下翻面看介紹</div></div><div class="face back"><h3 id="mTitle2"></h3><p id="mDesc"></p><div class="hint">點一下翻回正面・點外面關閉</div></div></div></div></div>
