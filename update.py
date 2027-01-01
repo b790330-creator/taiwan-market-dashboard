@@ -756,15 +756,117 @@ def build_tech_card(index,trade_date,signals_today):
             'index_close':index['close'],'signals':signals_today}
 
 
+FUND_FORMULA=('基本面（證交所官方OpenAPI）：月營收年增/月增（t187ap05_L，每月10日前公告上月）；'
+  'EPS＝最新一季基本每股盈餘（綜合損益表t187ap06_L各產業別，申報期間未申報者缺值不猜）；'
+  '本益比/殖利率/股價淨值比（BWIBBU_ALL）；注意/處置股（announcement/notice、punish）；'
+  'ETF折溢價＝(市價÷預估淨值−1)×100%（證交所MIS all_etf，投信揭露）。'
+  '訊號基本面分上限+8/-15：營收年增>20%+4、>0+2、<-20%扣4；EPS>0+2、<0扣4；本益比10~25+2、>60扣3；'
+  '注意股扣5、處置股扣15。基本面是落後公開資訊、非投資建議。')
+
+def _openapi(path):
+    return get_json('https://openapi.twse.com.tw/v1'+path,attempts=2)
+
+def build_fundamentals(stocks,trade_date):
+    """Official fundamentals: revenue YoY, EPS, PE/yield/PB, notice/punish, ETF premium."""
+    names={s['code']:s['name'] for s in stocks or []}
+    closes={s['code']:s['close'] for s in stocks or []}
+    out={'date':trade_date,'formula':FUND_FORMULA,'by_code':{},'notice':[],'punish':[],
+         'etf_premium':[],'sources':{}}
+    def rec(code):
+        return out['by_code'].setdefault(code,{'code':code,'name':names.get(code,'')})
+    try:
+        rows=_openapi('/exchangeReport/BWIBBU_ALL')
+        for r in rows or []:
+            x=rec(str(r.get('Code','')).strip())
+            x['pe']=num(r.get('PEratio'));x['yield']=num(r.get('DividendYield'));x['pb']=num(r.get('PBratio'))
+            if r.get('Name'):x['name']=str(r['Name'])
+        out['sources']['pe']='BWIBBU_ALL '+str((rows or [{}])[0].get('Date',''))
+    except Exception as e:print(f'PE unavailable: {e}')
+    try:
+        rows=_openapi('/opendata/t187ap05_L')
+        for r in rows or []:
+            x=rec(str(r.get('公司代號','')).strip())
+            x['rev_ym']=str(r.get('資料年月',''));x['rev_yoy']=num(r.get('營業收入-去年同月增減(%)'))
+            x['rev_mom']=num(r.get('營業收入-上月比較增減(%)'));x['rev_cum_yoy']=num(r.get('累計營業收入-前期比較增減(%)'))
+            if r.get('公司名稱'):x['name']=str(r['公司名稱'])
+        out['sources']['revenue']='t187ap05_L 資料年月 '+str((rows or [{}])[0].get('資料年月',''))
+    except Exception as e:print(f'Revenue unavailable: {e}')
+    for suffix in ('ci','basi','bd','fh','ins','mim'):
+        try:
+            rows=_openapi('/opendata/t187ap06_L_'+suffix)
+            for r in rows or []:
+                x=rec(str(r.get('公司代號','')).strip())
+                eps=num(r.get('基本每股盈餘（元）'))
+                if eps is not None:
+                    x['eps']=eps;x['eps_period']=f"{r.get('年度','')}年Q{r.get('季別','')}"
+            out['sources']['eps']='t187ap06_L 最新申報季'
+        except Exception as e:print(f'EPS {suffix} unavailable: {e}')
+    try:
+        rows=_openapi('/announcement/notice')
+        out['notice']=[{'code':str(r.get('Code','')),'name':str(r.get('Name','')),
+                        'info':str(r.get('TradingInfoForAttention',''))[:80]} for r in rows or []]
+        for r in out['notice']:rec(r['code'])['notice']=True
+        out['sources']['notice']='announcement/notice'
+    except Exception as e:print(f'Notice unavailable: {e}')
+    try:
+        rows=_openapi('/announcement/punish')
+        out['punish']=[{'code':str(r.get('Code','')),'name':str(r.get('Name','')),
+                        'period':str(r.get('DispositionPeriod','')),
+                        'measures':str(r.get('DispositionMeasures',''))[:60]} for r in rows or []]
+        for r in out['punish']:rec(r['code'])['punish']=True
+        out['sources']['punish']='announcement/punish'
+    except Exception as e:print(f'Punish unavailable: {e}')
+    try:
+        raw=json.loads(get_text('https://mis.twse.com.tw/stock/data/all_etf.txt',attempts=2))
+        items=[]
+        for grp in raw.get('a1',[]):
+            for r in grp.get('msgArray',[]) or []:
+                code=str(r.get('a',''));prem=num(r.get('g'))
+                if code and prem is not None:
+                    items.append({'code':code,'name':names.get(code,str(r.get('b',''))[:20]),
+                                  'price':num(r.get('e')),'nav':num(r.get('f')),'premium':prem,
+                                  'date':str(r.get('i',''))})
+        items.sort(key=lambda x:x['premium'],reverse=True)
+        out['etf_premium']=items[:10]+items[-10:] if len(items)>20 else items
+        out['etf_count']=len(items);out['sources']['etf']='證交所MIS all_etf（投信揭露預估淨值）'
+    except Exception as e:print(f'ETF premium unavailable: {e}')
+    # rankings for card
+    rev=[x for x in out['by_code'].values() if x.get('rev_yoy') is not None and x['code'] in closes]
+    out['rev_top']=sorted(rev,key=lambda x:x['rev_yoy'],reverse=True)[:10]
+    pe=[x for x in out['by_code'].values() if x.get('pe') and 0<x['pe']<15 and (x.get('eps') or 0)>0 and x['code'] in closes]
+    out['pe_low']=sorted(pe,key=lambda x:x['pe'])[:10]
+    return out
+
+def fund_score(f):
+    if not f:return 0,[]
+    s=0;notes=[]
+    y=f.get('rev_yoy')
+    if y is not None:
+        if y>20:s+=4;notes.append(f'月營收年增{y:+.0f}%')
+        elif y>0:s+=2;notes.append(f'月營收年增{y:+.0f}%')
+        elif y<-20:s-=4;notes.append(f'月營收年減{abs(y):.0f}%')
+    eps=f.get('eps')
+    if eps is not None:
+        if eps>0:s+=2;notes.append(f'EPS{eps:.2f}元')
+        elif eps<0:s-=4;notes.append(f'EPS虧損{eps:.2f}元')
+    pe=f.get('pe')
+    if pe:
+        if 10<=pe<=25:s+=2;notes.append(f'本益比{pe:.0f}倍合理')
+        elif pe>60:s-=3;notes.append(f'本益比{pe:.0f}倍偏高')
+    if f.get('notice'):s-=5;notes.append('注意股扣分')
+    if f.get('punish'):s-=15;notes.append('處置股重扣')
+    return max(-15,min(8,s)),notes
+
+
 SIGNALS_PATH=DATA_DIR/'signals.json'
 SIGNAL_FORMULA=('評分：產業強勢榜前10（第1名20分遞減）＋題材強勢前5（最高10分）'
   '＋輪動圖所屬類股領先10/轉強12分（轉弱扣10、落後扣5）'
   '＋外資/投信連買3日以上（每類最高15分）＋W底形成中10/已突破頸線15分（M頭扣20）'
-  '＋站上月線5分＋技術指標分（乖離率/RSI/MACD/KD/布林/量價，合計上限±12，過熱扣分不追）；漲停（≥9.5%）扣5分。取前5檔且至少2個理由。'
+  '＋站上月線5分＋技術指標分（乖離率/RSI/MACD/KD/布林/量價，上限±12）＋基本面分（月營收/EPS/本益比，注意處置扣分，上限+8/-15）；漲停（≥9.5%）扣5分。取前5檔且至少2個理由。'
   '退場：原入選理由類別全部消失、或跌破月線、或報酬≤-7%、或持有滿20個交易日，'
   '標記退場並記錄報酬。勝率＝已退場訊號中報酬>0占比，另追蹤入選後5/20日報酬。')
 
-def _signal_candidates(stocks,industry_rank,theme_rank,rotation,inst_streaks,stock_hist,tech_hist=None):
+def _signal_candidates(stocks,industry_rank,theme_rank,rotation,inst_streaks,stock_hist,tech_hist=None,fund=None):
     """Score every listed company stock; return {code: candidate}."""
     ind_rank={r['name']:r['rank'] for r in (industry_rank or {}).get('top',[])}
     theme_best={}
@@ -853,20 +955,25 @@ def _signal_candidates(stocks,industry_rank,theme_rank,rotation,inst_streaks,sto
                 reasons.append('技術指標偏多（'+'、'.join(tnotes[:3])+'）');factors.append('tech')
             elif tscore<=-5:
                 reasons.append('技術指標過熱扣分（'+'、'.join(tnotes[:3])+'）')
+        fscore=0;fnotes=[];frec=(fund or {}).get('by_code',{}).get(s['code'])
+        if frec:
+            fscore,fnotes=fund_score(frec);score+=fscore
+            if fscore>=4:reasons.append('基本面偏多（'+'、'.join(fnotes[:3])+'）');factors.append('fund')
+            elif fscore<=-5:reasons.append('基本面警示扣分（'+'、'.join(fnotes[:3])+'）')
         if s.get('pct',0)>=9.5:score-=5
         out[s['code']]={'code':s['code'],'name':s['name'],'close':s['close'],'pct':round(s.get('pct',0),2),
                         'industry':ind,'score':score,'reasons':reasons,'factors':sorted(set(factors)),
-                        'early':early,'pattern':pat,'ma20':round(ma20,2) if ma20 else None,'tech':tech,'tech_score':tscore,'tech_notes':tnotes}
+                        'early':early,'pattern':pat,'ma20':round(ma20,2) if ma20 else None,'tech':tech,'tech_score':tscore,'tech_notes':tnotes,'fund':frec,'fund_score':fscore,'fund_notes':fnotes}
     return out
 
-def build_signals(stocks,industry_rank,theme_rank,rotation,inst_streaks,stock_hist,trade_date,tech_hist=None):
+def build_signals(stocks,industry_rank,theme_rank,rotation,inst_streaks,stock_hist,trade_date,tech_hist=None,fund=None):
     """Daily focus signals + exit checks + win-rate tracking.
 
     History lives in docs/data/signals.json and accumulates from launch;
     no past signals are fabricated. Entry price = signal-day official
     close. Returns the summary embedded in latest.json.
     """
-    cands=_signal_candidates(stocks,industry_rank,theme_rank,rotation,inst_streaks,stock_hist,tech_hist)
+    cands=_signal_candidates(stocks,industry_rank,theme_rank,rotation,inst_streaks,stock_hist,tech_hist,fund)
     try:store=json.loads(SIGNALS_PATH.read_text(encoding='utf-8'))
     except Exception:store={'signals':[]}
     sigs=store.get('signals',[])
@@ -905,7 +1012,7 @@ def build_signals(stocks,industry_rank,theme_rank,rotation,inst_streaks,stock_hi
         all_gone=bool(sig.get('factors')) and len(gone)>=len(sig['factors'])
         if all_gone or hard:
             labels={'industry':'產業掉出強勢榜前10','theme':'題材掉出強勢前5','rotation':'輪動象限轉弱',
-                    'inst':'法人連買中斷','pattern':'W底型態失效','ma20':'跌破月線','tech':'技術指標轉弱'}
+                    'inst':'法人連買中斷','pattern':'W底型態失效','ma20':'跌破月線','tech':'技術指標轉弱','fund':'基本面轉弱'}
             sig['status']='exited';sig['exit_date']=trade_date
             sig['exit_price']=price;sig['exit_return']=sig.get('return_pct')
             sig['exit_reasons']=(['理由消失：'+'、'.join(labels.get(f,f) for f in gone)] if all_gone else [])+hard
@@ -917,7 +1024,8 @@ def build_signals(stocks,industry_rank,theme_rank,rotation,inst_streaks,stock_hi
     for c in ranked:
         today.append({'code':c['code'],'name':c['name'],'close':c['close'],'pct':c['pct'],
                       'score':c['score'],'reasons':c['reasons'],'industry':c['industry'],
-                      'tech':c.get('tech'),'tech_score':c.get('tech_score'),'tech_notes':c.get('tech_notes')})
+                      'tech':c.get('tech'),'tech_score':c.get('tech_score'),'tech_notes':c.get('tech_notes'),
+                      'fund':c.get('fund'),'fund_score':c.get('fund_score'),'fund_notes':c.get('fund_notes')})
         if c['code'] not in active_codes:
             sigs.append({'date':trade_date,'code':c['code'],'name':c['name'],
                          'entry_price':c['close'],'score':c['score'],'reasons':c['reasons'],
@@ -1413,7 +1521,9 @@ def main():
     except Exception as e:print(f'Tech history unavailable: {e}');tech_hist=None
     pred=predict_next(index,market,margin,load_close_series(target,index)); pred['track']=update_prediction_log(target,index,pred)
     ind_rank=build_industry_rank(stocks,stock_hist);theme_rk=build_theme_rank(stocks,load_tpex_theme_stocks(target,{x['code'] for x in stocks}));rotation_rk=build_rotation(index,sectors,target)
-    sig_summary=build_signals(stocks,ind_rank,theme_rk,rotation_rk,inst_streaks,stock_hist,target,tech_hist)
-    payload={'generated_at':now.isoformat(),'trade_date':target,'source':'TWSE official RWD + OpenAPI','data_status':{'state':'current','checked_at':now.isoformat(),'message':'已取得當日官方收盤資料'},'market':{**market,'turnover_billion':market['turnover']/1e8,'index':index},'trend':trend,'watchlist':watch,'gainers':gainers,'losers':losers,'active':active,'stocks':volume_top,'etf_count':len(etfs),'etf_active':etf_active,'etf_gainers':etf_gainers,'etf_losers':etf_losers,'positive2_count':len(positive2),'positive2_rank':positive2_rank,'positive2_active':positive2_active,'industry_rank':ind_rank,'rotation':rotation_rk,'key_levels':build_key_levels(index,target),'group_rank':build_group_rank(stocks,stock_hist),'inst_switch':build_inst_switch(target),'sectors_up':sorted(sectors,key=lambda x:x['pct'],reverse=True)[:8],'sectors_down':sorted(sectors,key=lambda x:x['pct'])[:8],'margin':margin,'institutional':institutional,'institutional_streaks':inst_streaks,'inst_flow':build_inst_flow(stocks,inst_rows,target),'theme_rank':theme_rk,'quotes':build_quotes(stocks,inst_rows,stock_hist),'signals':sig_summary,'tech':build_tech_card(index,target,sig_summary.get('today',[])),'exdiv':_exdiv_cache.get(target) if _exdiv_ok(target) else None,'prediction':pred,'news':news,'notes':['ETF 排行使用 TWSE 官方基金基本資料與上市日成交資料交叉整理。','正2排行以槓桿型 ETF 中的單日正向兩倍商品分類；槓桿／反向 ETF 是以單日報酬目標設計，長期累積報酬不等於指數累積報酬的簡單兩倍。','趨勢思考為規則式市場統計，不是買賣訊號，也不是投資建議。']}; DATA_DIR.mkdir(parents=True,exist_ok=True); LATEST_PATH.write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding='utf-8'); print(f"Updated {target}: {len(stocks)} securities, {len(etfs)} ETFs, {len(positive2)} positive-2 ETFs, trend={trend['label']}({trend['score']})"); return 0
+    try:fund=build_fundamentals(stocks,target)
+    except Exception as e:print(f'Fundamentals unavailable: {e}');fund=None
+    sig_summary=build_signals(stocks,ind_rank,theme_rk,rotation_rk,inst_streaks,stock_hist,target,tech_hist,fund)
+    payload={'generated_at':now.isoformat(),'trade_date':target,'source':'TWSE official RWD + OpenAPI','data_status':{'state':'current','checked_at':now.isoformat(),'message':'已取得當日官方收盤資料'},'market':{**market,'turnover_billion':market['turnover']/1e8,'index':index},'trend':trend,'watchlist':watch,'gainers':gainers,'losers':losers,'active':active,'stocks':volume_top,'etf_count':len(etfs),'etf_active':etf_active,'etf_gainers':etf_gainers,'etf_losers':etf_losers,'positive2_count':len(positive2),'positive2_rank':positive2_rank,'positive2_active':positive2_active,'industry_rank':ind_rank,'rotation':rotation_rk,'key_levels':build_key_levels(index,target),'group_rank':build_group_rank(stocks,stock_hist),'inst_switch':build_inst_switch(target),'sectors_up':sorted(sectors,key=lambda x:x['pct'],reverse=True)[:8],'sectors_down':sorted(sectors,key=lambda x:x['pct'])[:8],'margin':margin,'institutional':institutional,'institutional_streaks':inst_streaks,'inst_flow':build_inst_flow(stocks,inst_rows,target),'theme_rank':theme_rk,'quotes':build_quotes(stocks,inst_rows,stock_hist),'signals':sig_summary,'tech':build_tech_card(index,target,sig_summary.get('today',[])),'fundamentals':fund,'exdiv':_exdiv_cache.get(target) if _exdiv_ok(target) else None,'prediction':pred,'news':news,'notes':['ETF 排行使用 TWSE 官方基金基本資料與上市日成交資料交叉整理。','正2排行以槓桿型 ETF 中的單日正向兩倍商品分類；槓桿／反向 ETF 是以單日報酬目標設計，長期累積報酬不等於指數累積報酬的簡單兩倍。','趨勢思考為規則式市場統計，不是買賣訊號，也不是投資建議。']}; DATA_DIR.mkdir(parents=True,exist_ok=True); LATEST_PATH.write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding='utf-8'); print(f"Updated {target}: {len(stocks)} securities, {len(etfs)} ETFs, {len(positive2)} positive-2 ETFs, trend={trend['label']}({trend['score']})"); return 0
 
 if __name__=='__main__':sys.exit(main())
