@@ -97,10 +97,10 @@ def parse_index(payload):
 def parse_stocks(payload):
     out=[]
     for r in records(payload):
-        code=first_text(r,'證券代號','Code'); name=first_text(r,'證券名稱','Name'); close=first_num(r,'收盤價','Close'); change=first_num(r,'漲跌價差','漲跌價','漲跌','Change'); volume=first_num(r,'成交股數','成交量','Volume'); value=first_num(r,'成交金額','Turnover','Value')
+        code=first_text(r,'證券代號','Code'); name=first_text(r,'證券名稱','Name'); close=first_num(r,'收盤價','Close'); change=first_num(r,'漲跌價差','漲跌價','漲跌','Change'); volume=first_num(r,'成交股數','成交量','Volume'); value=first_num(r,'成交金額','Turnover','Value'); high=first_num(r,'最高價','High'); low=first_num(r,'最低價','Low')
         if not code or not name or close is None or change is None:continue
         prev=close-change; pct=change/prev*100 if prev else 0
-        out.append({'code':code,'name':name,'close':close,'change':change,'pct':pct,'volume':volume or 0,'value':value or 0})
+        out.append({'code':code,'name':name,'close':close,'change':change,'pct':pct,'volume':volume or 0,'value':value or 0,'high':high,'low':low})
     return out
 
 def load_daily_stocks(trade_date):
@@ -119,10 +119,10 @@ def load_daily_stocks(trade_date):
     for r in rows:
         code=first_text(r,'證券代號','Code'); name=first_text(r,'證券名稱','Name')
         close=first_num(r,'收盤價','Close'); change=first_num(r,'漲跌價差','漲跌價','漲跌','Change')
-        volume=first_num(r,'成交股數','成交量','Volume'); value=first_num(r,'成交金額','Turnover','Value')
+        volume=first_num(r,'成交股數','成交量','Volume'); value=first_num(r,'成交金額','Turnover','Value'); high=first_num(r,'最高價','High'); low=first_num(r,'最低價','Low')
         if not code or not name or close is None or change is None:continue
         prev=close-change; pct=change/prev*100 if prev else 0
-        out.append({'code':code,'name':name,'close':close,'change':change,'pct':pct,'volume':volume or 0,'value':value or 0})
+        out.append({'code':code,'name':name,'close':close,'change':change,'pct':pct,'volume':volume or 0,'value':value or 0,'high':high,'low':low})
     if len(out)<100:raise RuntimeError(f'RWD stock data incomplete: {len(out)}')
     return out
 
@@ -646,15 +646,125 @@ def build_inst_switch(trade_date):
             'trust_buy_foreign_sell':switch,'both_buy':both}
 
 
+TECH_HISTORY_PATH=DATA_DIR/'tech_history.json'
+TECH_FORMULA=('技術指標（官方收盤/最高/最低/成交量計算）：乖離率＝(收盤÷20日均線−1)×100%（另列60日）；'
+  'RSI14＝Wilder平滑14日相對強弱；MACD＝EMA12−EMA26、訊號線EMA9、柱＝DIF−訊號線；'
+  'KD＝9日RSV（收盤在近9日最高最低區間位置）K/D各以1/3平滑（無最高最低歷史時以收盤近似並標示）；'
+  '布林＝20日均線±2倍標準差，%B＝收盤在上下軌位置；量價＝今日量÷近20日均量。'
+  '訊號技術分上限±12：乖離0~8%+3、>15%扣8（過熱不追）；RSI50~70+4、>80扣6；MACD柱>0+5；'
+  'KD金叉區+3、K>90扣4；布林%B0.5~0.9+2、>1扣5；量增價漲（量比≥1.5且上漲）+5、量增價跌扣5。'
+  '指標是機率參考、不是保證，非投資建議。')
+
+def build_tech_history(stocks,trade_date):
+    """Accumulate official high/low/volume per code for KD and volume ratio.
+    Backfills from official daily files when history is short."""
+    try:hist=json.loads(TECH_HISTORY_PATH.read_text(encoding='utf-8'))
+    except Exception:hist={}
+    hist[trade_date]={s['code']:[s.get('high'),s.get('low'),s.get('volume') or 0] for s in stocks}
+    if len(hist)<40:
+        from datetime import date as _date
+        d=_date.fromisoformat(trade_date);fetched=0
+        for back in range(1,140):
+            if len(hist)>=40 or fetched>=70:break
+            day=d-timedelta(days=back)
+            if day.weekday()>=5 or day.isoformat() in hist:continue
+            try:
+                rows=load_daily_stocks(day.isoformat());fetched+=1
+                hist[day.isoformat()]={s['code']:[s.get('high'),s.get('low'),s.get('volume') or 0] for s in rows}
+            except Exception:continue
+    hist=dict(sorted(hist.items())[-90:])
+    DATA_DIR.mkdir(parents=True,exist_ok=True)
+    TECH_HISTORY_PATH.write_text(json.dumps(hist,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+    return hist
+
+def _ema(vals,k):
+    a=2/(k+1);out=[]
+    for v in vals:out.append(v if not out else a*v+(1-a)*out[-1])
+    return out
+
+def tech_indicators(closes,highs=None,lows=None,volumes=None):
+    """Bias/RSI/MACD/KD/Bollinger/volume-ratio from official series."""
+    vs=[v for v in closes if v]
+    if len(vs)<20:return None
+    c=vs[-1];ma=lambda k:sum(vs[-k:])/k
+    m20=ma(20);bias20=(c/m20-1)*100
+    bias60=(c/ma(60)-1)*100 if len(vs)>=60 else None
+    gains=[];losses=[]
+    for a,b in zip(vs,vs[1:]):gains.append(max(b-a,0));losses.append(max(a-b,0))
+    rsi=None
+    if len(gains)>=14:
+        ag=sum(gains[:14])/14;al=sum(losses[:14])/14
+        for g,l in zip(gains[14:],losses[14:]):ag=(ag*13+g)/14;al=(al*13+l)/14
+        rsi=50 if al==0 and ag==0 else 100 if al==0 else 100-100/(1+ag/al)
+    dif=[a-b for a,b in zip(_ema(vs,12),_ema(vs,26))];dea=_ema(dif,9)
+    macd_hist=dif[-1]-dea[-1]
+    golden=any(dif[i-1]<=dea[i-1] and dif[i]>dea[i] for i in range(max(1,len(vs)-3),len(vs)))
+    kd_approx=not (highs and lows and any(highs) and any(lows))
+    hh=[v for v in (highs or []) if v] or vs;ll=[v for v in (lows or []) if v] or vs
+    kk=dd=50.0
+    for i in range(8,len(vs)):
+        hi=max(hh[max(0,i-8):i+1]) if len(hh)>=len(vs) else max(vs[i-8:i+1])
+        lo=min(ll[max(0,i-8):i+1]) if len(ll)>=len(vs) else min(vs[i-8:i+1])
+        rsv=50 if hi==lo else (vs[i]-lo)/(hi-lo)*100
+        kk=kk*2/3+rsv/3;dd=dd*2/3+kk/3
+    seg=vs[-20:];sd=(sum((x-m20)**2 for x in seg)/20)**0.5
+    upper,lower=m20+2*sd,m20-2*sd
+    pct_b=(c-lower)/(upper-lower) if upper>lower else 0.5
+    vol_ratio=None
+    vols=[v for v in (volumes or []) if v]
+    if len(vols)>=20 and sum(vols[-20:])>0:vol_ratio=vols[-1]/(sum(vols[-20:])/20)
+    return {'bias20':round(bias20,2),'bias60':round(bias60,2) if bias60 is not None else None,
+            'rsi14':round(rsi,1) if rsi is not None else None,
+            'macd_dif':round(dif[-1],3),'macd_dea':round(dea[-1],3),'macd_hist':round(macd_hist,3),
+            'macd_golden3':bool(golden),'kd_k':round(kk,1),'kd_d':round(dd,1),'kd_approx':kd_approx,
+            'boll_upper':round(upper,2),'boll_lower':round(lower,2),'boll_pct_b':round(pct_b,2),
+            'vol_ratio20':round(vol_ratio,2) if vol_ratio is not None else None,'days':len(vs)}
+
+def tech_score(t,pct):
+    """Capped +-12 technical score with plain-language notes."""
+    if not t:return 0,[]
+    s=0;notes=[]
+    b=t['bias20']
+    if 0<=b<=8:s+=3;notes.append(f"乖離率{b:+.1f}%健康區")
+    elif b>15:s-=8;notes.append(f"乖離率{b:+.1f}%過熱不追")
+    elif b>10:s-=4;notes.append(f"乖離率{b:+.1f}%偏高")
+    elif -5<=b<0:s+=2;notes.append(f"乖離率{b:+.1f}%回檔區")
+    r=t.get('rsi14')
+    if r is not None:
+        if 50<=r<=70:s+=4;notes.append(f"RSI{r:.0f}強勢")
+        elif r>80:s-=6;notes.append(f"RSI{r:.0f}過熱")
+        elif r<30:s+=2;notes.append(f"RSI{r:.0f}超賣")
+    if t['macd_hist']>0:
+        s+=5;notes.append('MACD柱翻紅'+('（近3日金叉）' if t.get('macd_golden3') else ''))
+    if t['kd_k']>t['kd_d'] and t['kd_k']<80:s+=3;notes.append(f"KD金叉區K{t['kd_k']:.0f}")
+    elif t['kd_k']>90:s-=4;notes.append(f"KD高檔K{t['kd_k']:.0f}")
+    pb=t['boll_pct_b']
+    if 0.5<=pb<=0.9:s+=2;notes.append('布林上半部')
+    elif pb>1:s-=5;notes.append('布林突破上軌過熱')
+    elif pb<0:s+=2;notes.append('布林跌破下軌超賣')
+    vr=t.get('vol_ratio20')
+    if vr is not None:
+        if vr>=1.5 and pct>0:s+=5;notes.append(f"量增價漲（量比{vr:.1f}）")
+        elif vr>=2 and pct<0:s-=5;notes.append(f"量增價跌（量比{vr:.1f}）")
+        elif vr<0.6:s-=2;notes.append(f"量縮（量比{vr:.1f}）")
+    return max(-12,min(12,s)),notes
+
+def build_tech_card(index,trade_date,signals_today):
+    closes=load_close_series(trade_date,index)
+    t=tech_indicators(closes)
+    return {'date':trade_date,'formula':TECH_FORMULA,'index':t,
+            'index_close':index['close'],'signals':signals_today}
+
+
 SIGNALS_PATH=DATA_DIR/'signals.json'
 SIGNAL_FORMULA=('評分：產業強勢榜前10（第1名20分遞減）＋題材強勢前5（最高10分）'
   '＋輪動圖所屬類股領先10/轉強12分（轉弱扣10、落後扣5）'
   '＋外資/投信連買3日以上（每類最高15分）＋W底形成中10/已突破頸線15分（M頭扣20）'
-  '＋站上月線5分；漲停（≥9.5%）扣5分避免追高。取前5檔且至少2個理由。'
+  '＋站上月線5分＋技術指標分（乖離率/RSI/MACD/KD/布林/量價，合計上限±12，過熱扣分不追）；漲停（≥9.5%）扣5分。取前5檔且至少2個理由。'
   '退場：原入選理由類別全部消失、或跌破月線、或報酬≤-7%、或持有滿20個交易日，'
   '標記退場並記錄報酬。勝率＝已退場訊號中報酬>0占比，另追蹤入選後5/20日報酬。')
 
-def _signal_candidates(stocks,industry_rank,theme_rank,rotation,inst_streaks,stock_hist):
+def _signal_candidates(stocks,industry_rank,theme_rank,rotation,inst_streaks,stock_hist,tech_hist=None):
     """Score every listed company stock; return {code: candidate}."""
     ind_rank={r['name']:r['rank'] for r in (industry_rank or {}).get('top',[])}
     theme_best={}
@@ -727,20 +837,36 @@ def _signal_candidates(stocks,industry_rank,theme_rank,rotation,inst_streaks,sto
             score-=20
         if ma20 and s['close']>ma20:
             score+=5;reasons.append('站上月線');factors.append('ma20')
+        tech=None;tscore=0;tnotes=[]
+        if stock_hist:
+            series=[v for v in stock_hist['closes'].get(s['code'],[]) if v]
+            highs=lows=vols=None
+            if tech_hist:
+                dates=sorted(tech_hist)
+                rows=[tech_hist[d].get(s['code']) for d in dates]
+                highs=[r[0] if r else None for r in rows];lows=[r[1] if r else None for r in rows]
+                vols=[r[2] if r else None for r in rows]
+            tech=tech_indicators(series,highs,lows,vols)
+            tscore,tnotes=tech_score(tech,s.get('pct',0))
+            score+=tscore
+            if tscore>=5:
+                reasons.append('技術指標偏多（'+'、'.join(tnotes[:3])+'）');factors.append('tech')
+            elif tscore<=-5:
+                reasons.append('技術指標過熱扣分（'+'、'.join(tnotes[:3])+'）')
         if s.get('pct',0)>=9.5:score-=5
         out[s['code']]={'code':s['code'],'name':s['name'],'close':s['close'],'pct':round(s.get('pct',0),2),
                         'industry':ind,'score':score,'reasons':reasons,'factors':sorted(set(factors)),
-                        'early':early,'pattern':pat,'ma20':round(ma20,2) if ma20 else None}
+                        'early':early,'pattern':pat,'ma20':round(ma20,2) if ma20 else None,'tech':tech,'tech_score':tscore,'tech_notes':tnotes}
     return out
 
-def build_signals(stocks,industry_rank,theme_rank,rotation,inst_streaks,stock_hist,trade_date):
+def build_signals(stocks,industry_rank,theme_rank,rotation,inst_streaks,stock_hist,trade_date,tech_hist=None):
     """Daily focus signals + exit checks + win-rate tracking.
 
     History lives in docs/data/signals.json and accumulates from launch;
     no past signals are fabricated. Entry price = signal-day official
     close. Returns the summary embedded in latest.json.
     """
-    cands=_signal_candidates(stocks,industry_rank,theme_rank,rotation,inst_streaks,stock_hist)
+    cands=_signal_candidates(stocks,industry_rank,theme_rank,rotation,inst_streaks,stock_hist,tech_hist)
     try:store=json.loads(SIGNALS_PATH.read_text(encoding='utf-8'))
     except Exception:store={'signals':[]}
     sigs=store.get('signals',[])
@@ -779,7 +905,7 @@ def build_signals(stocks,industry_rank,theme_rank,rotation,inst_streaks,stock_hi
         all_gone=bool(sig.get('factors')) and len(gone)>=len(sig['factors'])
         if all_gone or hard:
             labels={'industry':'產業掉出強勢榜前10','theme':'題材掉出強勢前5','rotation':'輪動象限轉弱',
-                    'inst':'法人連買中斷','pattern':'W底型態失效','ma20':'跌破月線'}
+                    'inst':'法人連買中斷','pattern':'W底型態失效','ma20':'跌破月線','tech':'技術指標轉弱'}
             sig['status']='exited';sig['exit_date']=trade_date
             sig['exit_price']=price;sig['exit_return']=sig.get('return_pct')
             sig['exit_reasons']=(['理由消失：'+'、'.join(labels.get(f,f) for f in gone)] if all_gone else [])+hard
@@ -790,7 +916,8 @@ def build_signals(stocks,industry_rank,theme_rank,rotation,inst_streaks,stock_hi
     today=[]
     for c in ranked:
         today.append({'code':c['code'],'name':c['name'],'close':c['close'],'pct':c['pct'],
-                      'score':c['score'],'reasons':c['reasons'],'industry':c['industry']})
+                      'score':c['score'],'reasons':c['reasons'],'industry':c['industry'],
+                      'tech':c.get('tech'),'tech_score':c.get('tech_score'),'tech_notes':c.get('tech_notes')})
         if c['code'] not in active_codes:
             sigs.append({'date':trade_date,'code':c['code'],'name':c['name'],
                          'entry_price':c['close'],'score':c['score'],'reasons':c['reasons'],
@@ -1282,8 +1409,11 @@ def main():
     except Exception as e:print(f'Institutional streaks unavailable: {e}');inst_streaks={}
     try:stock_hist=build_stock_history(stocks,target)
     except Exception as e:print(f'Stock history unavailable: {e}');stock_hist=None
+    try:tech_hist=build_tech_history(stocks,target)
+    except Exception as e:print(f'Tech history unavailable: {e}');tech_hist=None
     pred=predict_next(index,market,margin,load_close_series(target,index)); pred['track']=update_prediction_log(target,index,pred)
     ind_rank=build_industry_rank(stocks,stock_hist);theme_rk=build_theme_rank(stocks,load_tpex_theme_stocks(target,{x['code'] for x in stocks}));rotation_rk=build_rotation(index,sectors,target)
-    payload={'generated_at':now.isoformat(),'trade_date':target,'source':'TWSE official RWD + OpenAPI','data_status':{'state':'current','checked_at':now.isoformat(),'message':'已取得當日官方收盤資料'},'market':{**market,'turnover_billion':market['turnover']/1e8,'index':index},'trend':trend,'watchlist':watch,'gainers':gainers,'losers':losers,'active':active,'stocks':volume_top,'etf_count':len(etfs),'etf_active':etf_active,'etf_gainers':etf_gainers,'etf_losers':etf_losers,'positive2_count':len(positive2),'positive2_rank':positive2_rank,'positive2_active':positive2_active,'industry_rank':ind_rank,'rotation':rotation_rk,'key_levels':build_key_levels(index,target),'group_rank':build_group_rank(stocks,stock_hist),'inst_switch':build_inst_switch(target),'sectors_up':sorted(sectors,key=lambda x:x['pct'],reverse=True)[:8],'sectors_down':sorted(sectors,key=lambda x:x['pct'])[:8],'margin':margin,'institutional':institutional,'institutional_streaks':inst_streaks,'inst_flow':build_inst_flow(stocks,inst_rows,target),'theme_rank':theme_rk,'quotes':build_quotes(stocks,inst_rows,stock_hist),'signals':build_signals(stocks,ind_rank,theme_rk,rotation_rk,inst_streaks,stock_hist,target),'exdiv':_exdiv_cache.get(target) if _exdiv_ok(target) else None,'prediction':pred,'news':news,'notes':['ETF 排行使用 TWSE 官方基金基本資料與上市日成交資料交叉整理。','正2排行以槓桿型 ETF 中的單日正向兩倍商品分類；槓桿／反向 ETF 是以單日報酬目標設計，長期累積報酬不等於指數累積報酬的簡單兩倍。','趨勢思考為規則式市場統計，不是買賣訊號，也不是投資建議。']}; DATA_DIR.mkdir(parents=True,exist_ok=True); LATEST_PATH.write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding='utf-8'); print(f"Updated {target}: {len(stocks)} securities, {len(etfs)} ETFs, {len(positive2)} positive-2 ETFs, trend={trend['label']}({trend['score']})"); return 0
+    sig_summary=build_signals(stocks,ind_rank,theme_rk,rotation_rk,inst_streaks,stock_hist,target,tech_hist)
+    payload={'generated_at':now.isoformat(),'trade_date':target,'source':'TWSE official RWD + OpenAPI','data_status':{'state':'current','checked_at':now.isoformat(),'message':'已取得當日官方收盤資料'},'market':{**market,'turnover_billion':market['turnover']/1e8,'index':index},'trend':trend,'watchlist':watch,'gainers':gainers,'losers':losers,'active':active,'stocks':volume_top,'etf_count':len(etfs),'etf_active':etf_active,'etf_gainers':etf_gainers,'etf_losers':etf_losers,'positive2_count':len(positive2),'positive2_rank':positive2_rank,'positive2_active':positive2_active,'industry_rank':ind_rank,'rotation':rotation_rk,'key_levels':build_key_levels(index,target),'group_rank':build_group_rank(stocks,stock_hist),'inst_switch':build_inst_switch(target),'sectors_up':sorted(sectors,key=lambda x:x['pct'],reverse=True)[:8],'sectors_down':sorted(sectors,key=lambda x:x['pct'])[:8],'margin':margin,'institutional':institutional,'institutional_streaks':inst_streaks,'inst_flow':build_inst_flow(stocks,inst_rows,target),'theme_rank':theme_rk,'quotes':build_quotes(stocks,inst_rows,stock_hist),'signals':sig_summary,'tech':build_tech_card(index,target,sig_summary.get('today',[])),'exdiv':_exdiv_cache.get(target) if _exdiv_ok(target) else None,'prediction':pred,'news':news,'notes':['ETF 排行使用 TWSE 官方基金基本資料與上市日成交資料交叉整理。','正2排行以槓桿型 ETF 中的單日正向兩倍商品分類；槓桿／反向 ETF 是以單日報酬目標設計，長期累積報酬不等於指數累積報酬的簡單兩倍。','趨勢思考為規則式市場統計，不是買賣訊號，也不是投資建議。']}; DATA_DIR.mkdir(parents=True,exist_ok=True); LATEST_PATH.write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding='utf-8'); print(f"Updated {target}: {len(stocks)} securities, {len(etfs)} ETFs, {len(positive2)} positive-2 ETFs, trend={trend['label']}({trend['score']})"); return 0
 
 if __name__=='__main__':sys.exit(main())
