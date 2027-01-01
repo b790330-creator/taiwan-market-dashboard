@@ -27,14 +27,15 @@ h1{font-size:24px;margin:6px 0;background:linear-gradient(90deg,#ffe9b8,#a9c2ff,
 .hint{color:#ffe9b8;font-size:13px;margin-top:14px}
 .close{position:absolute;top:14px;right:16px;background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.flip-inner{transition:none}}
+.face.red{background:radial-gradient(ellipse at 50% 0%,#ffcf5c88,transparent 55%),linear-gradient(160deg,#c40000,#7a0000);border-color:#ffcf5c}.prog{height:12px;background:#111a34;border-radius:999px;overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;background:linear-gradient(90deg,#ffd27a,#ff7ab8)}
 </style></head><body><div class="stars"></div><div class="stars2"></div><div class="wrap">
 <a href="../">← 回台股星圖</a><h1>🌌 星圖遊戲大廳</h1><p class="sub">三種玩法不同，每款30秒，排行榜在各遊戲畫面下方（本機）</p>
 <div class="grid"><a href="zodiac-racer.html">✨ 星曜賽車<br><small>12星座技能・闖關抽卡</small></a><a href="beidou.html">🌌 北斗連星<br><small>連線解謎・星空收集</small></a><a href="stock-racer.html">📈 台股賽車手<br><small>買賣時機・暴富／破產卡</small></a></div>
 <div class="card"><h2>🏆 卡片成就展示區</h2><p class="note">三遊戲收集都在這裡展示（只存這台裝置）。點卡片放大，再點一下翻面看介紹。</p><div id="show"></div></div>
-<div class="card"><h2>🔗 跨遊戲連動加成</h2><div id="bonus"></div></div>
+<div class="card"><h2>🃏 101張圖鑑</h2><p class="note">三款遊戲完成一局抽一張未收集卡，分段收集；集滿100張，解鎖第101張。</p><div id="dex"></div></div><div class="card"><h2>🔗 跨遊戲連動加成</h2><div id="bonus"></div></div>
 <div class="card"><h2>🎖️ 成就</h2><div id="ach"></div><p class="note">🔒？？？ 是隱藏成就，解鎖才揭曉。</p></div>
 </div><div class="modal" id="modal" role="dialog" aria-modal="true"><button class="close" id="close" aria-label="關閉">×</button><div class="flip" id="flip" title="點一下翻面"><div class="flip-inner"><div class="face front"><div class="icon" id="mIcon">✨</div><h3 id="mTitle"></h3><p id="mState"></p><div class="hint">點一下翻面看介紹</div></div><div class="face back"><h3 id="mTitle2"></h3><p id="mDesc"></p><div class="hint">點一下翻回正面・點外面關閉</div></div></div></div></div>
-<script>
+<script src="cards101.js"></script><script>
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch(e){return d}};
 const zod=J('zodiacCards',[]),stock=J('stockCards',[]),bei=J('beidouAch',[]),rich=J('game-stock-racer-rich',{}),bank=J('game-stock-racer-bankrupt',{});
 const tiers=['C','R','SR','SSR'];
@@ -51,6 +52,11 @@ document.getElementById('show').innerHTML=
 `<div class="sec">🌌 北斗連星・星空成就 ${bei.length}/6</div><div class="chips">${chips(bei,['星空卡','銀河卡','星雲','極光','流星雨','外太空美景'])}</div>`+
 `<div class="sec">💰 台股賽車手・暴富卡</div><div class="chips">${tierChips(rich,'暴富卡')}</div>`+
 `<div class="sec">💸 破產卡</div><div class="chips">${tierChips(bank,'破產卡')}</div>`;
+
+const dexOwned=CARDS101.owned();const dexCount=dexOwned.length;
+document.getElementById('dex').innerHTML=`<b>收集進度 ${dexCount}/100</b><div class="prog"><i style="width:${dexCount}%"></i></div>`+
+CARDS101.all.map((c,i)=>chipBtn(`No.${i+1} ${c.name}`,dexOwned.includes(i),`${c.icon} ${c.cat}系列圖鑑卡，完成任一遊戲抽卡取得。`,c.icon)).join('')+
+`<div class="sec">🧧 第101張 ${dexCount>=100?'已解鎖':'集滿100張解鎖'}（${dexCount}/100）</div><div class="chips">${chipBtn('No.101 作者賀年卡',dexCount>=100,'🧧 作者祝您：馬到成功、財源廣進；星圖常亮、好運連年！🎆🧨','🧧')}</div>`;
 const bonuses=[
 ['銀河之力',bei.includes('銀河卡'),'星曜賽車技能冷卻 -20%'],
 ['星座本金',zod.length>0,`台股賽車手開局本金 +${zod.length*1000} 元（每張星座卡 +1,000）`],
@@ -81,7 +87,7 @@ document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
  document.getElementById('mDesc').textContent=c.dataset.desc;
  document.getElementById('mIcon').textContent=c.dataset.icon;
  document.getElementById('mState').textContent=c.dataset.owned=='1'?'已收集 ✨':'尚未收集 🔒';
- flip.classList.remove('flipped');modal.classList.add('open');});
+ flip.classList.remove('flipped');document.querySelectorAll('.face').forEach(f=>f.classList.toggle('red',c.dataset.title.includes('No.101')));modal.classList.add('open');});
 flip.onclick=e=>{e.stopPropagation();flip.classList.toggle('flipped')};
 modal.onclick=()=>modal.classList.remove('open');
 document.getElementById('close').onclick=()=>modal.classList.remove('open');

@@ -28,7 +28,7 @@ h1{font-size:22px;margin:4px 0 0}.sub{color:#9eabce;font-size:13px;margin-bottom
 <div class="card"><h2>🏆 本機排行榜 TOP 10</h2><div id="board"></div>
 <p class="note">本機排行榜（只存這台裝置，暱稱空白不上傳）；全球公開排行榜需後端，尚未開放。</p></div>
 <p class="note">操作：本金 10 萬，看走勢線按買進／賣出賺差價（台股紅漲綠跌）；賺錢車子加速、虧損減速，時間到自動賣出結算。純遊戲，非投資建議。</p></div>
-<script>
+<script src="cards101.js"></script><script>
 const KEY="game-stock-racer",$=id=>document.getElementById(id),cv=$('cv'),ctx=cv.getContext('2d');
 function board(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
 function renderBoard(){const b=board();$('board').innerHTML=b.length?b.map((r,i)=>`<div class="row"><span>${['🥇','🥈','🥉'][i]||(i+1)+'.'} ${String(r.n).replace(/[<>&"]/g,'')}</span><b>${r.s}</b></div>`).join(''):'<div class="note">還沒有紀錄，第一名等你。</div>'}
@@ -49,7 +49,7 @@ function awardRich(s){if(s===0)return;const a=Math.abs(s),tier=a>=6000?'SSR':a>=
   $('richmsg').innerHTML=`🎉 獲利 ${s.toLocaleString()} 元，拿到 <b>${tier} 暴富卡</b>！`+(['C','R','SR','SSR'].every(t=>r[t])?' 已集滿四級，解鎖「暴富傳說」🏆':'');}
  else{let bt=tier;try{if(JSON.parse(localStorage.getItem('beidouAch')||'[]').includes('星雲')&&tier!=='C')bt=tiers=>tiers,bt=['C','R','SR','SSR'][['C','R','SR','SSR'].indexOf(tier)-1]}catch(e){}const r=bank();r[bt]=(r[tier]||0)+1;localStorage.setItem(BKEY,JSON.stringify(r));renderBank();
   $('bankmsg').innerHTML=`💸 虧損 ${a.toLocaleString()} 元，拿到 <b>${bt} 破產卡</b>${bt!==tier?'（星雲護體降一級）':''}，下局翻身！`+(['C','R','SR','SSR'].every(t=>r[t])?' 已集滿四級，解鎖「破產傳說」☠️':'');}}
-function finish(s){$('final').textContent=s;$('end').dataset.score=s;$('end').style.display='block';awardRich(s)}
+function finish(s){CARDS101.grant();$('final').textContent=s;$('end').dataset.score=s;$('end').style.display='block';awardRich(s)}
 renderBoard();renderRich();renderBank();
 
 let playing=false,t0=0,price=100,prices=[],base=100000,cash=100000,shares=0,avg=0,trades=0,trend=0,lastTick=0,carX=60;
