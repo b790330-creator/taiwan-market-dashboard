@@ -190,6 +190,37 @@ button.on,.btn.on{background:linear-gradient(120deg,#8a6200,#ffd27a,#ffb7e6)!imp
 a{color:#ffd98a}
 ::selection{background:#ffd27a;color:#2a1c00}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* v1.46.0 深邃星星銀河：暗色底、低亮度微星、香檳金細邊 */
+html{background:#010208!important}
+body{color:#e8ecf7!important;background:
+ radial-gradient(1px 1px at 38px 54px,rgba(255,255,255,.30),transparent 62%),
+ radial-gradient(.8px .8px at 176px 118px,rgba(190,210,255,.22),transparent 62%),
+ radial-gradient(1.1px 1.1px at 96px 226px,rgba(255,231,190,.20),transparent 62%),
+ radial-gradient(.7px .7px at 292px 286px,rgba(255,255,255,.18),transparent 62%),
+ radial-gradient(.9px .9px at 244px 68px,rgba(214,196,255,.16),transparent 62%),
+ radial-gradient(ellipse 88% 34% at 78% 4%,rgba(76,58,128,.20),transparent 68%),
+ radial-gradient(ellipse 76% 42% at 4% 34%,rgba(24,52,104,.20),transparent 70%),
+ radial-gradient(ellipse 72% 38% at 58% 98%,rgba(18,72,84,.14),transparent 70%),
+ linear-gradient(180deg,#010208 0%,#02040d 46%,#040713 100%)!important;
+ background-size:620px 430px,560px 470px,680px 520px,590px 460px,640px 500px,auto,auto,auto,auto!important;
+ background-attachment:fixed!important}
+h1,h2,.title{background:linear-gradient(94deg,#f4ead2,#d8bd82 42%,#b9c6e8 78%,#e9edf8)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;letter-spacing:.045em!important;filter:drop-shadow(0 2px 7px rgba(216,189,130,.16))!important}
+.card,.panel,.snap-cat,.focus-card,.metric,.hud div{background:linear-gradient(155deg,rgba(22,28,58,.46),rgba(5,8,22,.58))!important;border:1px solid rgba(216,192,138,.38)!important;box-shadow:0 18px 46px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -18px 34px rgba(3,6,18,.22),inset 0 0 30px rgba(96,110,190,.10)!important;backdrop-filter:blur(18px) saturate(1.08) brightness(.92)!important;-webkit-backdrop-filter:blur(18px) saturate(1.08) brightness(.92)!important}
+.highlight,.tarot{border-color:rgba(216,192,138,.50)!important;background:linear-gradient(150deg,rgba(34,30,70,.52),rgba(6,9,26,.62))!important}
+.warning{background:rgba(42,31,14,.72)!important;border-color:rgba(216,189,130,.42)!important;color:#ead9ae!important}
+.nav button,.draw,.expand,button,.btn{background:linear-gradient(160deg,rgba(24,30,60,.58),rgba(5,8,20,.68))!important;color:#dfe6f5!important;border:1px solid rgba(201,169,106,.34)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 5px 18px rgba(0,0,0,.48)!important}
+button.on,.btn.on,.nav button.on{background:linear-gradient(118deg,#6f571f,#c9a96a 58%,#e4cf9c)!important;color:#171104!important;font-weight:900!important}
+#start{background:linear-gradient(100deg,#8a6d2c,#d8bd82 58%,#b98a52)!important;color:#171104!important}
+.bottom{background:rgba(2,4,11,.94)!important;border-top:1px solid rgba(201,169,106,.30)!important;backdrop-filter:blur(14px)!important}
+.box{background:linear-gradient(155deg,rgba(20,26,54,.72),rgba(3,6,16,.82))!important;border-color:rgba(201,169,106,.40)!important;box-shadow:0 24px 70px rgba(0,0,0,.82)!important}
+.modal{background:rgba(0,1,6,.78)!important}
+input,select,textarea{background:rgba(2,5,14,.86)!important;color:#edf1fa!important;border-color:rgba(201,169,106,.36)!important}
+canvas{border:1px solid rgba(201,169,106,.30)!important;box-shadow:0 18px 48px rgba(0,0,0,.66),inset 0 0 36px rgba(0,0,0,.34)!important}
+a{color:#d8c08a!important}.sub,.small,.label,.note,.snap-src{color:#98a5c2!important}
+.row:hover{background:rgba(201,169,106,.055)!important}
+::selection{background:#c9a96a!important;color:#171104!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body id="top">
@@ -678,9 +709,9 @@ el.innerHTML=cats.map(([name,items],ci)=>`<div class="snap-cat"><h3>${ci+1}. ${n
       function render(d){lastData=d;tradeDate=d.trade_date;const m=d.market,i=m.index,etf=(d.etf_gainers||[])[0],leveraged=(d.positive2_rank||[])[0],marketNote=Number(i.pct)>=0?'明日先看開盤後的承接力與量能是否延續。':'明日先看指數能否止穩與跌勢是否收斂。';$('status').textContent=`${d.trade_date}｜14:30 收盤｜上市市場＋ETF 分析`;$('cards').innerHTML=`<div class="card"><div class="label">加權指數</div><div class="big">${n(i.close)}</div><div class="${c(i.pct)}">${n(i.change)} 點　${p(i.pct)}</div></div><div class="card"><div class="label">成交金額</div><div class="big">${n(m.turnover_billion,0)} 億</div></div><div class="card"><div class="label">上漲 / 下跌</div><div class="big">${m.up} / ${m.down}</div><div class="small">共 ${m.stocks} 檔</div></div><div class="card"><div class="label">市場熱度</div><div class="big">${d.trend.score}/100</div><div class="small">${esc(d.trend.label)}</div></div>`;$('focus-grid').innerHTML=`<article class="focus-card"><div class="label"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg> 大盤定位</div><div class="focus-title ${c(i.pct)}">${esc(d.trend.label)} ${p(i.pct)}</div><div class="small">${marketNote}</div></article><article class="focus-card"><div class="label"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg> ETF 焦點</div><div class="focus-title ${c(etf?.pct)}">${etf?esc(etf.code+' '+etf.name):'暫無資料'}</div><div class="small">${etf?'今日漲幅 '+p(etf.pct)+'；明日留意是否續強。':'等待 ETF 資料更新。'}</div></article><article class="focus-card"><div class="label"><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg> 正2 風向</div><div class="focus-title ${c(leveraged?.pct)}">${leveraged?esc(leveraged.code+' '+leveraged.name):'暫無資料'}</div><div class="small">${leveraged?'今日 '+p(leveraged.pct)+'；先看大盤方向再看槓桿商品。':'等待正2 ETF 資料更新。'}</div></article>`;$('trend').innerHTML=`<div class="score">${d.trend.score}</div><b>${esc(d.trend.label)}</b><details class="more"><summary><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg> 展開熱度理由</summary>${(d.trend.reasons||[]).slice(0,4).map(x=>`<div>• ${esc(x)}</div>`).join('')}</details>`;$('news').innerHTML=(d.news||[]).slice(0,3).map(x=>`<div class="row"><span>${esc(x.title)}</span></div>`).join('')||'<div class="small">目前沒有公開新聞資料。</div>';bindWatch(d);bindMargin(d.margin);bindInstitutional(d.institutional);bindStreaks(d.institutional_streaks);bindPredict(d.prediction);bind('etf-active',d.etf_active,true);bind('etf-gainers',d.etf_gainers);bind('etf-losers',d.etf_losers);$('positive2-count').textContent=`目前抓到 ${d.positive2_count||0} 檔正2 商品；點擊可看單日收盤資料。`;bind('positive2',d.positive2_rank);bind('positive2-active',d.positive2_active,true);bind('gainers',d.gainers);bind('losers',d.losers);bind('active',d.active,true);bind('volume',[...(d.stocks||[])].sort((a,b)=>(Number(b.volume)||0)-(Number(a.volume)||0)).slice(0,10));bindRotation(d.rotation);bindIndustryRank(d.industry_rank);bindHeatmap(d.industry_rank);bindInstFlow(d.inst_flow);bindThemeRank(d.theme_rank);bindKeyLevels(d.key_levels);bindGroupRank(d.group_rank);bindInstSwitch(d.inst_switch);bindSignals(d.signals);bindTech(d);bindFund(d);bindSnapshot(d);bindReadings(d);bindExdiv(d.exdiv);zodiacMine();zodiacRank();bindSectors('up',d.sectors_up,'pos');bindSectors('down',d.sectors_down,'neg')}
       document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>$(b.dataset.go).scrollIntoView({behavior:'smooth'}));document.querySelector('[data-top]').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});$('watch-add').onclick=()=>{const v=$('watch-input').value.trim().toUpperCase();if(!v)return;const codes=watchCodes();if(!codes.includes(v)){codes.push(v);saveWatch(codes)}$('watch-input').value='';bindWatch(lastData)};$('draw-tarot').onclick=tarotDeal;$('draw-love').onclick=loveDeal;$('draw-life').onclick=()=>modeDeal('life');$('draw-fortune').onclick=()=>modeDeal('fortune');['stock','love','life','fortune','zodiac'].forEach(m=>$('tab-'+m).onclick=()=>tarotTab(m));tarotInit();zodiacInit();$('close-modal').onclick=()=>$('modal').classList.remove('show');$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').classList.remove('show')};
       fetch(`./data/latest.json?v=${Date.now()}`,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(d=>{render(d);renderFreshness(d)}).catch(()=>{$('status').textContent='尚未完成最新收盤資料更新；GitHub Actions 成功後會自動出現。'});
-      if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=1430').catch(()=>{}));
+      if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=1460').catch(()=>{}));
     })();
   </script>
-    <footer class="small" style="text-align:center;padding:16px;opacity:.7">台股星圖 v1.45.0｜更新日期 2027-01-01</footer>
+    <footer class="small" style="text-align:center;padding:16px;opacity:.7">台股星圖 v1.46.0｜更新日期 2027-01-01</footer>
 </body>
 </html>

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang=zh-Hant><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>星曜賽車｜台股星圖遊戲 v1.43.0</title><style>*{box-sizing:border-box}body{margin:0;background:#050816;color:#edf2ff;font-family:system-ui,'Noto Sans TC',sans-serif}.wrap{max-width:480px;margin:auto;padding:8px 12px}a{color:#a9c2ff;text-decoration:none}.top{display:flex;justify-content:space-between}h1{font-size:22px;margin:6px 0}.sub,.note{color:#9eabce;font-size:13px;line-height:1.6}.hud{display:flex;gap:8px}.hud div{flex:1;text-align:center;background:#111a34;border-radius:12px;padding:8px}.hud b{display:block;font-size:19px}canvas{width:100%;aspect-ratio:420/460;display:block;border-radius:18px;background:#0a1030;touch-action:none}button{padding:14px;border:0;border-radius:14px;font-weight:800;cursor:pointer}.btns{display:flex;gap:10px;margin-top:10px}.btns button{flex:1}#start{width:100%;margin-top:10px;background:linear-gradient(90deg,#ffd27a,#ff9d6c)}.card{margin-top:8px;background:#0d1429;border-radius:16px;padding:13px}.row{display:flex;justify-content:space-between;padding:3px;border-bottom:1px solid #ffffff12}input{width:100%;padding:11px;border-radius:10px;background:transparent;color:#fff;border:1px solid #555}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid button{background:#16204a;color:#fff}.grid button.sel{outline:3px solid #ffd27a}.choice{display:block;width:100%;margin:8px 0;background:#1b2a5e;color:#fff;text-align:left}
+<!DOCTYPE html><html lang=zh-Hant><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>星曜賽車｜台股星圖遊戲 v1.46.0</title><style>*{box-sizing:border-box}body{margin:0;background:#050816;color:#edf2ff;font-family:system-ui,'Noto Sans TC',sans-serif}.wrap{max-width:480px;margin:auto;padding:8px 12px}a{color:#a9c2ff;text-decoration:none}.top{display:flex;justify-content:space-between}h1{font-size:22px;margin:6px 0}.sub,.note{color:#9eabce;font-size:13px;line-height:1.6}.hud{display:flex;gap:8px}.hud div{flex:1;text-align:center;background:#111a34;border-radius:12px;padding:8px}.hud b{display:block;font-size:19px}canvas{width:100%;aspect-ratio:420/460;display:block;border-radius:18px;background:#0a1030;touch-action:none}button{padding:14px;border:0;border-radius:14px;font-weight:800;cursor:pointer}.btns{display:flex;gap:10px;margin-top:10px}.btns button{flex:1}#start{width:100%;margin-top:10px;background:linear-gradient(90deg,#ffd27a,#ff9d6c)}.card{margin-top:8px;background:#0d1429;border-radius:16px;padding:13px}.row{display:flex;justify-content:space-between;padding:3px;border-bottom:1px solid #ffffff12}input{width:100%;padding:11px;border-radius:10px;background:transparent;color:#fff;border:1px solid #555}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid button{background:#16204a;color:#fff}.grid button.sel{outline:3px solid #ffd27a}.choice{display:block;width:100%;margin:8px 0;background:#1b2a5e;color:#fff;text-align:left}
 /* v1.43.0 全站華麗版：金框星空玻璃卡華麗標題 */
 body{background:
  radial-gradient(1.8px 1.8px at 24px 36px,#fff,transparent 60%),
@@ -18,6 +18,37 @@ button,.btn{border-color:rgba(255,210,122,.55)!important;box-shadow:inset 0 1px 
 button.on,.btn.on{background:linear-gradient(120deg,#8a6200,#ffd27a,#ffb7e6)!important;color:#2a1c00!important;font-weight:900}
 a{color:#ffd98a}
 ::selection{background:#ffd27a;color:#2a1c00}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* v1.46.0 深邃星星銀河：暗色底、低亮度微星、香檳金細邊 */
+html{background:#010208!important}
+body{color:#e8ecf7!important;background:
+ radial-gradient(1px 1px at 38px 54px,rgba(255,255,255,.30),transparent 62%),
+ radial-gradient(.8px .8px at 176px 118px,rgba(190,210,255,.22),transparent 62%),
+ radial-gradient(1.1px 1.1px at 96px 226px,rgba(255,231,190,.20),transparent 62%),
+ radial-gradient(.7px .7px at 292px 286px,rgba(255,255,255,.18),transparent 62%),
+ radial-gradient(.9px .9px at 244px 68px,rgba(214,196,255,.16),transparent 62%),
+ radial-gradient(ellipse 88% 34% at 78% 4%,rgba(76,58,128,.20),transparent 68%),
+ radial-gradient(ellipse 76% 42% at 4% 34%,rgba(24,52,104,.20),transparent 70%),
+ radial-gradient(ellipse 72% 38% at 58% 98%,rgba(18,72,84,.14),transparent 70%),
+ linear-gradient(180deg,#010208 0%,#02040d 46%,#040713 100%)!important;
+ background-size:620px 430px,560px 470px,680px 520px,590px 460px,640px 500px,auto,auto,auto,auto!important;
+ background-attachment:fixed!important}
+h1,h2,.title{background:linear-gradient(94deg,#f4ead2,#d8bd82 42%,#b9c6e8 78%,#e9edf8)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;letter-spacing:.045em!important;filter:drop-shadow(0 2px 7px rgba(216,189,130,.16))!important}
+.card,.panel,.snap-cat,.focus-card,.metric,.hud div{background:linear-gradient(155deg,rgba(22,28,58,.46),rgba(5,8,22,.58))!important;border:1px solid rgba(216,192,138,.38)!important;box-shadow:0 18px 46px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -18px 34px rgba(3,6,18,.22),inset 0 0 30px rgba(96,110,190,.10)!important;backdrop-filter:blur(18px) saturate(1.08) brightness(.92)!important;-webkit-backdrop-filter:blur(18px) saturate(1.08) brightness(.92)!important}
+.highlight,.tarot{border-color:rgba(216,192,138,.50)!important;background:linear-gradient(150deg,rgba(34,30,70,.52),rgba(6,9,26,.62))!important}
+.warning{background:rgba(42,31,14,.72)!important;border-color:rgba(216,189,130,.42)!important;color:#ead9ae!important}
+.nav button,.draw,.expand,button,.btn{background:linear-gradient(160deg,rgba(24,30,60,.58),rgba(5,8,20,.68))!important;color:#dfe6f5!important;border:1px solid rgba(201,169,106,.34)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 5px 18px rgba(0,0,0,.48)!important}
+button.on,.btn.on,.nav button.on{background:linear-gradient(118deg,#6f571f,#c9a96a 58%,#e4cf9c)!important;color:#171104!important;font-weight:900!important}
+#start{background:linear-gradient(100deg,#8a6d2c,#d8bd82 58%,#b98a52)!important;color:#171104!important}
+.bottom{background:rgba(2,4,11,.94)!important;border-top:1px solid rgba(201,169,106,.30)!important;backdrop-filter:blur(14px)!important}
+.box{background:linear-gradient(155deg,rgba(20,26,54,.72),rgba(3,6,16,.82))!important;border-color:rgba(201,169,106,.40)!important;box-shadow:0 24px 70px rgba(0,0,0,.82)!important}
+.modal{background:rgba(0,1,6,.78)!important}
+input,select,textarea{background:rgba(2,5,14,.86)!important;color:#edf1fa!important;border-color:rgba(201,169,106,.36)!important}
+canvas{border:1px solid rgba(201,169,106,.30)!important;box-shadow:0 18px 48px rgba(0,0,0,.66),inset 0 0 36px rgba(0,0,0,.34)!important}
+a{color:#d8c08a!important}.sub,.small,.label,.note,.snap-src{color:#98a5c2!important}
+.row:hover{background:rgba(201,169,106,.055)!important}
+::selection{background:#c9a96a!important;color:#171104!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><div class=wrap>
 <div class=top><a href=../>← 回台股星圖</a><a href=./>🎮 遊戲大廳</a></div><h1>✨ 星曜賽車</h1><div class=sub>12星座技能展示・闖關30秒・三選一強化・雙星座融合・過關抽卡</div>

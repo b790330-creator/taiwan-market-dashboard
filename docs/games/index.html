@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星圖遊戲大廳｜卡片成就展示區 v1.43.0</title><style>
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星圖遊戲大廳｜卡片成就展示區 v1.46.0</title><style>
 *{box-sizing:border-box}body{margin:0;color:#edf2ff;font-family:system-ui,'Noto Sans TC',sans-serif;background:radial-gradient(ellipse at 20% -10%,#3b2a7a88,transparent 55%),radial-gradient(ellipse at 90% 10%,#0e4a7a77,transparent 50%),radial-gradient(ellipse at 50% 110%,#6a1b5e66,transparent 55%),linear-gradient(#02040f,#050816 45%,#0a1030);min-height:100vh;overflow-x:hidden}
 .stars,.stars2{position:fixed;inset:0;pointer-events:none;background-repeat:repeat}
 .stars{background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 130px 90px,#cfe0ff,transparent),radial-gradient(2px 2px at 240px 50px,#ffe9b8,transparent),radial-gradient(1px 1px at 330px 140px,#fff,transparent),radial-gradient(1.5px 1.5px at 70px 190px,#ffd7f2,transparent);background-size:380px 260px;animation:tw 3s ease-in-out infinite alternate}
@@ -55,10 +55,41 @@ button.on,.btn.on{background:linear-gradient(120deg,#8a6200,#ffd27a,#ffb7e6)!imp
 a{color:#ffd98a}
 ::selection{background:#ffd27a;color:#2a1c00}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* v1.46.0 深邃星星銀河：暗色底、低亮度微星、香檳金細邊 */
+html{background:#010208!important}
+body{color:#e8ecf7!important;background:
+ radial-gradient(1px 1px at 38px 54px,rgba(255,255,255,.30),transparent 62%),
+ radial-gradient(.8px .8px at 176px 118px,rgba(190,210,255,.22),transparent 62%),
+ radial-gradient(1.1px 1.1px at 96px 226px,rgba(255,231,190,.20),transparent 62%),
+ radial-gradient(.7px .7px at 292px 286px,rgba(255,255,255,.18),transparent 62%),
+ radial-gradient(.9px .9px at 244px 68px,rgba(214,196,255,.16),transparent 62%),
+ radial-gradient(ellipse 88% 34% at 78% 4%,rgba(76,58,128,.20),transparent 68%),
+ radial-gradient(ellipse 76% 42% at 4% 34%,rgba(24,52,104,.20),transparent 70%),
+ radial-gradient(ellipse 72% 38% at 58% 98%,rgba(18,72,84,.14),transparent 70%),
+ linear-gradient(180deg,#010208 0%,#02040d 46%,#040713 100%)!important;
+ background-size:620px 430px,560px 470px,680px 520px,590px 460px,640px 500px,auto,auto,auto,auto!important;
+ background-attachment:fixed!important}
+h1,h2,.title{background:linear-gradient(94deg,#f4ead2,#d8bd82 42%,#b9c6e8 78%,#e9edf8)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;letter-spacing:.045em!important;filter:drop-shadow(0 2px 7px rgba(216,189,130,.16))!important}
+.card,.panel,.snap-cat,.focus-card,.metric,.hud div{background:linear-gradient(155deg,rgba(22,28,58,.46),rgba(5,8,22,.58))!important;border:1px solid rgba(216,192,138,.38)!important;box-shadow:0 18px 46px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -18px 34px rgba(3,6,18,.22),inset 0 0 30px rgba(96,110,190,.10)!important;backdrop-filter:blur(18px) saturate(1.08) brightness(.92)!important;-webkit-backdrop-filter:blur(18px) saturate(1.08) brightness(.92)!important}
+.highlight,.tarot{border-color:rgba(216,192,138,.50)!important;background:linear-gradient(150deg,rgba(34,30,70,.52),rgba(6,9,26,.62))!important}
+.warning{background:rgba(42,31,14,.72)!important;border-color:rgba(216,189,130,.42)!important;color:#ead9ae!important}
+.nav button,.draw,.expand,button,.btn{background:linear-gradient(160deg,rgba(24,30,60,.58),rgba(5,8,20,.68))!important;color:#dfe6f5!important;border:1px solid rgba(201,169,106,.34)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 5px 18px rgba(0,0,0,.48)!important}
+button.on,.btn.on,.nav button.on{background:linear-gradient(118deg,#6f571f,#c9a96a 58%,#e4cf9c)!important;color:#171104!important;font-weight:900!important}
+#start{background:linear-gradient(100deg,#8a6d2c,#d8bd82 58%,#b98a52)!important;color:#171104!important}
+.bottom{background:rgba(2,4,11,.94)!important;border-top:1px solid rgba(201,169,106,.30)!important;backdrop-filter:blur(14px)!important}
+.box{background:linear-gradient(155deg,rgba(20,26,54,.72),rgba(3,6,16,.82))!important;border-color:rgba(201,169,106,.40)!important;box-shadow:0 24px 70px rgba(0,0,0,.82)!important}
+.modal{background:rgba(0,1,6,.78)!important}
+input,select,textarea{background:rgba(2,5,14,.86)!important;color:#edf1fa!important;border-color:rgba(201,169,106,.36)!important}
+canvas{border:1px solid rgba(201,169,106,.30)!important;box-shadow:0 18px 48px rgba(0,0,0,.66),inset 0 0 36px rgba(0,0,0,.34)!important}
+a{color:#d8c08a!important}.sub,.small,.label,.note,.snap-src{color:#98a5c2!important}
+.row:hover{background:rgba(201,169,106,.055)!important}
+::selection{background:#c9a96a!important;color:#171104!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><div class="stars"></div><div class="stars2"></div><div class="wrap">
 <a href="../">← 回台股星圖</a><h1>🌌 星圖遊戲大廳</h1><p class="sub">三種玩法不同，每款30秒，排行榜在各遊戲畫面下方（本機）</p>
 <div class="grid"><a href="zodiac-racer.html"><span>星曜賽車</span><small>12星座技能・闖關抽卡</small></a><a href="beidou.html"><span>北斗連星</span><small>連線解謎・星空收集</small></a><a href="stock-racer.html"><span>台股賽車手</span><small>買賣時機・暴富／破產卡</small></a></div>
-<div class="card"><h2>🏆 卡片成就展示區 v1.43.0</h2><p class="note">三遊戲收集都在這裡展示（只存這台裝置）。點卡片放大，再點一下翻面看介紹。</p><div id="show"></div></div>
+<div class="card"><h2>🏆 卡片成就展示區 v1.46.0</h2><p class="note">三遊戲收集都在這裡展示（只存這台裝置）。點卡片放大，再點一下翻面看介紹。</p><div id="show"></div></div>
 <div class="card"><h2>🃏 101張圖鑑</h2><p class="note">三款遊戲完成一局抽一張未收集卡，分段收集；集滿100張，解鎖第101張。</p><div id="dex"></div></div><div class="card"><h2>🔗 跨遊戲連動加成</h2><div id="bonus"></div></div>
 <div class="card"><h2>🎖️ 成就</h2><div id="ach"></div><p class="note">🔒？？？ 是隱藏成就，解鎖才揭曉。</p></div>
 </div><div class="modal" id="modal" role="dialog" aria-modal="true"><button class="close" id="close" aria-label="關閉">×</button><div class="flip" id="flip" title="點一下翻面"><div class="flip-inner"><div class="face front"><div class="art" id="mArt"></div><div class="icon" id="mIcon">✨</div><h3 id="mTitle"></h3><p id="mState"></p><div class="hint">點一下翻面看介紹</div></div><div class="face back"><h3 id="mTitle2"></h3><p id="mDesc"></p><div class="hint">點一下翻回正面・點外面關閉</div></div></div></div></div>
