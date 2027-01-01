@@ -1,62 +1,83 @@
-<!DOCTYPE html><html lang=zh-Hant><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>北斗連星｜台股星圖遊戲 v1.46.0</title><style>*{box-sizing:border-box}body{margin:0;background:#050816;color:#edf2ff;font-family:system-ui,'Noto Sans TC',sans-serif}.wrap{max-width:480px;margin:auto;padding:8px 12px}a{color:#a9c2ff;text-decoration:none}.top{display:flex;justify-content:space-between}h1{font-size:22px;margin:6px 0}.sub,.note{color:#9eabce;font-size:13px;line-height:1.6}.hud{display:flex;gap:8px}.hud div{flex:1;text-align:center;background:#111a34;border-radius:12px;padding:8px}.hud b{display:block;font-size:19px}canvas{width:100%;aspect-ratio:420/460;display:block;border-radius:18px;background:#0a1030;touch-action:none}button{padding:14px;border:0;border-radius:14px;font-weight:800;cursor:pointer}.btns{display:flex;gap:10px;margin-top:10px}.btns button{flex:1}#start{width:100%;margin-top:10px;background:linear-gradient(90deg,#ffd27a,#ff9d6c)}.card{margin-top:8px;background:#0d1429;border-radius:16px;padding:13px}.row{display:flex;justify-content:space-between;padding:3px;border-bottom:1px solid #ffffff12}input{width:100%;padding:11px;border-radius:10px;background:transparent;color:#fff;border:1px solid #555}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid button{background:#16204a;color:#fff}.grid button.sel{outline:3px solid #ffd27a}.choice{display:block;width:100%;margin:8px 0;background:#1b2a5e;color:#fff;text-align:left}
-/* v1.43.0 全站華麗版：金框星空玻璃卡華麗標題 */
-body{background:
- radial-gradient(1.8px 1.8px at 24px 36px,#fff,transparent 60%),
- radial-gradient(1.2px 1.2px at 132px 92px,#cfe0ff,transparent 60%),
- radial-gradient(1.5px 1.5px at 72px 168px,#ffe9b8,transparent 60%),
- radial-gradient(1px 1px at 208px 208px,#fff,transparent 60%),
- radial-gradient(1.3px 1.3px at 168px 48px,#ffd7f2,transparent 60%),
- radial-gradient(ellipse 75% 48% at 86% 6%,rgba(147,64,220,.40),transparent 65%),
- radial-gradient(ellipse 68% 52% at 6% 30%,rgba(43,94,220,.42),transparent 65%),
- radial-gradient(ellipse 62% 46% at 58% 96%,rgba(24,140,160,.34),transparent 65%),
- linear-gradient(180deg,#02040f,#050816 45%,#0a1030)!important;
- background-size:380px 260px,340px 300px,420px 320px,360px 280px,400px 300px,auto,auto,auto,auto!important;
- background-attachment:fixed!important}
-h1,h2,.title{background:linear-gradient(92deg,#fff3c4,#ffd27a 35%,#ffb7e6 68%,#a9c2ff);-webkit-background-clip:text;background-clip:text;color:transparent!important;letter-spacing:.05em;text-shadow:none;filter:drop-shadow(0 2px 10px rgba(255,210,122,.35))}
-.card,.panel{background:linear-gradient(155deg,rgba(38,28,92,.62),rgba(10,16,44,.72))!important;border:1px solid rgba(255,210,122,.55)!important;border-radius:20px!important;box-shadow:0 16px 44px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 34px rgba(122,84,255,.18),0 0 18px rgba(255,210,122,.14)!important;backdrop-filter:blur(10px) saturate(1.35);-webkit-backdrop-filter:blur(10px) saturate(1.35)}
-button,.btn{border-color:rgba(255,210,122,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 16px rgba(0,0,0,.4)}
-button.on,.btn.on{background:linear-gradient(120deg,#8a6200,#ffd27a,#ffb7e6)!important;color:#2a1c00!important;font-weight:900}
-a{color:#ffd98a}
-::selection{background:#ffd27a;color:#2a1c00}
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>北斗連星｜台股星圖遊戲 v1.62.0</title><style>
+*{box-sizing:border-box}html{background:#010208}body{margin:0;color:#eef3ff;font-family:system-ui,'Noto Sans TC',sans-serif;background:radial-gradient(1px 1px at 38px 54px,rgba(255,255,255,.32),transparent 62%),radial-gradient(.8px .8px at 176px 118px,rgba(140,220,255,.28),transparent 62%),radial-gradient(ellipse 90% 36% at 82% 0%,rgba(16,185,129,.30),transparent 68%),radial-gradient(ellipse 80% 44% at 4% 34%,rgba(124,58,237,.32),transparent 70%),radial-gradient(ellipse 72% 38% at 58% 98%,rgba(8,145,178,.28),transparent 70%),linear-gradient(180deg,#010208,#020a24 48%,#0a0630);background-size:620px 430px,560px 470px,auto,auto,auto,auto;background-attachment:fixed}
+.wrap{max-width:480px;margin:auto;padding:8px 12px 28px}.top{display:flex;justify-content:space-between}a{color:#8be9ff;text-decoration:none;font-weight:700}
+h1{font-size:30px;margin:8px 0 2px;letter-spacing:.06em;background:linear-gradient(94deg,#ecfdf5,#6ee7b7 32%,#67e8f9 62%,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(52,211,153,.45))}
+h2{margin:4px 0 10px;font-size:19px;color:#ffe9b8}.sub,.note{color:#a8b6d8;font-size:13px;line-height:1.65}
+.card{margin-top:10px;padding:14px;border-radius:20px;background:linear-gradient(155deg,rgba(8,47,73,.55),rgba(4,8,28,.72));border:1px solid rgba(110,231,183,.42);box-shadow:0 18px 46px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.18),0 0 22px rgba(52,211,153,.14);backdrop-filter:blur(16px) saturate(1.25)}
+.hud{display:flex;gap:8px;margin-top:10px}.hud div{flex:1;text-align:center;padding:8px 2px;border-radius:14px;background:linear-gradient(160deg,rgba(8,35,58,.8),rgba(3,6,20,.85));border:1px solid rgba(110,231,183,.38)}.hud b{display:block;font-size:20px}.hud span{font-size:12px;color:#9fb0d4}
+canvas{width:100%;aspect-ratio:420/500;display:block;margin-top:10px;border-radius:22px;background:#020617;border:1px solid rgba(110,231,183,.55);box-shadow:0 22px 54px rgba(0,0,0,.7),0 0 30px rgba(52,211,153,.28);touch-action:none}
+button{padding:14px 8px;border-radius:15px;font-weight:900;cursor:pointer;color:#e8f6ff;background:linear-gradient(160deg,rgba(8,60,70,.85),rgba(5,8,24,.9));border:1px solid rgba(110,231,183,.5)}
+#start{width:100%;margin-top:10px;font-size:18px;color:#052e22;background:linear-gradient(100deg,#34d399,#a7f3d0 45%,#67e8f9 80%,#c4b5fd);border:0;box-shadow:0 10px 30px rgba(52,211,153,.35),0 0 26px rgba(103,232,249,.35)}
+.row{display:flex;justify-content:space-between;padding:4px 2px;border-bottom:1px solid #ffffff14}input{width:100%;padding:11px;border-radius:10px;background:rgba(2,5,14,.86);color:#fff;border:1px solid rgba(110,231,183,.4);margin-bottom:8px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-/* v1.46.0 深邃星星銀河：暗色底、低亮度微星、香檳金細邊 */
-html{background:#010208!important}
-body{color:#e8ecf7!important;background:
- radial-gradient(1px 1px at 38px 54px,rgba(255,255,255,.30),transparent 62%),
- radial-gradient(.8px .8px at 176px 118px,rgba(190,210,255,.22),transparent 62%),
- radial-gradient(1.1px 1.1px at 96px 226px,rgba(255,231,190,.20),transparent 62%),
- radial-gradient(.7px .7px at 292px 286px,rgba(255,255,255,.18),transparent 62%),
- radial-gradient(.9px .9px at 244px 68px,rgba(214,196,255,.16),transparent 62%),
- radial-gradient(ellipse 88% 34% at 78% 4%,rgba(76,58,128,.20),transparent 68%),
- radial-gradient(ellipse 76% 42% at 4% 34%,rgba(24,52,104,.20),transparent 70%),
- radial-gradient(ellipse 72% 38% at 58% 98%,rgba(18,72,84,.14),transparent 70%),
- linear-gradient(180deg,#010208 0%,#02040d 46%,#040713 100%)!important;
- background-size:620px 430px,560px 470px,680px 520px,590px 460px,640px 500px,auto,auto,auto,auto!important;
- background-attachment:fixed!important}
-h1,h2,.title{background:linear-gradient(94deg,#f4ead2,#d8bd82 42%,#b9c6e8 78%,#e9edf8)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;letter-spacing:.045em!important;filter:drop-shadow(0 2px 7px rgba(216,189,130,.16))!important}
-.card,.panel,.snap-cat,.focus-card,.metric,.hud div{background:linear-gradient(155deg,rgba(22,28,58,.46),rgba(5,8,22,.58))!important;border:1px solid rgba(216,192,138,.38)!important;box-shadow:0 18px 46px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -18px 34px rgba(3,6,18,.22),inset 0 0 30px rgba(96,110,190,.10)!important;backdrop-filter:blur(18px) saturate(1.08) brightness(.92)!important;-webkit-backdrop-filter:blur(18px) saturate(1.08) brightness(.92)!important}
-.highlight,.tarot{border-color:rgba(216,192,138,.50)!important;background:linear-gradient(150deg,rgba(34,30,70,.52),rgba(6,9,26,.62))!important}
-.warning{background:rgba(42,31,14,.72)!important;border-color:rgba(216,189,130,.42)!important;color:#ead9ae!important}
-.nav button,.draw,.expand,button,.btn{background:linear-gradient(160deg,rgba(24,30,60,.58),rgba(5,8,20,.68))!important;color:#dfe6f5!important;border:1px solid rgba(201,169,106,.34)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 5px 18px rgba(0,0,0,.48)!important}
-button.on,.btn.on,.nav button.on{background:linear-gradient(118deg,#6f571f,#c9a96a 58%,#e4cf9c)!important;color:#171104!important;font-weight:900!important}
-#start{background:linear-gradient(100deg,#8a6d2c,#d8bd82 58%,#b98a52)!important;color:#171104!important}
-.bottom{background:rgba(2,4,11,.94)!important;border-top:1px solid rgba(201,169,106,.30)!important;backdrop-filter:blur(14px)!important}
-.box{background:linear-gradient(155deg,rgba(20,26,54,.72),rgba(3,6,16,.82))!important;border-color:rgba(201,169,106,.40)!important;box-shadow:0 24px 70px rgba(0,0,0,.82)!important}
-.modal{background:rgba(0,1,6,.78)!important}
-input,select,textarea{background:rgba(2,5,14,.86)!important;color:#edf1fa!important;border-color:rgba(201,169,106,.36)!important}
-canvas{border:1px solid rgba(201,169,106,.30)!important;box-shadow:0 18px 48px rgba(0,0,0,.66),inset 0 0 36px rgba(0,0,0,.34)!important}
-a{color:#d8c08a!important}.sub,.small,.label,.note,.snap-src{color:#98a5c2!important}
-.row:hover{background:rgba(201,169,106,.055)!important}
-::selection{background:#c9a96a!important;color:#171104!important}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body><div class=wrap>
-<div class=top><a href=../>← 回台股星圖</a><a href=./>🎮 遊戲大廳</a></div><h1>🌌 北斗連星</h1><div class=sub>連線解謎型：深藍星空金色連線流星尾巴，依序點亮北斗七星，集星空卡/銀河/外太空成就</div>
-<div class=hud><div><b id=time>30</b>秒</div><div><b id=score>0</b>分數</div><div><b id=round>0</b>完成輪數</div></div>
-<canvas id=cv width=420 height=460></canvas><button id=start>▶ 開始 30 秒挑戰</button>
-<div class=card><h2>🌌 星空收集成就</h2><div id=ach class=note></div><p class=note>集滿解鎖：星空卡→銀河卡→外太空美景（星雲/極光/流星雨），進度存本機。</p></div><div class=card><h2>🏆 排行榜（本機）</h2><input id=nick placeholder='暱稱（預設空白，不上傳）'><div id=lb></div><p class=note>全球排行榜未開放。</p></div></div>
-<script src="cards101.js"></script><script>function lb(k,s){let a=JSON.parse(localStorage.getItem(k)||'[]');if(s!=null){let n=document.getElementById('nick').value.trim()||'星圖玩家';a.push({n,s});a.sort((x,y)=>y.s-x.s);a=a.slice(0,10);localStorage.setItem(k,JSON.stringify(a))}document.getElementById('lb').innerHTML=a.length?a.map((x,i)=>`<div class=row><span>${i+1}. ${x.n}</span><b>${x.s}</b></div>`).join(''):'<div class=note>尚無紀錄，本機排行榜、暱稱預設空白不上傳</div>'} lb('lb-beidou');const cv=document.getElementById('cv'),x=cv.getContext('2d');let pts=[],next=0,playing=false,t=30,score=0,round=0;
-function gen(){pts=Array.from({length:7},(_,i)=>[50+i*52,120+Math.sin(i)*90+Math.random()*80]);next=0}
-function draw(){let g=x.createLinearGradient(0,0,0,460);g.addColorStop(0,'#020617');g.addColorStop(.6,'#0a1a4a');g.addColorStop(1,'#1b0f3a');x.fillStyle=g;x.fillRect(0,0,420,460);for(let i=0;i<120;i++){x.fillStyle='rgba(255,255,255,'+(0.3+((i*37)%70)/100)+')';x.beginPath();x.arc((i*73)%420,(i*131)%460,i%3==0?1.8:1,0,7);x.fill()}let mt=(Date.now()/8)%700;x.strokeStyle='rgba(255,210,122,.8)';x.lineWidth=3;x.beginPath();x.moveTo(mt,40);x.lineTo(mt-70,90);x.stroke();x.strokeStyle='#ffd27a';x.lineWidth=4;x.shadowColor='#ffd27a';x.shadowBlur=18;x.beginPath();pts.slice(0,next).forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();pts.forEach((p,i)=>{x.font='30px serif';x.fillText(i<next?'⭐':(i==next?'✨':'☆'),p[0]-15,p[1]+10);x.fillStyle='#fff';x.font='14px sans-serif';x.fillText(i+1,p[0]-4,p[1]+32)})}
-let achs=JSON.parse(localStorage.getItem('beidouAch')||'[]');function showAch(){let all=['星空卡','銀河卡','星雲','極光','流星雨','外太空美景'];ach.textContent=all.map(a=>(achs.includes(a)?'✅ ':'🔒 ')+a).join('　')+(achs.length>=all.length?'　🎉 全集滿解鎖！':'')}showAch();gen();draw();cv.onclick=e=>{if(!playing)return;let r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)*420/r.width,my=(e.clientY-r.top)*460/r.height,p=pts[next];if(Math.hypot(mx-p[0],my-p[1])<45){next++;score+=100+(Object.keys(JSON.parse(localStorage.getItem('game-stock-racer-rich')||'{}')).length?20:0);if(next==7){round++;score+=300;let all=['星空卡','銀河卡','星雲','極光','流星雨','外太空美景'];let a=all[Math.floor(Math.random()*all.length)];if(!achs.includes(a))achs.push(a);localStorage.setItem('beidouAch',JSON.stringify(achs));showAch();gen()}}else score=Math.max(0,score-30);document.getElementById('score').textContent=score;document.getElementById('round').textContent=round;draw()};
-start.onclick=()=>{playing=true;t=30;score=0;round=0;let achs=JSON.parse(localStorage.getItem('beidouAch')||'[]');function showAch(){let all=['星空卡','銀河卡','星雲','極光','流星雨','外太空美景'];ach.textContent=all.map(a=>(achs.includes(a)?'✅ ':'🔒 ')+a).join('　')+(achs.length>=all.length?'　🎉 全集滿解鎖！':'')}showAch();gen();draw();let iv=setInterval(()=>{t--;time.textContent=t;if(t<=0){clearInterval(iv);playing=false;lb('lb-beidou',score);CARDS101.grant()}},1000)};</script></body></html>
+</style></head><body><div class="wrap">
+<div class="top"><a href="../">← 回台股星圖</a><a href="./">🎮 遊戲大廳</a></div>
+<h1>🌌 北斗連星</h1><div class="sub">未來全息星圖・依序點亮天樞→瑤光・連擊加速・完成一輪超新星爆發・30 秒挑戰</div>
+<div class="hud"><div><b id="time">30</b><span>秒</span></div><div><b id="score">0</b><span>分數</span></div><div><b id="round">0</b><span>完成輪數</span></div><div><b id="combo">×1</b><span>連擊</span></div></div>
+<canvas id="cv" width="420" height="500"></canvas><button id="start">▶ 開始 30 秒挑戰</button>
+<div class="card"><h2>🏆 排行榜（本機 TOP 10）</h2><input id="nick" placeholder="暱稱（預設空白，不上傳）"><div id="lb"></div><p class="note">全球排行榜未開放。</p></div>
+<div class="card"><h2>🌌 星空收集成就</h2><div id="ach" class="note"></div><p class="note">集滿解鎖：星空卡→銀河卡→外太空美景（星雲／極光／流星雨），進度存本機。連續點對不點錯，連擊倍率往上衝；點錯扣分並斷連擊。</p></div>
+</div>
+<script src="cards101.js"></script><script>
+const NAMES=['天樞','天璇','天璣','天權','玉衡','開陽','瑤光'];
+const $=id=>document.getElementById(id),cv=$('cv'),x=cv.getContext('2d'),W=420,H=500;
+let pts=[],next=0,playing=false,t=30,score=0,round=0,combo=1,parts=[],rings=[],floats=[],shake=0,flash=0,banner=null,lastTs=0,meteors=[];
+let achs=[];try{achs=JSON.parse(localStorage.getItem('beidouAch')||'[]')}catch(e){}
+function lb(k,s){let a=[];try{a=JSON.parse(localStorage.getItem(k)||'[]')}catch(e){}if(s!=null){let n=$('nick').value.trim()||'星圖玩家';a.push({n,s});a.sort((p,q)=>q.s-p.s);a=a.slice(0,10);localStorage.setItem(k,JSON.stringify(a))}$('lb').innerHTML=a.length?a.map((r,i)=>'<div class="row"><span>'+(i+1)+'. '+String(r.n).replace(/[<>&"]/g,'')+'</span><b>'+r.s+'</b></div>').join(''):'<div class="note">尚無紀錄，本機排行榜、暱稱預設空白不上傳</div>'}
+lb('lb-beidou');
+function showAch(){let all=['星空卡','銀河卡','星雲','極光','流星雨','外太空美景'];$('ach').textContent=all.map(a=>(achs.includes(a)?'✅ ':'🔒 ')+a).join('　')+(achs.length>=all.length?'　🎉 全集滿解鎖！':'')}
+function gen(){const base=[[.16,.30],[.30,.42],[.44,.50],[.57,.55],[.70,.46],[.82,.34],[.90,.18]];
+ pts=base.map(p=>[46+p[0]*330+(Math.random()-.5)*34,90+p[1]*330+(Math.random()-.5)*34]);next=0}
+function burst(px,py,color,n,sp){for(let i=0;i<n;i++){let a=Math.random()*7,s=(sp||3.4)*(.4+Math.random());parts.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,color,r:1.5+Math.random()*3})}}
+function hud(){$('time').textContent=Math.max(0,Math.ceil(t));$('score').textContent=score;$('round').textContent=round;$('combo').textContent='×'+combo}
+function draw(now){x.save();if(shake>0){x.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.86;if(shake<.4)shake=0}
+ let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#010a1f');g.addColorStop(.55,'#06224d');g.addColorStop(1,'#1b0f3a');x.fillStyle=g;x.fillRect(-12,-12,W+24,H+24);
+ for(let k=0;k<3;k++){x.save();x.globalAlpha=.20-k*.04;x.strokeStyle=['#34d399','#22d3ee','#a78bfa'][k];x.lineWidth=26-k*6;x.shadowColor=x.strokeStyle;x.shadowBlur=30;x.beginPath();
+  for(let px=0;px<=W;px+=14){let py=58+k*34+Math.sin(px/72+now/900+k)*22;px?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.restore()}
+ let neb=x.createRadialGradient(90,420,10,90,420,260);neb.addColorStop(0,'rgba(124,58,237,.42)');neb.addColorStop(1,'transparent');x.fillStyle=neb;x.fillRect(0,0,W,H);
+ for(let i=0;i<150;i++){let tw=.3+.7*Math.abs(Math.sin(now/700+i));x.fillStyle='rgba(255,255,255,'+(tw*(0.25+((i*37)%65)/100))+')';x.beginPath();x.arc((i*73)%W,(i*131)%H,i%7==0?2:1.1,0,7);x.fill()}
+ meteors.forEach(m=>{let tg=x.createLinearGradient(m.x,m.y,m.x-90,m.y+52);tg.addColorStop(0,'#fff');tg.addColorStop(.3,'#ffd27a');tg.addColorStop(1,'transparent');x.strokeStyle=tg;x.lineWidth=3.4;x.shadowColor='#ffd27a';x.shadowBlur=14;x.beginPath();x.moveTo(m.x,m.y);x.lineTo(m.x-90,m.y+52);x.stroke();x.shadowBlur=0});
+ if(playing&&next>0&&next<7){x.save();x.strokeStyle='rgba(139,233,255,.65)';x.lineWidth=2;x.setLineDash([7,8]);x.lineDashOffset=-now/24;x.beginPath();x.moveTo(pts[next-1][0],pts[next-1][1]);x.lineTo(pts[next][0],pts[next][1]);x.stroke();x.restore()}
+ if(next>1){x.save();x.strokeStyle='#ffd27a';x.lineWidth=4.5;x.shadowColor='#ffd27a';x.shadowBlur=20;x.lineJoin='round';x.beginPath();pts.slice(0,next).forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();x.restore()}
+ pts.forEach((p,i)=>{let done=i<next,isNext=i==next&&playing;
+  if(isNext){let pr=26+Math.sin(now/140)*6;x.save();x.strokeStyle='#67e8f9';x.lineWidth=3;x.shadowColor='#67e8f9';x.shadowBlur=20;x.beginPath();x.arc(p[0],p[1],pr,0,7);x.stroke();x.restore()}
+  let R=done?34:(isNext?30:20),rg=x.createRadialGradient(p[0],p[1],0,p[0],p[1],R);
+  rg.addColorStop(0,'#fff');rg.addColorStop(.3,done?'#ffd27a':(isNext?'#67e8f9':'rgba(180,200,255,.8)'));rg.addColorStop(1,'transparent');
+  x.fillStyle=rg;x.beginPath();x.arc(p[0],p[1],R,0,7);x.fill();
+  x.save();x.translate(p[0],p[1]);x.rotate(now/2400+i);x.fillStyle=done?'#fff7d6':'#e0f2fe';x.shadowColor=done?'#ffd27a':'#67e8f9';x.shadowBlur=16;
+  x.beginPath();for(let s=0;s<8;s++){let a=s/8*7,rr=s%2?5:(done?15:11);s?x.lineTo(Math.cos(a)*rr,Math.sin(a)*rr):x.moveTo(Math.cos(a)*rr,Math.sin(a)*rr)}x.closePath();x.fill();x.restore();
+  x.font='bold 15px sans-serif';x.textAlign='center';x.fillStyle=done?'#ffd27a':(isNext?'#a5f3fc':'#c7d2fe');x.shadowColor='#000';x.shadowBlur=6;
+  x.fillText((i+1)+' '+NAMES[i],p[0],p[1]+42);x.shadowBlur=0});
+ rings.forEach(r=>{x.save();x.globalAlpha=Math.max(0,r.life);x.strokeStyle=r.color;x.lineWidth=6;x.shadowColor=r.color;x.shadowBlur=26;x.beginPath();x.arc(r.x,r.y,r.r,0,7);x.stroke();x.restore()});
+ parts.forEach(p=>{x.save();x.globalAlpha=Math.max(0,p.life);x.fillStyle=p.color;x.shadowColor=p.color;x.shadowBlur=12;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();x.restore()});
+ floats.forEach(f=>{x.save();x.globalAlpha=Math.max(0,f.life);x.font='bold 22px sans-serif';x.textAlign='center';x.fillStyle=f.color;x.shadowColor=f.color;x.shadowBlur=14;x.fillText(f.txt,f.x,f.y);x.restore()});
+ if(banner){x.save();x.globalAlpha=Math.min(1,banner.life*1.6);x.fillStyle='rgba(2,6,23,.55)';x.fillRect(0,206,W,88);x.strokeStyle=banner.color;x.lineWidth=2;x.strokeRect(8,212,W-16,76);
+  x.font='bold 30px sans-serif';x.textAlign='center';x.fillStyle='#fff';x.shadowColor=banner.color;x.shadowBlur=24;x.fillText(banner.txt,210,262);x.restore()}
+ if(flash>0){x.fillStyle='rgba(255,255,255,'+(flash*.4)+')';x.fillRect(0,0,W,H);flash*=.84}
+ if(!playing){x.fillStyle='rgba(2,6,23,.40)';x.fillRect(0,368,W,104);x.font='bold 26px sans-serif';x.textAlign='center';x.fillStyle='#fff';x.shadowColor='#34d399';x.shadowBlur=16;
+  x.fillText('🌌 北斗七星全息圖待命',210,414);x.font='16px sans-serif';x.fillStyle='#cfe0ff';x.fillText('天樞 → 天璇 → … → 瑤光，依序點亮',210,444);x.shadowBlur=0}
+ x.restore()}
+function step(ts){let dt=Math.min(.05,(ts-lastTs)/1000||.016);lastTs=ts;
+ if(Math.random()<dt*.55)meteors.push({x:Math.random()*W+80,y:-10,vx:-(180+Math.random()*160),vy:105+Math.random()*70});
+ meteors.forEach(m=>{m.x+=m.vx*dt;m.y+=m.vy*dt});meteors=meteors.filter(m=>m.x>-120&&m.y<H+80);
+ if(playing){t-=dt;if(t<=0){t=0;playing=false;banner={txt:'🏁 時間到！'+score+' 分',color:'#ffd27a',life:1.4};lb('lb-beidou',score);if(window.CARDS101)CARDS101.grant()}hud()}
+ rings.forEach(r=>{r.r+=560*dt;r.life-=dt*1.6});rings=rings.filter(r=>r.life>0);
+ parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy*=.985;p.life-=dt*1.4});parts=parts.filter(p=>p.life>0);
+ floats.forEach(f=>{f.y-=44*dt;f.life-=dt*.9});floats=floats.filter(f=>f.life>0);
+ if(banner){banner.life-=dt*.7;if(banner.life<=0)banner=null}
+ draw(ts);requestAnimationFrame(step)}
+cv.addEventListener('pointerdown',e=>{if(!playing)return;let r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)*W/r.width,my=(e.clientY-r.top)*H/r.height,p=pts[next];
+ if(Math.hypot(mx-p[0],my-p[1])<52){next++;let bonus=0;try{bonus=Object.keys(JSON.parse(localStorage.getItem('game-stock-racer-rich')||'{}')).length?20:0}catch(err){}
+  let gain=(100+bonus)*combo;score+=gain;combo=Math.min(9,combo+1);
+  burst(p[0],p[1],'#ffd27a',38,4.4);burst(p[0],p[1],'#67e8f9',22,3);rings.push({x:p[0],y:p[1],r:12,life:1,color:'#ffd27a'});
+  floats.push({x:p[0],y:p[1]-34,txt:NAMES[next-1]+' +'+gain,color:'#ffd27a',life:1});
+  if(next==7){round++;let rb=300*combo;score+=rb;flash=.9;shake=9;
+   pts.forEach(q=>burst(q[0],q[1],'#ffd27a',26,5));rings.push({x:210,y:250,r:24,life:1.2,color:'#ffd27a'});rings.push({x:210,y:250,r:8,life:1.2,color:'#67e8f9'});
+   banner={txt:'🌟 北斗完成！超新星 +'+rb,color:'#ffd27a',life:1.2};
+   let all=['星空卡','銀河卡','星雲','極光','流星雨','外太空美景'];let a=all[Math.floor(Math.random()*all.length)];
+   if(!achs.includes(a))achs.push(a);localStorage.setItem('beidouAch',JSON.stringify(achs));showAch();gen()}}
+ else{score=Math.max(0,score-30);combo=1;shake=11;burst(mx,my,'#ff5c7a',26,4);floats.push({x:mx,y:my-20,txt:'✖ 點錯 -30',color:'#ff8fa5',life:1})}
+ hud()});
+$('start').onclick=()=>{playing=true;t=30;score=0;round=0;combo=1;gen();banner={txt:'🌌 連星開始！先點天樞',color:'#6ee7b7',life:1};hud()};
+showAch();gen();hud();requestAnimationFrame(step);
+</script></body></html>

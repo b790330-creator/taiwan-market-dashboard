@@ -1,73 +1,187 @@
-<!DOCTYPE html><html lang=zh-Hant><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>星曜賽車｜台股星圖遊戲 v1.46.0</title><style>*{box-sizing:border-box}body{margin:0;background:#050816;color:#edf2ff;font-family:system-ui,'Noto Sans TC',sans-serif}.wrap{max-width:480px;margin:auto;padding:8px 12px}a{color:#a9c2ff;text-decoration:none}.top{display:flex;justify-content:space-between}h1{font-size:22px;margin:6px 0}.sub,.note{color:#9eabce;font-size:13px;line-height:1.6}.hud{display:flex;gap:8px}.hud div{flex:1;text-align:center;background:#111a34;border-radius:12px;padding:8px}.hud b{display:block;font-size:19px}canvas{width:100%;aspect-ratio:420/460;display:block;border-radius:18px;background:#0a1030;touch-action:none}button{padding:14px;border:0;border-radius:14px;font-weight:800;cursor:pointer}.btns{display:flex;gap:10px;margin-top:10px}.btns button{flex:1}#start{width:100%;margin-top:10px;background:linear-gradient(90deg,#ffd27a,#ff9d6c)}.card{margin-top:8px;background:#0d1429;border-radius:16px;padding:13px}.row{display:flex;justify-content:space-between;padding:3px;border-bottom:1px solid #ffffff12}input{width:100%;padding:11px;border-radius:10px;background:transparent;color:#fff;border:1px solid #555}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid button{background:#16204a;color:#fff}.grid button.sel{outline:3px solid #ffd27a}.choice{display:block;width:100%;margin:8px 0;background:#1b2a5e;color:#fff;text-align:left}
-/* v1.43.0 全站華麗版：金框星空玻璃卡華麗標題 */
-body{background:
- radial-gradient(1.8px 1.8px at 24px 36px,#fff,transparent 60%),
- radial-gradient(1.2px 1.2px at 132px 92px,#cfe0ff,transparent 60%),
- radial-gradient(1.5px 1.5px at 72px 168px,#ffe9b8,transparent 60%),
- radial-gradient(1px 1px at 208px 208px,#fff,transparent 60%),
- radial-gradient(1.3px 1.3px at 168px 48px,#ffd7f2,transparent 60%),
- radial-gradient(ellipse 75% 48% at 86% 6%,rgba(147,64,220,.40),transparent 65%),
- radial-gradient(ellipse 68% 52% at 6% 30%,rgba(43,94,220,.42),transparent 65%),
- radial-gradient(ellipse 62% 46% at 58% 96%,rgba(24,140,160,.34),transparent 65%),
- linear-gradient(180deg,#02040f,#050816 45%,#0a1030)!important;
- background-size:380px 260px,340px 300px,420px 320px,360px 280px,400px 300px,auto,auto,auto,auto!important;
- background-attachment:fixed!important}
-h1,h2,.title{background:linear-gradient(92deg,#fff3c4,#ffd27a 35%,#ffb7e6 68%,#a9c2ff);-webkit-background-clip:text;background-clip:text;color:transparent!important;letter-spacing:.05em;text-shadow:none;filter:drop-shadow(0 2px 10px rgba(255,210,122,.35))}
-.card,.panel{background:linear-gradient(155deg,rgba(38,28,92,.62),rgba(10,16,44,.72))!important;border:1px solid rgba(255,210,122,.55)!important;border-radius:20px!important;box-shadow:0 16px 44px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 34px rgba(122,84,255,.18),0 0 18px rgba(255,210,122,.14)!important;backdrop-filter:blur(10px) saturate(1.35);-webkit-backdrop-filter:blur(10px) saturate(1.35)}
-button,.btn{border-color:rgba(255,210,122,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 16px rgba(0,0,0,.4)}
-button.on,.btn.on{background:linear-gradient(120deg,#8a6200,#ffd27a,#ffb7e6)!important;color:#2a1c00!important;font-weight:900}
-a{color:#ffd98a}
-::selection{background:#ffd27a;color:#2a1c00}
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>星曜賽車｜台股星圖遊戲 v1.62.0</title><style>
+*{box-sizing:border-box}html{background:#010208}body{margin:0;color:#eef3ff;font-family:system-ui,'Noto Sans TC',sans-serif;background:radial-gradient(1px 1px at 38px 54px,rgba(255,255,255,.32),transparent 62%),radial-gradient(.8px .8px at 176px 118px,rgba(140,220,255,.28),transparent 62%),radial-gradient(1.1px 1.1px at 96px 226px,rgba(255,231,190,.24),transparent 62%),radial-gradient(ellipse 90% 36% at 82% 0%,rgba(124,58,237,.34),transparent 68%),radial-gradient(ellipse 80% 44% at 4% 34%,rgba(8,145,178,.30),transparent 70%),radial-gradient(ellipse 72% 38% at 58% 98%,rgba(219,39,119,.18),transparent 70%),linear-gradient(180deg,#010208,#03061a 46%,#050a24);background-size:620px 430px,560px 470px,680px 520px,auto,auto,auto,auto;background-attachment:fixed}
+.wrap{max-width:480px;margin:auto;padding:8px 12px 28px}.top{display:flex;justify-content:space-between}a{color:#8be9ff;text-decoration:none;font-weight:700}
+h1{font-size:30px;margin:8px 0 2px;letter-spacing:.06em;background:linear-gradient(94deg,#fff7d6,#ffd27a 30%,#ff7ad9 58%,#67e8f9 85%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(103,232,249,.45))}
+h2{margin:4px 0 10px;font-size:19px;color:#ffe9b8}.sub,.note{color:#a8b6d8;font-size:13px;line-height:1.65}
+.card{margin-top:10px;padding:14px;border-radius:20px;background:linear-gradient(155deg,rgba(30,27,75,.58),rgba(4,8,28,.72));border:1px solid rgba(103,232,249,.42);box-shadow:0 18px 46px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.18),0 0 22px rgba(56,189,248,.14);backdrop-filter:blur(16px) saturate(1.25)}
+.hud{display:flex;gap:8px;margin-top:10px}.hud div{flex:1;text-align:center;padding:8px 2px;border-radius:14px;background:linear-gradient(160deg,rgba(14,23,58,.78),rgba(3,6,20,.82));border:1px solid rgba(255,210,122,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 14px rgba(255,210,122,.10)}.hud b{display:block;font-size:20px;color:#fff}.hud span{font-size:12px;color:#9fb0d4}
+canvas#cv{width:100%;aspect-ratio:420/520;display:block;margin-top:10px;border-radius:22px;background:#020617;border:1px solid rgba(103,232,249,.55);box-shadow:0 22px 54px rgba(0,0,0,.7),0 0 30px rgba(56,189,248,.28),inset 0 0 44px rgba(124,58,237,.22);touch-action:none}
+button{padding:14px 8px;border-radius:15px;font-weight:900;cursor:pointer;color:#e8f6ff;background:linear-gradient(160deg,rgba(24,35,78,.82),rgba(5,8,24,.88));border:1px solid rgba(103,232,249,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 6px 18px rgba(0,0,0,.45)}button:active{transform:scale(.97)}
+.btns{display:flex;gap:10px;margin-top:10px}.btns button{flex:1;font-size:16px}
+#use{position:relative;overflow:hidden;background:linear-gradient(120deg,#3b0764,#7c3aed 55%,#0891b2);border-color:#e9d5ff}#use.ready{animation:pulse 1s infinite alternate;color:#fff}
+@keyframes pulse{from{box-shadow:0 0 10px rgba(167,139,250,.5)}to{box-shadow:0 0 30px rgba(255,210,122,.95),0 0 46px rgba(255,122,217,.6)}}
+#start{width:100%;margin-top:10px;font-size:18px;color:#1c1200;background:linear-gradient(100deg,#f59e0b,#ffd27a 45%,#ff7ad9 80%,#67e8f9);border:0;box-shadow:0 10px 30px rgba(255,170,60,.35),0 0 26px rgba(255,122,217,.35)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.grid button{padding:9px 2px;font-size:14px;line-height:1.25}.grid button .g{display:block;font-size:24px;line-height:1.1}.grid button.sel{outline:3px solid #ffd27a;background:linear-gradient(150deg,rgba(124,58,237,.75),rgba(8,145,178,.65));color:#fff;box-shadow:0 0 20px rgba(255,210,122,.55)}
+.showcase{display:flex;gap:12px;align-items:center;margin-top:12px;padding:12px;border-radius:16px;background:radial-gradient(ellipse at 22% 40%,rgba(124,58,237,.38),transparent 65%),linear-gradient(150deg,rgba(8,20,52,.82),rgba(3,5,18,.9));border:1px solid rgba(255,210,122,.45)}
+#constel{width:118px;height:118px;flex:0 0 118px;border-radius:14px;background:radial-gradient(circle at 50% 45%,#16265e,#020617 72%);border:1px solid rgba(139,233,255,.5);box-shadow:0 0 18px rgba(56,189,248,.35)}
+.skillname{font-size:21px;font-weight:900;color:#fff}.skillname .g{font-size:30px}
+#demo{width:100%;margin-top:10px;background:linear-gradient(120deg,#831843,#db2777 55%,#7c3aed);border-color:#fbcfe8;color:#fff}
+.energy{height:12px;border-radius:99px;background:#0b1533;border:1px solid rgba(139,233,255,.4);overflow:hidden;margin-top:10px}.energy i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22d3ee,#a78bfa,#ff7ad9,#ffd27a);box-shadow:0 0 16px rgba(255,122,217,.8);transition:width .15s}
+.row{display:flex;justify-content:space-between;padding:4px 2px;border-bottom:1px solid #ffffff14}input{width:100%;padding:11px;border-radius:10px;background:rgba(2,5,14,.86);color:#fff;border:1px solid rgba(103,232,249,.4);margin-bottom:8px}
+.choice{display:block;width:100%;margin:8px 0;text-align:left;background:linear-gradient(130deg,rgba(88,28,135,.8),rgba(8,47,73,.85));color:#fff}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-/* v1.46.0 深邃星星銀河：暗色底、低亮度微星、香檳金細邊 */
-html{background:#010208!important}
-body{color:#e8ecf7!important;background:
- radial-gradient(1px 1px at 38px 54px,rgba(255,255,255,.30),transparent 62%),
- radial-gradient(.8px .8px at 176px 118px,rgba(190,210,255,.22),transparent 62%),
- radial-gradient(1.1px 1.1px at 96px 226px,rgba(255,231,190,.20),transparent 62%),
- radial-gradient(.7px .7px at 292px 286px,rgba(255,255,255,.18),transparent 62%),
- radial-gradient(.9px .9px at 244px 68px,rgba(214,196,255,.16),transparent 62%),
- radial-gradient(ellipse 88% 34% at 78% 4%,rgba(76,58,128,.20),transparent 68%),
- radial-gradient(ellipse 76% 42% at 4% 34%,rgba(24,52,104,.20),transparent 70%),
- radial-gradient(ellipse 72% 38% at 58% 98%,rgba(18,72,84,.14),transparent 70%),
- linear-gradient(180deg,#010208 0%,#02040d 46%,#040713 100%)!important;
- background-size:620px 430px,560px 470px,680px 520px,590px 460px,640px 500px,auto,auto,auto,auto!important;
- background-attachment:fixed!important}
-h1,h2,.title{background:linear-gradient(94deg,#f4ead2,#d8bd82 42%,#b9c6e8 78%,#e9edf8)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;letter-spacing:.045em!important;filter:drop-shadow(0 2px 7px rgba(216,189,130,.16))!important}
-.card,.panel,.snap-cat,.focus-card,.metric,.hud div{background:linear-gradient(155deg,rgba(22,28,58,.46),rgba(5,8,22,.58))!important;border:1px solid rgba(216,192,138,.38)!important;box-shadow:0 18px 46px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -18px 34px rgba(3,6,18,.22),inset 0 0 30px rgba(96,110,190,.10)!important;backdrop-filter:blur(18px) saturate(1.08) brightness(.92)!important;-webkit-backdrop-filter:blur(18px) saturate(1.08) brightness(.92)!important}
-.highlight,.tarot{border-color:rgba(216,192,138,.50)!important;background:linear-gradient(150deg,rgba(34,30,70,.52),rgba(6,9,26,.62))!important}
-.warning{background:rgba(42,31,14,.72)!important;border-color:rgba(216,189,130,.42)!important;color:#ead9ae!important}
-.nav button,.draw,.expand,button,.btn{background:linear-gradient(160deg,rgba(24,30,60,.58),rgba(5,8,20,.68))!important;color:#dfe6f5!important;border:1px solid rgba(201,169,106,.34)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 5px 18px rgba(0,0,0,.48)!important}
-button.on,.btn.on,.nav button.on{background:linear-gradient(118deg,#6f571f,#c9a96a 58%,#e4cf9c)!important;color:#171104!important;font-weight:900!important}
-#start{background:linear-gradient(100deg,#8a6d2c,#d8bd82 58%,#b98a52)!important;color:#171104!important}
-.bottom{background:rgba(2,4,11,.94)!important;border-top:1px solid rgba(201,169,106,.30)!important;backdrop-filter:blur(14px)!important}
-.box{background:linear-gradient(155deg,rgba(20,26,54,.72),rgba(3,6,16,.82))!important;border-color:rgba(201,169,106,.40)!important;box-shadow:0 24px 70px rgba(0,0,0,.82)!important}
-.modal{background:rgba(0,1,6,.78)!important}
-input,select,textarea{background:rgba(2,5,14,.86)!important;color:#edf1fa!important;border-color:rgba(201,169,106,.36)!important}
-canvas{border:1px solid rgba(201,169,106,.30)!important;box-shadow:0 18px 48px rgba(0,0,0,.66),inset 0 0 36px rgba(0,0,0,.34)!important}
-a{color:#d8c08a!important}.sub,.small,.label,.note,.snap-src{color:#98a5c2!important}
-.row:hover{background:rgba(201,169,106,.055)!important}
-::selection{background:#c9a96a!important;color:#171104!important}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body><div class=wrap>
-<div class=top><a href=../>← 回台股星圖</a><a href=./>🎮 遊戲大廳</a></div><h1>✨ 星曜賽車</h1><div class=sub>12星座技能展示・闖關30秒・三選一強化・雙星座融合・過關抽卡</div>
-<div class=card><h2>選星座看技能展示</h2><div class=grid id=zg></div><p id=skill class=note></p><p class=note>融合：集到第2張星座卡後自動融合新技能（例：牡羊+雙子=瞬移加速、金牛+巨蟹=無敵護盾），冷卻較長。</p></div>
-<div class=hud><div><b id=time>30</b>秒</div><div><b id=stage>1</b>關卡</div><div><b id=score>0</b>分數</div></div>
-<canvas id=cv width=420 height=460></canvas><div class=btns><button id=left>◀ 左移</button><button id=use>✨ 使用技能</button><button id=right>右移 ▶</button></div>
-<button id=start>▶ 開始闖關（每關30秒）</button><div id=panel class=card style=display:none></div>
-<div class=card><h2>🏆 排行榜（本機）</h2><input id=nick placeholder='暱稱（預設空白，不上傳）'><div id=lb></div><p class=note>全球排行榜未開放。收集進度保存在本機。</p><div id=collect class=note></div></div></div>
-<script src="cards101.js"></script><script>const Z=[("牡羊", "♈", "爆發加速", "瞬間加速穿過隕石"), ("金牛", "♉", "撞碎隕石", "撞擊粉碎前方隕石"), ("雙子", "♊", "瞬移閃避", "瞬移到安全車道"), ("巨蟹", "♋", "護盾穿過", "護盾包覆穿過隕石"), ("獅子", "♌", "火焰衝刺", "火焰加速並燒掉隕石"), ("處女", "♍", "修復", "修復車體並短暫無敵"), ("天秤", "♎", "平衡減速", "隕石全面減速"), ("天蠍", "♏", "毒刺擊碎", "毒刺擊碎一排隕石"), ("射手", "♐", "遠距射擊", "射箭擊碎隕石"), ("摩羯", "♑", "岩石鎧甲", "鎧甲撞開隕石"), ("水瓶", "♒", "水幕反射", "水幕反射隕石"), ("雙魚", "♓", "幻影分身", "分身吸引隕石")];let sel=0,playing=false,t=30,stage=1,score=0,lane=1,obs=[],last=0,shield=0,cool=0,up={spd:1,shield:0,cool:1};
-let cards=JSON.parse(localStorage.getItem('zodiacCards')||'[]'),stock=JSON.parse(localStorage.getItem('stockCards')||'[]');
-const zg=document.getElementById('zg');Z.forEach((z,i)=>{let b=document.createElement('button');b.textContent=z[1]+' '+z[0];b.onclick=()=>{sel=i;show()};zg.appendChild(b)});
-function show(){[...zg.children].forEach((b,i)=>b.classList.toggle('sel',i==sel));let z=Z[sel];skill.textContent=z[1]+z[0]+'技能「'+z[2]+'」：'+z[3]+'（展示中，技能特效會在賽道閃爍）';collect.textContent='星座卡 '+cards.length+'/12：'+cards.join('、')+'｜股市卡：'+stock.join('、')}
-function lb(k,s){let a=JSON.parse(localStorage.getItem(k)||'[]');if(s!=null){let n=document.getElementById('nick').value.trim()||'星圖玩家';a.push({n,s});a.sort((x,y)=>y.s-x.s);a=a.slice(0,10);localStorage.setItem(k,JSON.stringify(a))}document.getElementById('lb').innerHTML=a.length?a.map((x,i)=>`<div class=row><span>${i+1}. ${x.n}</span><b>${x.s}</b></div>`).join(''):'<div class=note>尚無紀錄，本機排行榜、暱稱預設空白不上傳</div>'} lb('lb-zodiac-racer');
-const cv=document.getElementById('cv'),x=cv.getContext('2d');
-function draw(){x.fillStyle='#0a1030';x.fillRect(0,0,420,460);for(let i=0;i<70;i++){x.fillStyle='#fff';x.fillRect((i*67)%420,(i*97+Date.now()/20)%460,2,2)}x.strokeStyle='#ffd27a55';[105,210,315].forEach(p=>{x.beginPath();x.moveTo(p,0);x.lineTo(p,460);x.stroke()});obs.forEach(o=>{x.font='34px serif';x.fillText('☄️',o.l*105+35,o.y)});x.font='52px serif';x.fillText('🏎️',lane*105+28,390);x.font='24px serif';x.fillText(Z[sel][1],lane*105+42,380);if(shield>0){x.strokeStyle='#7af';x.beginPath();x.arc(lane*105+52,405,42,0,7);x.stroke()}}
-setInterval(draw,50);
-left.onclick=()=>lane=Math.max(0,lane-1);right.onclick=()=>lane=Math.min(3,lane+1);
-use.onclick=()=>{if(!playing||cool>0)return;cool=8*up.cool*(JSON.parse(localStorage.getItem('beidouAch')||'[]').includes('銀河卡')?.8:1);shield=3;score+=50;obs=obs.filter(o=>o.l!=lane);skill.textContent='技能發動：'+Z[sel][2]+(cards.length>=2?'＋融合技能！':'')};
-start.onclick=()=>{playing=true;t=30;stage=1;score=JSON.parse(localStorage.getItem('stockCards')||'[]').some(c=>c.includes('SSR'))?200:0;obs=[];panel.style.display='none';let iv=setInterval(()=>{if(!playing){clearInterval(iv);return}t--;cool=Math.max(0,cool-1);shield=Math.max(0,shield-1);if(Math.random()<.7)obs.push({l:Math.floor(Math.random()*4),y:-30});obs.forEach(o=>o.y+=55*up.spd);obs=obs.filter(o=>{if(o.y>380&&o.y<440&&o.l==lane&&shield<=0){score-=100;return false}if(o.y>460)score+=20;return o.y<470});time.textContent=t;document.getElementById('stage').textContent=stage;document.getElementById('score').textContent=score;if(t<=0){clearInterval(iv);win()}},1000)};
-function win(){playing=false;CARDS101.grant();let z=Z[Math.floor(Math.random()*12)][0];if(!cards.includes(z))cards.push(z);localStorage.setItem('zodiacCards',JSON.stringify(cards));let msg='🎉 過關！抽到星座卡：'+z+'（'+cards.length+'/12）';if(stage>=3){let ss=['SSR 台積電金卡','SSR 聯發科金卡','SR 鴻海','R 廣達','C 長榮'];let s=ss[Math.floor(Math.random()*ss.length)];if(!stock.includes(s))stock.push(s);localStorage.setItem('stockCards',JSON.stringify(stock));msg+='<br>🏆 全過！股市抽卡：'+s+'（分段收集 C/R/SR/SSR）';lb('lb-zodiac-racer',score)}panel.style.display='block';panel.innerHTML='<h2>'+msg+'</h2><p class=note>三選一強化，選完進下一關：</p>'+['加速+20%','護盾時間+2秒','技能冷卻-30%'].map((c,i)=>`<button class=choice onclick=pick(${i})>${i+1}. ${c}</button>`).join('');show()}
-function pick(i){if(i==0)up.spd*=1.2;if(i==1)shield+=2;if(i==2)up.cool*=.7;stage++;start.onclick()}
-show();</script></body></html>
+</style></head><body><div class="wrap">
+<div class="top"><a href="../">← 回台股星圖</a><a href="./">🎮 遊戲大廳</a></div>
+<h1>✨ 星曜賽車</h1><div class="sub">未來懸浮超跑・12 星座真技能・近身閃避連擊・隕石雨衝刺・每關 30 秒・過關抽卡</div>
+<div class="card"><h2>選星座（看得見星座圖案）</h2><div class="grid" id="zg"></div>
+<div class="showcase"><canvas id="constel" width="236" height="236"></canvas><div><div class="skillname" id="skillname"></div><p class="note" id="skill" style="margin:6px 0"></p><p class="note" id="collect" style="margin:0"></p></div></div>
+<button id="demo">▶ 試放技能（先看特效，不用開局）</button>
+<p class="note">玩法：左右滑動／按鈕／鍵盤 ←→ 換道，貼近隕石閃過 = 近身連擊加能量；撿星星充能。能量滿按技能，全屏華麗特效。集到第 2 張星座卡後技能自動融合金色強化。</p></div>
+<div class="hud"><div><b id="time">30</b><span>秒</span></div><div><b id="stage">1</b><span>關卡</span></div><div><b id="score">0</b><span>分數</span></div><div><b id="combo">×1</b><span>連擊</span></div><div><b id="hp">❤️❤️❤️</b><span>車體</span></div></div>
+<canvas id="cv" width="420" height="520"></canvas>
+<div class="energy"><i id="ebar"></i></div>
+<div class="btns"><button id="left">◀ 左移</button><button id="use">✨ 技能充能中</button><button id="right">右移 ▶</button></div>
+<button id="start">▶ 開始闖關（每關 30 秒）</button><div id="panel" class="card" style="display:none"></div>
+<div class="card"><h2>🏆 排行榜（本機 TOP 10）</h2><input id="nick" placeholder="暱稱（預設空白，不上傳）"><div id="lb"></div><p class="note">全球排行榜未開放。收集進度保存在本機。</p></div>
+</div>
+<script src="cards101.js"></script><script>
+const Z=[
+{name:'牡羊',g:'♈',skill:'爆發加速',desc:'火焰衝刺穿過隕石，沿途全燒碎',color:'#ff7847',pts:[[.12,.72],[.34,.48],[.55,.55],[.78,.30],[.90,.38]]},
+{name:'金牛',g:'♉',skill:'震波撞碎',desc:'金色震波環擴散，震碎周圍隕石',color:'#ffd27a',pts:[[.15,.25],[.35,.45],[.52,.62],[.68,.48],[.85,.28],[.60,.78]]},
+{name:'雙子',g:'♊',skill:'瞬移閃避',desc:'化作雙子幻影，瞬移到安全車道',color:'#67e8f9',pts:[[.30,.15],[.32,.45],[.34,.80],[.68,.18],[.66,.48],[.64,.82],[.32,.45],[.66,.48]]},
+{name:'巨蟹',g:'♋',skill:'星泡護盾',desc:'巨型星泡包覆，無敵穿過隕石雨',color:'#7dd3fc',pts:[[.55,.18],[.48,.42],[.30,.58],[.16,.82],[.48,.42],[.72,.60],[.86,.78]]},
+{name:'獅子',g:'♌',skill:'烈焰光束',desc:'獅王烈焰光束直射，燒穿整條車道',color:'#ffb020',pts:[[.78,.20],[.62,.34],[.48,.30],[.38,.48],[.52,.64],[.34,.82],[.18,.74]]},
+{name:'處女',g:'♍',skill:'星輝修復',desc:'星輝灑落修復車體並短暫無敵',color:'#a7f3d0',pts:[[.18,.28],[.36,.40],[.50,.34],[.62,.52],[.78,.44],[.66,.70],[.84,.84]]},
+{name:'天秤',g:'♎',skill:'時空減速',desc:'天秤領域展開，隕石全面慢動作',color:'#c4b5fd',pts:[[.50,.16],[.28,.40],[.72,.40],[.50,.16],[.50,.58],[.24,.80],[.76,.80]]},
+{name:'天蠍',g:'♏',skill:'毒刺連射',desc:'紫毒刺連射，擊碎前方一排隕石',color:'#e879f9',pts:[[.14,.30],[.30,.42],[.44,.52],[.58,.60],[.72,.56],[.84,.40],[.78,.20]]},
+{name:'射手',g:'♐',skill:'星箭齊射',desc:'三支星箭齊射，自動追蹤隕石',color:'#fda4af',pts:[[.20,.82],[.42,.58],[.60,.42],[.84,.16],[.60,.42],[.82,.46],[.58,.68]]},
+{name:'摩羯',g:'♑',skill:'岩石鎧甲',desc:'隕岩鎧甲上身，撞開所有隕石',color:'#d6a35c',pts:[[.18,.24],[.40,.36],[.62,.30],[.80,.48],[.64,.72],[.38,.78],[.24,.58]]},
+{name:'水瓶',g:'♒',skill:'水幕衝擊',desc:'巨浪水幕橫掃，把隕石全推開',color:'#38bdf8',pts:[[.12,.36],[.30,.24],[.48,.38],[.66,.26],[.86,.38],[.30,.66],[.48,.54],[.66,.68],[.86,.56]]},
+{name:'雙魚',g:'♓',skill:'幻影分身',desc:'雙魚分身吸引隕石，本體安全得分',color:'#93c5fd',pts:[[.22,.18],[.36,.40],[.50,.58],[.64,.40],[.78,.20],[.50,.58],[.48,.84]]}];
+let sel=0,playing=false,demo=false,t=30,stage=1,score=0,combo=1,lane=1,carX=0,hp=3,energy=35,shield=0,slow=0,dash=0,shake=0,flash=0,banner=null,obs=[],parts=[],projs=[],rings=[],floats=[],spawnT=0,lastTs=0,up={spd:1,shield:0,cool:1},touchX=null;
+let cards=[];try{cards=JSON.parse(localStorage.getItem('zodiacCards')||'[]')}catch(e){}
+let stock=[];try{stock=JSON.parse(localStorage.getItem('stockCards')||'[]')}catch(e){}
+const $=id=>document.getElementById(id),cv=$('cv'),x=cv.getContext('2d'),W=420,H=520,laneX=l=>52+l*105;
+function lb(k,s){let a=[];try{a=JSON.parse(localStorage.getItem(k)||'[]')}catch(e){}if(s!=null){let n=$('nick').value.trim()||'星圖玩家';a.push({n,s});a.sort((p,q)=>q.s-p.s);a=a.slice(0,10);localStorage.setItem(k,JSON.stringify(a))}$('lb').innerHTML=a.length?a.map((r,i)=>'<div class="row"><span>'+(i+1)+'. '+String(r.n).replace(/[<>&"]/g,'')+'</span><b>'+r.s+'</b></div>').join(''):'<div class="note">尚無紀錄，本機排行榜、暱稱預設空白不上傳</div>'}
+lb('lb-zodiac-racer');
+const zg=$('zg');Z.forEach((z,i)=>{let b=document.createElement('button');b.innerHTML='<span class="g" style="color:'+z.color+'">'+z.g+'</span>'+z.name+'座';b.onclick=()=>{sel=i;show();burst(laneX(lane),400,z.color,26)};zg.appendChild(b)});
+function drawConstel(){const c=$('constel'),g=c.getContext('2d'),z=Z[sel];g.clearRect(0,0,236,236);
+ for(let i=0;i<70;i++){g.fillStyle='rgba(255,255,255,'+(0.25+((i*37)%60)/100)+')';g.beginPath();g.arc((i*53)%236,(i*91)%236,i%5?1:1.8,0,7);g.fill()}
+ g.strokeStyle=z.color;g.lineWidth=3;g.shadowColor=z.color;g.shadowBlur=12;g.beginPath();
+ z.pts.forEach((p,i)=>i?g.lineTo(p[0]*236,p[1]*236):g.moveTo(p[0]*236,p[1]*236));g.stroke();g.shadowBlur=0;
+ z.pts.forEach(p=>{let px=p[0]*236,py=p[1]*236,r=g.createRadialGradient(px,py,0,px,py,16);r.addColorStop(0,'#fff');r.addColorStop(.35,z.color);r.addColorStop(1,'transparent');g.fillStyle=r;g.beginPath();g.arc(px,py,16,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(px,py,3.4,0,7);g.fill()});
+ g.font='44px serif';g.textAlign='center';g.fillStyle=z.color;g.shadowColor=z.color;g.shadowBlur=16;g.fillText(z.g,118,222)}
+function show(){[...zg.children].forEach((b,i)=>b.classList.toggle('sel',i==sel));let z=Z[sel];
+ $('skillname').innerHTML='<span class="g" style="color:'+z.color+'">'+z.g+'</span> '+z.name+'座・'+z.skill;
+ $('skill').textContent=z.desc+'。能量滿時按技能鍵施放'+(cards.length>=2?'（已融合金色強化）':'')+'。';
+ $('collect').textContent='星座卡 '+cards.length+'/12'+(cards.length?'：'+cards.join('、'):'（過關抽卡收集）')+(stock.length?'｜股市卡：'+stock.join('、'):'');
+ drawConstel();updateHud()}
+function updateHud(){$('time').textContent=Math.max(0,Math.ceil(t));$('stage').textContent=stage;$('score').textContent=score;$('combo').textContent='×'+combo;$('hp').textContent='❤️'.repeat(Math.max(0,hp))||'💔';
+ $('ebar').style.width=Math.min(100,energy)+'%';let u=$('use');u.classList.toggle('ready',energy>=100);u.textContent=energy>=100?('✨ '+Z[sel].skill+'！'):('✨ 技能 '+Math.floor(energy)+'%')}
+function burst(px,py,color,n,sp){for(let i=0;i<n;i++){let a=Math.random()*7,s=(sp||3)*(0.4+Math.random());parts.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s-1,life:1,color,r:1.5+Math.random()*3})}}
+function floatTxt(px,py,txt,color){floats.push({x:px,y:py,txt,color:color||'#ffd27a',life:1})}
+function spawn(){let shower=t<6&&playing;let n=shower?2:1;for(let i=0;i<n;i++){let l=Math.floor(Math.random()*4);if(obs.some(o=>o.l==l&&o.y<60))continue;
+ obs.push({l,y:-40,r:20+Math.random()*13,rot:Math.random()*7,vr:(Math.random()-.5)*.08,passed:false,star:Math.random()<.16})}}
+function destroyObs(o,pts){burst(laneX(o.l),o.y,Z[sel].color,30,4);burst(laneX(o.l),o.y,'#ffd27a',16,3);if(pts){score+=pts*combo;floatTxt(laneX(o.l),o.y,'+'+(pts*combo))}o.dead=true}
+function useSkill(isDemo){let z=Z[sel];if(!isDemo){if(!playing||energy<100)return;energy=0}
+ banner={txt:z.g+' '+z.name+'座・'+z.skill,color:z.color,life:1};flash=.55;shake=Math.max(shake,7);
+ let cx=laneX(lane),cy=430,fusion=cards.length>=2;
+ if(sel==0||sel==4){dash=2.2;shield=Math.max(shield,2.2);obs.forEach(o=>{if(o.l==lane)destroyObs(o,60)});burst(cx,cy,'#ff7847',70,6)}
+ else if(sel==1||sel==9){rings.push({x:cx,y:cy,r:20,life:1,color:z.color});shield=Math.max(shield,2.6);obs.forEach(o=>{if(Math.hypot(laneX(o.l)-cx,o.y-cy)<230)destroyObs(o,50)})}
+ else if(sel==2){burst(cx,cy,z.color,60,5);let safe=[0,1,2,3].filter(l=>!obs.some(o=>o.l==l&&o.y>300));lane=safe.length?safe[Math.floor(Math.random()*safe.length)]:(lane+2)%4;shield=Math.max(shield,1.6);burst(laneX(lane),cy,z.color,60,5)}
+ else if(sel==3||sel==5){shield=Math.max(shield,4+up.shield);if(sel==5&&hp<3)hp++;rings.push({x:cx,y:cy,r:30,life:1,color:z.color});burst(cx,cy,z.color,55,3)}
+ else if(sel==6){slow=4;rings.push({x:210,y:260,r:30,life:1,color:z.color});burst(210,260,z.color,60,4)}
+ else if(sel==7||sel==8){for(let i=-1;i<=1;i++)projs.push({x:cx+i*34,y:cy-30,vy:-13,vx:i*1.6,color:z.color,arrow:sel==8});burst(cx,cy,z.color,40,4)}
+ else if(sel==10){obs.forEach(o=>{o.l=o.l<2?0:3;destroyObs(o,40)});rings.push({x:210,y:300,r:40,life:1,color:z.color});burst(210,300,z.color,80,6)}
+ else if(sel==11){shield=Math.max(shield,3.2);obs.forEach(o=>{if(o.l==lane)o.l=(lane+2)%4});burst(cx-70,cy,z.color,45,4);burst(cx+70,cy,'#ff7ad9',45,4)}
+ if(fusion){score+=100;rings.push({x:cx,y:cy,r:14,life:1,color:'#ffd27a'});floatTxt(cx,cy-90,'融合強化 +100','#ffd27a')}
+ updateHud()}
+$('use').onclick=()=>useSkill(false);
+$('demo').onclick=()=>{demo=true;if(!obs.length)for(let i=0;i<7;i++)obs.push({l:i%4,y:60+i*55,r:24,rot:i,vr:.03,passed:false,star:false});useSkill(true);floatTxt(210,120,'技能試放中','#8be9ff')};
+function move(d){lane=Math.max(0,Math.min(3,lane+d));burst(laneX(lane),462,Z[sel].color,10,2)}
+$('left').onclick=()=>move(-1);$('right').onclick=()=>move(1);
+addEventListener('keydown',e=>{if(e.key=='ArrowLeft')move(-1);if(e.key=='ArrowRight')move(1);if(e.key==' ')useSkill(false)});
+cv.addEventListener('pointerdown',e=>touchX=e.clientX);
+cv.addEventListener('pointermove',e=>{if(touchX==null)return;let dx=e.clientX-touchX;if(Math.abs(dx)>34){move(dx>0?1:-1);touchX=e.clientX}});
+cv.addEventListener('pointerup',()=>touchX=null);
+function drawCar(cx,cy,z){x.save();x.translate(cx,cy);
+ // hover glow + flame trail
+ let fl=26+Math.sin(Date.now()/40)*8+(dash>0?44:0);
+ let fg=x.createLinearGradient(0,18,0,18+fl+34);fg.addColorStop(0,'#fff');fg.addColorStop(.3,z.color);fg.addColorStop(1,'transparent');x.fillStyle=fg;
+ [-20,20].forEach(off=>{x.beginPath();x.moveTo(off-8,16);x.lineTo(off,20+fl+30);x.lineTo(off+8,16);x.closePath();x.fill()});
+ x.shadowColor=z.color;x.shadowBlur=26;
+ let bg=x.createLinearGradient(-42,0,42,0);bg.addColorStop(0,'#0b1030');bg.addColorStop(.45,z.color);bg.addColorStop(.62,'#f8fafc');bg.addColorStop(1,'#111827');
+ x.fillStyle=bg;x.beginPath();x.moveTo(0,-52);x.quadraticCurveTo(30,-34,40,8);x.quadraticCurveTo(42,28,26,34);x.lineTo(-26,34);x.quadraticCurveTo(-42,28,-40,8);x.quadraticCurveTo(-30,-34,0,-52);x.fill();
+ x.shadowBlur=0;x.fillStyle='rgba(8,20,48,.92)';x.beginPath();x.ellipse(0,-12,17,27,0,0,7);x.fill();
+ x.strokeStyle='#a5f3fc';x.lineWidth=2;x.stroke();
+ x.fillStyle='#0f172a';[-38,38].forEach(off=>{x.beginPath();x.roundRect(off-7,-6,14,36,7);x.fill();x.strokeStyle=z.color;x.stroke()});
+ x.font='bold 25px serif';x.textAlign='center';x.fillStyle='#fff';x.shadowColor=z.color;x.shadowBlur=14;x.fillText(z.g,0,24);x.restore();
+ if(shield>0){x.save();x.strokeStyle=z.color;x.lineWidth=3;x.shadowColor=z.color;x.shadowBlur=22;x.globalAlpha=.75+.25*Math.sin(Date.now()/90);x.beginPath();x.arc(cx,cy-6,60,0,7);x.stroke();x.restore()}
+ if(sel==11&&shield>0){x.globalAlpha=.45;drawGhost(cx-92,cy);drawGhost(cx+92,cy);x.globalAlpha=1}}
+function drawGhost(cx,cy){x.font='44px serif';x.textAlign='center';x.fillStyle='#93c5fd';x.fillText('♓',cx,cy)}
+function drawMeteor(o){let px=laneX(o.l);x.save();x.translate(px,o.y);
+ if(o.star){x.shadowColor='#ffd27a';x.shadowBlur=24;x.font='36px serif';x.textAlign='center';x.fillStyle='#ffd27a';x.fillText('★',0,12);x.restore();return}
+ let tg=x.createLinearGradient(0,-o.r*3.4,0,0);tg.addColorStop(0,'transparent');tg.addColorStop(.7,'rgba(255,110,40,.55)');tg.addColorStop(1,'rgba(255,220,120,.95)');x.fillStyle=tg;
+ x.beginPath();x.moveTo(-o.r*.7,0);x.lineTo(0,-o.r*3.6);x.lineTo(o.r*.7,0);x.closePath();x.fill();
+ x.rotate(o.rot);x.shadowColor='#ff6a00';x.shadowBlur=24;
+ let rg=x.createRadialGradient(-o.r*.35,-o.r*.35,2,0,0,o.r);rg.addColorStop(0,'#fff7d6');rg.addColorStop(.35,'#ffb020');rg.addColorStop(.72,'#7c2d12');rg.addColorStop(1,'#1f2937');
+ x.fillStyle=rg;x.beginPath();for(let i=0;i<9;i++){let a=i/9*7,rr=o.r*(0.82+((i*37)%30)/100);i?x.lineTo(Math.cos(a)*rr,Math.sin(a)*rr):x.moveTo(Math.cos(a)*rr,Math.sin(a)*rr)}x.closePath();x.fill();
+ x.shadowBlur=0;x.fillStyle='rgba(0,0,0,.35)';[[-.3,-.1,.22],[.25,.28,.17],[.1,-.38,.13]].forEach(c=>{x.beginPath();x.arc(c[0]*o.r,c[1]*o.r,c[2]*o.r,0,7);x.fill()});x.restore()}
+function draw(now){let z=Z[sel];x.save();if(shake>0){x.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.86;if(shake<.4)shake=0}
+ let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#020617');g.addColorStop(.55,'#0a1038');g.addColorStop(1,'#1e0a3c');x.fillStyle=g;x.fillRect(-12,-12,W+24,H+24);
+ let neb=x.createRadialGradient(330,90,10,330,90,240);neb.addColorStop(0,z.color+'55');neb.addColorStop(1,'transparent');x.fillStyle=neb;x.fillRect(0,0,W,H);
+ // selected constellation, large and visible in the sky
+ x.save();x.globalAlpha=.5;x.strokeStyle=z.color;x.lineWidth=2;x.shadowColor=z.color;x.shadowBlur=10;x.beginPath();
+ z.pts.forEach((p,i)=>i?x.lineTo(40+p[0]*340,26+p[1]*190):x.moveTo(40+p[0]*340,26+p[1]*190));x.stroke();
+ z.pts.forEach(p=>{x.fillStyle='#fff';x.beginPath();x.arc(40+p[0]*340,26+p[1]*190,3,0,7);x.fill()});x.restore();
+ x.font='64px serif';x.textAlign='right';x.fillStyle=z.color;x.globalAlpha=.30;x.fillText(z.g,408,84);x.globalAlpha=1;
+ let sp=playing?(dash>0?900:330+stage*40):90;
+ for(let i=0;i<90;i++){let sy=((i*97+now/1000*sp*(0.4+(i%5)/5))%H);x.fillStyle='rgba(255,255,255,'+(0.3+((i*29)%65)/100)+')';x.fillRect((i*67)%W,sy,2,playing?12:2)}
+ // neon lanes
+ for(let l=0;l<=4;l++){let px=l*105;x.strokeStyle=l==lane+0||l==lane+1?z.color:'rgba(103,232,249,.34)';x.lineWidth=l==lane||l==lane+1?3:1.5;x.shadowColor='#22d3ee';x.shadowBlur=8;x.setLineDash([26,20]);x.lineDashOffset=-now/9;x.beginPath();x.moveTo(px,0);x.lineTo(px,H);x.stroke()}
+ x.setLineDash([]);x.shadowBlur=0;
+ obs.forEach(drawMeteor);
+ projs.forEach(p=>{x.save();x.translate(p.x,p.y);x.shadowColor=p.color;x.shadowBlur=20;x.fillStyle=p.color;
+  if(p.arrow){x.beginPath();x.moveTo(0,-26);x.lineTo(8,10);x.lineTo(0,2);x.lineTo(-8,10);x.closePath();x.fill()}else{x.beginPath();x.arc(0,0,8,0,7);x.fill();x.fillRect(-3,0,6,30)}x.restore()});
+ rings.forEach(r=>{x.save();x.globalAlpha=Math.max(0,r.life);x.strokeStyle=r.color;x.lineWidth=6;x.shadowColor=r.color;x.shadowBlur=26;x.beginPath();x.arc(r.x,r.y,r.r,0,7);x.stroke();x.restore()});
+ carX+=(laneX(lane)-carX)*.22;drawCar(carX,438,z);
+ parts.forEach(p=>{x.save();x.globalAlpha=Math.max(0,p.life);x.fillStyle=p.color;x.shadowColor=p.color;x.shadowBlur=12;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();x.restore()});
+ floats.forEach(f=>{x.save();x.globalAlpha=Math.max(0,f.life);x.font='bold 21px sans-serif';x.textAlign='center';x.fillStyle=f.color;x.shadowColor=f.color;x.shadowBlur=14;x.fillText(f.txt,f.x,f.y);x.restore()});
+ if(playing&&t<6){x.font='bold 24px sans-serif';x.textAlign='center';x.fillStyle='#ff5c7a';x.shadowColor='#ff5c7a';x.shadowBlur=18;x.fillText('☄️ 隕石雨 '+Math.ceil(t)+' 秒',210,42);x.shadowBlur=0}
+ if(banner){x.save();x.globalAlpha=Math.min(1,banner.life*1.6);x.fillStyle='rgba(2,6,23,.55)';x.fillRect(0,196,W,86);
+  x.strokeStyle=banner.color;x.lineWidth=2;x.strokeRect(8,202,W-16,74);x.font='bold 30px sans-serif';x.textAlign='center';x.fillStyle='#fff';x.shadowColor=banner.color;x.shadowBlur=24;x.fillText(banner.txt,210,250);x.restore()}
+ if(flash>0){x.fillStyle='rgba(255,255,255,'+(flash*.45)+')';x.fillRect(0,0,W,H);flash*=.82}
+ if(!playing&&!demo){x.fillStyle='rgba(2,6,23,.42)';x.fillRect(0,330,W,120);x.font='bold 27px sans-serif';x.textAlign='center';x.fillStyle='#fff';x.shadowColor=z.color;x.shadowBlur=18;x.fillText(z.g+' '+z.name+'座懸浮超跑待命',210,382);x.font='16px sans-serif';x.fillStyle='#cfe0ff';x.fillText('選星座 → 試放技能 → 開始闖關',210,414);x.shadowBlur=0}
+ x.restore()}
+function step(ts){let dt=Math.min(.05,(ts-lastTs)/1000||.016);lastTs=ts;
+ if(playing){t-=dt;spawnT-=dt;let rate=Math.max(.34,.78-stage*.08-(30-t)*.008);if(spawnT<=0){spawn();spawnT=rate}
+  shield=Math.max(0,shield-dt);slow=Math.max(0,slow-dt);dash=Math.max(0,dash-dt);
+  energy=Math.min(100,energy+dt*4.2*up.cool);
+  let speed=(215+stage*26+(30-t)*4.2)*up.spd*(slow>0?.38:1)*(dash>0?1.55:1);
+  obs.forEach(o=>{o.y+=speed*dt;o.rot+=o.vr;
+   if(!o.passed&&o.y>452){o.passed=true;
+    if(o.star&&o.l==lane){energy=Math.min(100,energy+26);score+=40*combo;burst(laneX(o.l),438,'#ffd27a',34,4);floatTxt(laneX(o.l),400,'★ +能量')}
+    else if(!o.star&&Math.abs(o.l-lane)==1){combo=Math.min(9,combo+1);energy=Math.min(100,energy+13);score+=30*combo;floatTxt(carX,372,'近身閃避 ×'+combo,'#67e8f9');burst(carX,420,'#67e8f9',16,3)}
+    else if(!o.star&&o.l!=lane)score+=10}
+   if(!o.star&&!o.dead&&o.l==lane&&o.y>398&&o.y<478){
+    if(shield>0||dash>0)destroyObs(o,60);
+    else{o.dead=true;hp--;combo=1;shake=15;flash=.8;burst(carX,438,'#ff5c7a',56,6);floatTxt(carX,366,hp>0?'💥 撞擊！剩 '+hp+' 心':'💥 車體損毀','#ff8fa5');
+     if(hp<=0){playing=false;finish(false)}}}});
+  obs=obs.filter(o=>!o.dead&&o.y<H+70);
+  if(t<=0&&playing){playing=false;finish(true)}
+  updateHud()}
+ projs.forEach(p=>{p.x+=p.vx;p.y+=p.vy;obs.forEach(o=>{if(!o.dead&&!o.star&&Math.hypot(laneX(o.l)-p.x,o.y-p.y)<42){destroyObs(o,70);p.dead=true}})});projs=projs.filter(p=>!p.dead&&p.y>-50);
+ obs=obs.filter(o=>!o.dead);
+ rings.forEach(r=>{r.r+=620*dt;r.life-=dt*1.7});rings=rings.filter(r=>r.life>0);
+ parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.life-=dt*1.5});parts=parts.filter(p=>p.life>0);
+ floats.forEach(f=>{f.y-=42*dt;f.life-=dt*.9});floats=floats.filter(f=>f.life>0);
+ if(banner){banner.life-=dt*.75;if(banner.life<=0)banner=null}
+ draw(ts);requestAnimationFrame(step)}
+function finish(won){if(!won){$('panel').style.display='block';$('panel').innerHTML='<h2>💥 車體損毀，本關結束</h2><p class="note">分數 '+score+'。換個星座或先試放技能再戰。</p><button class="choice" onclick="restart()">↻ 重新挑戰第 1 關</button>';lb('lb-zodiac-racer',score);updateHud();return}
+ if(window.CARDS101)CARDS101.grant();
+ let z=Z[Math.floor(Math.random()*12)].name;if(!cards.includes(z))cards.push(z);localStorage.setItem('zodiacCards',JSON.stringify(cards));
+ let msg='🎉 過關！抽到星座卡：'+z+'（'+cards.length+'/12）';
+ if(stage>=3){let ss=['SSR 台積電金卡','SSR 聯發科金卡','SR 鴻海','R 廣達','C 長榮'];let s=ss[Math.floor(Math.random()*ss.length)];
+  if(!stock.includes(s))stock.push(s);localStorage.setItem('stockCards',JSON.stringify(stock));
+  msg+='<br>🏆 全過 3 關！股市抽卡：'+s;lb('lb-zodiac-racer',score)}
+ $('panel').style.display='block';
+ $('panel').innerHTML='<h2>'+msg+'</h2><p class="note">'+(stage>=3?'已全過，可再戰刷分：':'三選一強化，選完進下一關：')+'</p>'+
+  ['⚡ 速度 +20%（得分節奏更快）','🛡️ 技能護盾 +2 秒','🔋 技能充能 +40%'].map((c,i)=>'<button class="choice" onclick="pick('+i+')">'+(i+1)+'. '+c+'</button>').join('');
+ show();updateHud()}
+function pick(i){if(i==0)up.spd*=1.2;if(i==1)up.shield+=2;if(i==2)up.cool*=1.4;stage=stage>=3?1:stage+1;startStage()}
+function restart(){stage=1;score=0;up={spd:1,shield:0,cool:1};startStage()}
+function startStage(){playing=true;demo=false;t=30;hp=3;combo=1;energy=Math.max(energy,45);obs=[];projs=[];shield=0;slow=0;dash=0;spawnT=.2;$('panel').style.display='none';
+ banner={txt:'第 '+stage+' 關・'+Z[sel].g+' '+Z[sel].name+'座出發！',color:Z[sel].color,life:1};updateHud()}
+$('start').onclick=()=>{stage=1;score=stock.some(c=>c.includes('SSR'))?200:0;up={spd:1,shield:0,cool:1};energy=45;startStage()};
+carX=laneX(lane);show();requestAnimationFrame(step);
+</script></body></html>

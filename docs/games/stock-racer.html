@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>台股賽車手｜台股星圖遊戲 v1.61.0</title><style>
+<title>台股賽車手｜台股星圖遊戲 v1.62.0</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#050816;color:#edf2ff;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;background-image:radial-gradient(circle at 15% 8%,#27377d66,transparent 30%),radial-gradient(circle at 85% 20%,#633a9a55,transparent 32%)}
 .wrap{max-width:480px;margin:auto;padding:8px 12px}.top{display:flex;justify-content:space-between}a{color:#a9c2ff;text-decoration:none;font-size:14px}
 h1{font-size:22px;margin:4px 0 0}.sub{color:#9eabce;font-size:13px;margin-bottom:4px}
@@ -65,9 +65,18 @@ a{color:#d8c08a!important}.sub,.small,.label,.note,.snap-src{color:#98a5c2!impor
 .row:hover{background:rgba(201,169,106,.055)!important}
 ::selection{background:#c9a96a!important;color:#171104!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* v1.62.0 未來感 */
+body{background:radial-gradient(1px 1px at 38px 54px,rgba(255,255,255,.32),transparent 62%),radial-gradient(ellipse 90% 36% at 82% 0%,rgba(219,39,119,.30),transparent 68%),radial-gradient(ellipse 80% 44% at 4% 34%,rgba(8,145,178,.32),transparent 70%),linear-gradient(180deg,#010208,#071018 48%,#12071f)!important;background-size:620px 430px,auto,auto,auto!important;background-attachment:fixed!important}
+h1{font-size:30px!important;background:linear-gradient(94deg,#fff7d6,#ff7ad9 38%,#67e8f9 75%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;filter:drop-shadow(0 0 14px rgba(255,122,217,.45))}
+canvas{border:1px solid rgba(255,122,217,.55)!important;box-shadow:0 22px 54px rgba(0,0,0,.7),0 0 30px rgba(255,122,217,.26),0 0 44px rgba(56,189,248,.18)!important;border-radius:22px!important}
+#buy{background:linear-gradient(120deg,#be123c,#ff5c7a 55%,#ff7ad9)!important;box-shadow:0 0 22px rgba(255,92,122,.55);font-size:18px}
+#sell{background:linear-gradient(120deg,#047857,#2e9e68 55%,#34d399)!important;box-shadow:0 0 22px rgba(52,211,153,.5);font-size:18px}
+#start{background:linear-gradient(100deg,#f59e0b,#ffd27a 45%,#ff7ad9 80%,#67e8f9)!important;color:#1c1200!important;font-size:18px;box-shadow:0 10px 30px rgba(255,170,60,.35),0 0 26px rgba(255,122,217,.35)}
+.card{border-color:rgba(255,122,217,.42)!important;box-shadow:0 18px 46px rgba(0,0,0,.62),0 0 22px rgba(255,122,217,.13)!important}
 </style></head><body><div class="wrap">
 <div class="top"><a href="../">← 回台股星圖</a><a href="./">🎮 遊戲大廳</a></div>
-<h1>📈 台股賽車手</h1><div class="sub">買賣時機型：看走勢線低買高賣，車速隨損益變化</div>
+<h1>📈 台股賽車手</h1><div class="sub">未來全息交易艙・霓虹走勢低買高賣・賺錢懸浮超跑狂飆・30 秒</div>
 <div class="hud"><div><b id="time">30</b><span>秒</span></div><div><b id="score">0</b><span>損益（元）</span></div><div><b id="extra">0</b><span>交易次數</span></div></div>
 <canvas id="cv" width="420" height="560"></canvas><div id="msg">低買高賣賺差價，不再撿金幣躲車</div>
 <div class="ctlhint">操作按鈕：看走勢低買高賣（紅買進／綠賣出）</div><div class="btns"><button id="buy" style="background:#ff5c7a;color:#fff">🔴 買進</button><button id="sell" style="background:#2e9e68;color:#fff">🟢 賣出</button></div>
@@ -75,9 +84,9 @@ a{color:#d8c08a!important}.sub,.small,.label,.note,.snap-src{color:#98a5c2!impor
 <div class="card" id="end"><h2>🏁 結算：<span id="final"></span> 分</h2>
 <input id="nick" maxlength="12" placeholder="輸入暱稱上排行榜（只存這台裝置）">
 <button id="save" style="width:100%;padding:12px;border:0;border-radius:12px;background:#64e6a1;font-weight:800;cursor:pointer">存入排行榜</button></div>
+<div class="card"><h2>🏆 本機排行榜 TOP 10</h2><div id="board"></div>
 <div class="card"><h2>💰 暴富卡收集</h2><div id="richmsg" class="note">贏錢就拿卡：賺&gt;0元 C、≥1,000元 R、≥3,000元 SR、≥6,000元 SSR。集滿四級解鎖「暴富傳說」。</div><div class="richgrid" id="richgrid" style="margin-top:8px"></div></div>
 <div class="card"><h2>💸 破產卡收集</h2><div id="bankmsg" class="note">賠錢也拿卡：虧&gt;0元 C、虧≥1,000元 R、虧≥3,000元 SR、虧≥6,000元 SSR。集滿四級解鎖「破產傳說」。</div><div class="richgrid" id="bankgrid" style="margin-top:8px"></div></div>
-<div class="card"><h2>🏆 本機排行榜 TOP 10</h2><div id="board"></div>
 <p class="note">本機排行榜（只存這台裝置，暱稱空白不上傳）；全球公開排行榜需後端，尚未開放。</p></div>
 <p class="note">操作：本金 10 萬，看走勢線按買進／賣出賺差價（台股紅漲綠跌）；賺錢車子加速、虧損減速，時間到自動賣出結算。純遊戲，非投資建議。</p></div>
 <script src="cards101.js"></script><script>
@@ -108,37 +117,64 @@ let playing=false,t0=0,price=100,prices=[],base=100000,cash=100000,shares=0,avg=
 for(let i=0;i<90;i++){price=Math.max(20,price+(Math.random()-.48)*2.2);prices.push(price)}
 function equity(){return cash+shares*price}
 function pnl(){return Math.round(equity()-base)}
-function draw(){ctx.clearRect(0,0,420,560);ctx.fillStyle='#04160f';ctx.fillRect(0,0,420,560);
- const lo=Math.min(...prices)-3,hi=Math.max(...prices)+3;
- ctx.strokeStyle='#ffffff18';ctx.lineWidth=1;
+let fxParts=[],fxFloats=[],fxBanner=null,fxFlash=0,fxShake=0;
+function burstFx(px,py,color,n,sp){for(let i=0;i<n;i++){let a=Math.random()*7,s=(sp||3.6)*(.4+Math.random());fxParts.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s-1,life:1,color,r:1.5+Math.random()*3})}}
+function draw(){const now=performance.now();ctx.save();
+ if(fxShake>0){ctx.translate((Math.random()-.5)*fxShake,(Math.random()-.5)*fxShake);fxShake*=.86;if(fxShake<.4)fxShake=0}
+ let bg=ctx.createLinearGradient(0,0,0,560);bg.addColorStop(0,'#020617');bg.addColorStop(.6,'#071a2e');bg.addColorStop(1,'#160a2e');ctx.fillStyle=bg;ctx.fillRect(-12,-12,444,584);
+ let neb=ctx.createRadialGradient(350,70,10,350,70,250);neb.addColorStop(0,'rgba(219,39,119,.34)');neb.addColorStop(1,'transparent');ctx.fillStyle=neb;ctx.fillRect(0,0,420,560);
+ let neb2=ctx.createRadialGradient(50,430,10,50,430,240);neb2.addColorStop(0,'rgba(8,145,178,.34)');neb2.addColorStop(1,'transparent');ctx.fillStyle=neb2;ctx.fillRect(0,0,420,560);
+ for(let i=0;i<90;i++){ctx.fillStyle='rgba(255,255,255,'+(0.25+((i*37)%60)/100)+')';ctx.fillRect((i*67)%420,(i*113)%560,2,2)}
+ const lo=Math.min(...prices)-3,hi=Math.max(...prices)+3,up=prices[prices.length-1]>=prices[prices.length-2];
+ const lineCol=up?'#ff5c7a':'#34d399';
+ ctx.strokeStyle='rgba(103,232,249,.16)';ctx.lineWidth=1;
  for(let i=1;i<6;i++){ctx.beginPath();ctx.moveTo(0,i*72);ctx.lineTo(420,i*72);ctx.stroke()}
- ctx.beginPath();prices.forEach((p,i)=>{const x=i/(prices.length-1)*420,y=430-(p-lo)/(hi-lo)*390;
-  i?ctx.lineTo(x,y):ctx.moveTo(x,y)});
- ctx.strokeStyle=prices[prices.length-1]>=prices[prices.length-2]?'#ff5c7a':'#64e6a1';
- ctx.lineWidth=4;ctx.stroke();
- ctx.lineTo(420,450);ctx.lineTo(0,450);ctx.closePath();ctx.fillStyle='#64e6a122';ctx.fill();
- if(shares>0){const y=430-(avg-lo)/(hi-lo)*390;ctx.strokeStyle='#ffd27a';ctx.setLineDash([7,6]);
-  ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(420,y);ctx.stroke();ctx.setLineDash([]);
-  ctx.font='bold 14px sans-serif';ctx.fillStyle='#ffd27a';ctx.textAlign='left';
-  ctx.fillText(`買進均價 ${avg.toFixed(1)}`,10,y-8)}
- ctx.font='bold 30px sans-serif';ctx.fillStyle='#fff';ctx.textAlign='left';
- ctx.fillText(price.toFixed(1),16,42);
- ctx.font='15px sans-serif';ctx.fillStyle='#9eabce';
- ctx.fillText(shares>0?`持有 ${shares} 股`:'空手，找低點買進',16,66);
- // road + car speed by pnl
- ctx.fillStyle='#10231c';ctx.fillRect(0,462,420,98);
- ctx.strokeStyle='#64e6a1';ctx.setLineDash([24,18]);ctx.lineDashOffset=-performance.now()/8;
- ctx.beginPath();ctx.moveTo(0,512);ctx.lineTo(420,512);ctx.stroke();ctx.setLineDash([]);
- const target=60+Math.max(0,Math.min(300,(pnl()+3000)/6000*300));
- carX+=(target-carX)*.04;
- ctx.font='52px serif';ctx.textAlign='center';ctx.fillText('🏎️',carX,528);
- ctx.font='bold 14px sans-serif';ctx.fillStyle=pnl()>=0?'#ff8fa5':'#64e6a1';
- ctx.fillText(pnl()>=0?'賺錢加速中 🚀':'虧損減速中 🐢',210,486);
- if(!playing){ctx.fillStyle='rgba(3,10,8,.6)';ctx.fillRect(0,0,420,560);
-  ctx.font='64px serif';ctx.fillText('📈',210,240);
-  ctx.font='bold 28px sans-serif';ctx.fillStyle='#fff';ctx.fillText('買賣時機大賽',210,305);
-  ctx.font='16px sans-serif';ctx.fillStyle='#cfe0ff';
-  ctx.fillText('低買高賣賺差價，車速跟損益走',210,338)}}
+ for(let i=1;i<6;i++){ctx.beginPath();ctx.moveTo(i*70,0);ctx.lineTo(i*70,450);ctx.stroke()}
+ // neon area + line (triple glow pass)
+ const path=()=>{ctx.beginPath();prices.forEach((p,i)=>{const px=i/(prices.length-1)*420,py=430-(p-lo)/(hi-lo)*390;i?ctx.lineTo(px,py):ctx.moveTo(px,py)})};
+ path();ctx.lineTo(420,450);ctx.lineTo(0,450);ctx.closePath();
+ let ag=ctx.createLinearGradient(0,40,0,450);ag.addColorStop(0,up?'rgba(255,92,122,.42)':'rgba(52,211,153,.42)');ag.addColorStop(1,'transparent');ctx.fillStyle=ag;ctx.fill();
+ [[9,.20],[5,.45],[2.6,1]].forEach(w=>{path();ctx.strokeStyle=lineCol;ctx.globalAlpha=w[1];ctx.lineWidth=w[0];ctx.shadowColor=lineCol;ctx.shadowBlur=18;ctx.lineJoin='round';ctx.stroke()});
+ ctx.globalAlpha=1;ctx.shadowBlur=0;
+ const lastY=430-(price-lo)/(hi-lo)*390;
+ let pg=ctx.createRadialGradient(414,lastY,0,414,lastY,30);pg.addColorStop(0,'#fff');pg.addColorStop(.35,lineCol);pg.addColorStop(1,'transparent');ctx.fillStyle=pg;ctx.beginPath();ctx.arc(414,lastY,30,0,7);ctx.fill();
+ if(shares>0){const y=430-(avg-lo)/(hi-lo)*390;ctx.strokeStyle='#ffd27a';ctx.lineWidth=2;ctx.shadowColor='#ffd27a';ctx.shadowBlur=10;ctx.setLineDash([8,6]);ctx.lineDashOffset=-now/30;
+  ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(420,y);ctx.stroke();ctx.setLineDash([]);ctx.shadowBlur=0;
+  ctx.font='bold 14px sans-serif';ctx.fillStyle='#ffd27a';ctx.textAlign='left';ctx.fillText('買進均價 '+avg.toFixed(1),10,y-8)}
+ ctx.font='bold 38px sans-serif';ctx.fillStyle='#fff';ctx.textAlign='left';ctx.shadowColor=lineCol;ctx.shadowBlur=16;ctx.fillText(price.toFixed(1),16,46);ctx.shadowBlur=0;
+ ctx.font='bold 16px sans-serif';ctx.fillStyle=up?'#ff8fa5':'#6ee7b7';ctx.fillText((up?'▲ 上漲中':'▼ 下跌中')+'　'+(shares>0?('持有 '+shares+' 股'):'空手，找低點買進'),16,72);
+ const curPnl=pnl();
+ ctx.font='bold 19px sans-serif';ctx.textAlign='right';ctx.fillStyle=curPnl>=0?'#ffd27a':'#6ee7b7';ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=12;
+ ctx.fillText((curPnl>=0?'+':'')+curPnl.toLocaleString()+' 元',404,46);ctx.shadowBlur=0;
+ // holographic road + hover supercar
+ ctx.fillStyle='rgba(4,18,32,.92)';ctx.fillRect(0,462,420,98);
+ ctx.strokeStyle='rgba(103,232,249,.5)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,462);ctx.lineTo(420,462);ctx.stroke();
+ const speedK=Math.max(0,Math.min(1,(curPnl+3000)/6000));
+ ctx.strokeStyle='#67e8f9';ctx.lineWidth=3;ctx.shadowColor='#22d3ee';ctx.shadowBlur=12;ctx.setLineDash([30,22]);ctx.lineDashOffset=-now/(playing?(16-speedK*11):40);
+ ctx.beginPath();ctx.moveTo(0,532);ctx.lineTo(420,532);ctx.stroke();ctx.setLineDash([]);ctx.shadowBlur=0;
+ if(playing&&curPnl>0&&Math.random()<.35)fxParts.push({x:carX-40,y:508,vx:-3-Math.random()*4,vy:(Math.random()-.5)*1.6,life:1,color:'#ffd27a',r:2+Math.random()*2.6});
+ const target=60+speedK*300;carX+=(target-carX)*.05;
+ ctx.save();ctx.translate(carX,506);
+ let fl=20+speedK*46+Math.sin(now/42)*6,fg=ctx.createLinearGradient(-34,0,-34-fl-26,0);fg.addColorStop(0,'#fff');fg.addColorStop(.3,curPnl>=0?'#ff7ad9':'#38bdf8');fg.addColorStop(1,'transparent');ctx.fillStyle=fg;
+ ctx.beginPath();ctx.moveTo(-32,-6);ctx.lineTo(-34-fl-26,2);ctx.lineTo(-32,12);ctx.closePath();ctx.fill();
+ ctx.shadowColor=curPnl>=0?'#ff7ad9':'#38bdf8';ctx.shadowBlur=24;
+ let cg=ctx.createLinearGradient(-42,0,46,0);cg.addColorStop(0,'#111827');cg.addColorStop(.5,curPnl>=0?'#db2777':'#0369a1');cg.addColorStop(.78,'#f8fafc');cg.addColorStop(1,'#0f172a');ctx.fillStyle=cg;
+ ctx.beginPath();ctx.moveTo(-42,12);ctx.quadraticCurveTo(-38,-6,-14,-10);ctx.quadraticCurveTo(2,-26,22,-14);ctx.quadraticCurveTo(42,-8,46,8);ctx.quadraticCurveTo(46,16,34,17);ctx.lineTo(-30,17);ctx.quadraticCurveTo(-42,17,-42,12);ctx.fill();
+ ctx.shadowBlur=0;ctx.fillStyle='rgba(8,20,48,.94)';ctx.beginPath();ctx.ellipse(6,-13,17,9,-.12,0,7);ctx.fill();ctx.strokeStyle='#a5f3fc';ctx.lineWidth=1.6;ctx.stroke();
+ ctx.fillStyle='#fef08a';ctx.shadowColor='#ffd27a';ctx.shadowBlur=14;ctx.beginPath();ctx.arc(42,6,4,0,7);ctx.fill();ctx.restore();
+ ctx.font='bold 15px sans-serif';ctx.textAlign='center';ctx.fillStyle=curPnl>=0?'#ff8fa5':'#6ee7b7';
+ ctx.fillText(playing?(curPnl>=1000?'🚀 狂飆中！獲利加速':curPnl>=0?'賺錢加速中':'虧損減速中，快停損或等反彈'):'全息交易艙待命',210,486);
+ fxParts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.life-=.022;ctx.save();ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.color;ctx.shadowColor=p.color;ctx.shadowBlur=12;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();ctx.restore()});
+ fxParts=fxParts.filter(p=>p.life>0);
+ fxFloats.forEach(f=>{f.y-=.8;f.life-=.014;ctx.save();ctx.globalAlpha=Math.max(0,f.life);ctx.font='bold 24px sans-serif';ctx.textAlign='center';ctx.fillStyle=f.color;ctx.shadowColor=f.color;ctx.shadowBlur=16;ctx.fillText(f.txt,f.x,f.y);ctx.restore()});
+ fxFloats=fxFloats.filter(f=>f.life>0);
+ if(fxBanner){fxBanner.life-=.012;ctx.save();ctx.globalAlpha=Math.min(1,fxBanner.life*1.7);ctx.fillStyle='rgba(2,6,23,.55)';ctx.fillRect(0,206,420,88);ctx.strokeStyle=fxBanner.color;ctx.lineWidth=2;ctx.strokeRect(8,212,404,76);
+  ctx.font='bold 30px sans-serif';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.shadowColor=fxBanner.color;ctx.shadowBlur=24;ctx.fillText(fxBanner.txt,210,262);ctx.restore();if(fxBanner.life<=0)fxBanner=null}
+ if(fxFlash>0){ctx.fillStyle='rgba(255,255,255,'+(fxFlash*.4)+')';ctx.fillRect(0,0,420,560);fxFlash*=.84}
+ if(!playing){ctx.fillStyle='rgba(2,6,23,.38)';ctx.fillRect(0,150,420,128);ctx.font='bold 30px sans-serif';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.shadowColor='#ff7ad9';ctx.shadowBlur=20;
+  ctx.fillText('📈 全息交易艙',210,204);ctx.font='16px sans-serif';ctx.fillStyle='#cfe0ff';ctx.fillText('低買高賣賺差價，車速跟損益走',210,238);ctx.shadowBlur=0}
+ ctx.restore()}
+
 function tick(now){if(!playing)return;const el=(now-t0)/1000,left=Math.max(0,30-el);
  $('time').textContent=Math.ceil(left);
  if(now-lastTick>160){lastTick=now;
@@ -153,16 +189,16 @@ function tick(now){if(!playing)return;const el=(now-t0)/1000,left=Math.max(0,30-
 $('buy').onclick=()=>{if(!playing)return;const n=Math.floor(cash/price);
  if(n<=0){$('msg').textContent='現金不夠了，先賣出';return}
  avg=(avg*shares+price*n)/(shares+n);shares+=n;cash-=n*price;trades++;
- $('msg').textContent=`買進 ${n} 股 @ ${price.toFixed(1)}，等漲再賣！`};
+ $('msg').textContent=`買進 ${n} 股 @ ${price.toFixed(1)}，等漲再賣！`;burstFx(414,430-(price-Math.min(...prices)+3)/(Math.max(...prices)-Math.min(...prices)+6)*390,'#ff5c7a',46,4.6);fxBanner={txt:'🔴 買進 '+n+' 股',color:'#ff5c7a',life:1};fxFlash=.5};
 $('sell').onclick=()=>{if(!playing)return;
  if(shares<=0){$('msg').textContent='你還沒買，先找低點買進';return}
  const gain=Math.round((price-avg)*shares);cash+=shares*price;
  $('msg').textContent=gain>=0?`賣出賺 ${gain.toLocaleString()} 元 🎉`:`賣出虧 ${(-gain).toLocaleString()} 元`;
- shares=0;avg=0;trades++};
+ shares=0;avg=0;trades++;burstFx(carX,500,gain>=0?'#ffd27a':'#34d399',gain>=0?70:36,5);fxBanner={txt:gain>=0?('🟢 賣出獲利 +'+gain.toLocaleString()):('🟢 賣出虧損 '+gain.toLocaleString()),color:gain>=0?'#ffd27a':'#34d399',life:1.1};fxFlash=.55;if(gain>=1000)fxShake=8};
 $('start').onclick=()=>{playing=true;t0=performance.now();base=100000+JSON.parse(localStorage.getItem('zodiacCards')||'[]').length*1000;cash=base;shares=0;avg=0;trades=0;trend=0;lastTick=0;carX=60;
  $('end').style.display='none';$('start').textContent='🏁 比賽中…';
- $('msg').textContent=`本金 ${base.toLocaleString()} 元（含星座卡連動加成），低買高賣！`;requestAnimationFrame(tick)};
-draw();
+ $('msg').textContent=`本金 ${base.toLocaleString()} 元（含星座卡連動加成），低買高賣！`;fxBanner={txt:'🏁 交易開始！低買高賣',color:'#ff7ad9',life:1};requestAnimationFrame(tick)};
+(function idle(){if(!playing)draw();requestAnimationFrame(idle)})();
 
 </script>
 
