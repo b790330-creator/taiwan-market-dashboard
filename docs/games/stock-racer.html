@@ -47,15 +47,15 @@ function renderBank(){const r=bank(),defs=[['C','小虧卡','🕳️'],['R','破
 function awardRich(s){if(s===0)return;const a=Math.abs(s),tier=a>=6000?'SSR':a>=3000?'SR':a>=1000?'R':'C';
  if(s>0){const r=rich();r[tier]=(r[tier]||0)+1;localStorage.setItem(RKEY,JSON.stringify(r));renderRich();
   $('richmsg').innerHTML=`🎉 獲利 ${s.toLocaleString()} 元，拿到 <b>${tier} 暴富卡</b>！`+(['C','R','SR','SSR'].every(t=>r[t])?' 已集滿四級，解鎖「暴富傳說」🏆':'');}
- else{const r=bank();r[tier]=(r[tier]||0)+1;localStorage.setItem(BKEY,JSON.stringify(r));renderBank();
-  $('bankmsg').innerHTML=`💸 虧損 ${a.toLocaleString()} 元，拿到 <b>${tier} 破產卡</b>，下局翻身！`+(['C','R','SR','SSR'].every(t=>r[t])?' 已集滿四級，解鎖「破產傳說」☠️':'');}}
+ else{let bt=tier;try{if(JSON.parse(localStorage.getItem('beidouAch')||'[]').includes('星雲')&&tier!=='C')bt=tiers=>tiers,bt=['C','R','SR','SSR'][['C','R','SR','SSR'].indexOf(tier)-1]}catch(e){}const r=bank();r[bt]=(r[tier]||0)+1;localStorage.setItem(BKEY,JSON.stringify(r));renderBank();
+  $('bankmsg').innerHTML=`💸 虧損 ${a.toLocaleString()} 元，拿到 <b>${bt} 破產卡</b>${bt!==tier?'（星雲護體降一級）':''}，下局翻身！`+(['C','R','SR','SSR'].every(t=>r[t])?' 已集滿四級，解鎖「破產傳說」☠️':'');}}
 function finish(s){$('final').textContent=s;$('end').dataset.score=s;$('end').style.display='block';awardRich(s)}
 renderBoard();renderRich();renderBank();
 
-let playing=false,t0=0,price=100,prices=[],cash=100000,shares=0,avg=0,trades=0,trend=0,lastTick=0,carX=60;
+let playing=false,t0=0,price=100,prices=[],base=100000,cash=100000,shares=0,avg=0,trades=0,trend=0,lastTick=0,carX=60;
 for(let i=0;i<90;i++){price=Math.max(20,price+(Math.random()-.48)*2.2);prices.push(price)}
 function equity(){return cash+shares*price}
-function pnl(){return Math.round(equity()-100000)}
+function pnl(){return Math.round(equity()-base)}
 function draw(){ctx.clearRect(0,0,420,560);ctx.fillStyle='#04160f';ctx.fillRect(0,0,420,560);
  const lo=Math.min(...prices)-3,hi=Math.max(...prices)+3;
  ctx.strokeStyle='#ffffff18';ctx.lineWidth=1;
@@ -107,9 +107,9 @@ $('sell').onclick=()=>{if(!playing)return;
  const gain=Math.round((price-avg)*shares);cash+=shares*price;
  $('msg').textContent=gain>=0?`賣出賺 ${gain.toLocaleString()} 元 🎉`:`賣出虧 ${(-gain).toLocaleString()} 元`;
  shares=0;avg=0;trades++};
-$('start').onclick=()=>{playing=true;t0=performance.now();cash=100000;shares=0;avg=0;trades=0;trend=0;lastTick=0;carX=60;
+$('start').onclick=()=>{playing=true;t0=performance.now();base=100000+JSON.parse(localStorage.getItem('zodiacCards')||'[]').length*1000;cash=base;shares=0;avg=0;trades=0;trend=0;lastTick=0;carX=60;
  $('end').style.display='none';$('start').textContent='🏁 比賽中…';
- $('msg').textContent='本金 10 萬，低買高賣！';requestAnimationFrame(tick)};
+ $('msg').textContent=`本金 ${base.toLocaleString()} 元（含星座卡連動加成），低買高賣！`;requestAnimationFrame(tick)};
 draw();
 
 </script></body></html>

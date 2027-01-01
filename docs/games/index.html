@@ -1,1 +1,57 @@
-<!DOCTYPE html><html lang=zh-Hant><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>星圖遊戲大廳</title><style>*{box-sizing:border-box}body{margin:0;background:#050816;color:#edf2ff;font-family:system-ui,'Noto Sans TC',sans-serif}.wrap{max-width:480px;margin:auto;padding:8px 12px}a{color:#a9c2ff;text-decoration:none}.top{display:flex;justify-content:space-between}h1{font-size:22px;margin:6px 0}.sub,.note{color:#9eabce;font-size:13px;line-height:1.6}.hud{display:flex;gap:8px}.hud div{flex:1;text-align:center;background:#111a34;border-radius:12px;padding:8px}.hud b{display:block;font-size:19px}canvas{width:100%;aspect-ratio:420/460;display:block;border-radius:18px;background:#0a1030;touch-action:none}button{padding:14px;border:0;border-radius:14px;font-weight:800;cursor:pointer}.btns{display:flex;gap:10px;margin-top:10px}.btns button{flex:1}#start{width:100%;margin-top:10px;background:linear-gradient(90deg,#ffd27a,#ff9d6c)}.card{margin-top:8px;background:#0d1429;border-radius:16px;padding:13px}.row{display:flex;justify-content:space-between;padding:3px;border-bottom:1px solid #ffffff12}input{width:100%;padding:11px;border-radius:10px;background:transparent;color:#fff;border:1px solid #555}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid button{background:#16204a;color:#fff}.grid button.sel{outline:3px solid #ffd27a}.choice{display:block;width:100%;margin:8px 0;background:#1b2a5e;color:#fff;text-align:left}.grid a{background:#16204a;color:#fff;padding:22px;border-radius:16px;text-align:center;font-size:18px;font-weight:800}</style></head><body><div class=wrap><a href=../>← 回台股星圖</a><h1>🎮 星圖遊戲</h1><p class=sub>三種玩法不同，每款30秒，排行榜在各遊戲畫面下方（本機）</p><div class=grid style='grid-template-columns:1fr'><a href=zodiac-racer.html>✨ 星曜賽車<br><small>12星座技能・闖關抽卡</small></a><a href=beidou.html>🌌 北斗連星<br><small>連線解謎</small></a><a href=stock-racer.html>📈 台股賽車手<br><small>買賣時機</small></a></div></div></body></html>
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星圖遊戲大廳｜卡片成就展示區</title><style>
+*{box-sizing:border-box}body{margin:0;color:#edf2ff;font-family:system-ui,'Noto Sans TC',sans-serif;background:radial-gradient(ellipse at 20% -10%,#3b2a7a88,transparent 55%),radial-gradient(ellipse at 90% 10%,#0e4a7a77,transparent 50%),radial-gradient(ellipse at 50% 110%,#6a1b5e66,transparent 55%),linear-gradient(#02040f,#050816 45%,#0a1030);min-height:100vh;overflow-x:hidden}
+.stars,.stars2{position:fixed;inset:0;pointer-events:none;background-repeat:repeat}
+.stars{background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 130px 90px,#cfe0ff,transparent),radial-gradient(2px 2px at 240px 50px,#ffe9b8,transparent),radial-gradient(1px 1px at 330px 140px,#fff,transparent),radial-gradient(1.5px 1.5px at 70px 190px,#ffd7f2,transparent);background-size:380px 260px;animation:tw 3s ease-in-out infinite alternate}
+.stars2{background-image:radial-gradient(1px 1px at 60px 120px,#fff,transparent),radial-gradient(2px 2px at 200px 200px,#a9c2ff,transparent),radial-gradient(1px 1px at 310px 30px,#fff,transparent);background-size:340px 300px;animation:tw 4.5s ease-in-out infinite alternate-reverse}
+@keyframes tw{from{opacity:.45}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.stars,.stars2{animation:none}}
+.wrap{position:relative;max-width:480px;margin:auto;padding:10px 12px 28px}a{color:#a9c2ff;text-decoration:none}
+h1{font-size:24px;margin:6px 0;background:linear-gradient(90deg,#ffe9b8,#a9c2ff,#ffd7f2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub,.note{color:#b9c6e8;font-size:13px;line-height:1.6}
+.grid{display:grid;gap:10px}.grid a{background:linear-gradient(150deg,#16204acc,#24165ccc);border:1px solid #ffffff2a;color:#fff;padding:20px;border-radius:18px;text-align:center;font-size:19px;font-weight:800;box-shadow:0 8px 28px #0008,inset 0 1px 0 #ffffff33}
+.card{margin-top:14px;background:linear-gradient(160deg,#0d1429d9,#1b1040d9);border:1px solid #c9a7ff44;border-radius:20px;padding:15px;box-shadow:0 10px 34px #000a,inset 0 0 30px #6a4aff22;backdrop-filter:blur(6px)}
+.card h2{margin:0 0 4px;font-size:18px}.sec{margin-top:12px;font-weight:800;color:#ffe9b8}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}.chip{padding:7px 10px;border-radius:999px;background:#1b2a5e;border:1px solid #ffffff2a;font-size:13px}.chip.lock{opacity:.42;filter:grayscale(1)}.chip.ssr{background:linear-gradient(120deg,#5a3d00,#8a6200);border-color:#ffd27a;box-shadow:0 0 14px #ffd27a66}
+.ach{display:flex;justify-content:space-between;gap:8px;padding:8px 2px;border-bottom:1px solid #ffffff14;font-size:14px}.ach.lock{opacity:.5}
+.bonus{padding:8px 10px;border-radius:12px;background:#10231ccc;border:1px solid #64e6a144;margin-top:7px;font-size:14px}.bonus.off{opacity:.5;background:#111a34}
+</style></head><body><div class="stars"></div><div class="stars2"></div><div class="wrap">
+<a href="../">← 回台股星圖</a><h1>🌌 星圖遊戲大廳</h1><p class="sub">三種玩法不同，每款30秒，排行榜在各遊戲畫面下方（本機）</p>
+<div class="grid"><a href="zodiac-racer.html">✨ 星曜賽車<br><small>12星座技能・闖關抽卡</small></a><a href="beidou.html">🌌 北斗連星<br><small>連線解謎・星空收集</small></a><a href="stock-racer.html">📈 台股賽車手<br><small>買賣時機・暴富／破產卡</small></a></div>
+<div class="card"><h2>🏆 卡片成就展示區</h2><p class="note">三遊戲收集都在這裡展示（只存這台裝置）。</p><div id="show"></div></div>
+<div class="card"><h2>🔗 跨遊戲連動加成</h2><div id="bonus"></div></div>
+<div class="card"><h2>🎖️ 成就</h2><div id="ach"></div><p class="note">🔒？？？ 是隱藏成就，解鎖才揭曉。</p></div>
+</div><script>
+const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch(e){return d}};
+const zod=J('zodiacCards',[]),stock=J('stockCards',[]),bei=J('beidouAch',[]),rich=J('game-stock-racer-rich',{}),bank=J('game-stock-racer-bankrupt',{});
+const tiers=['C','R','SR','SSR'];
+const chips=(arr,all)=>all.map(a=>`<span class="chip ${arr.includes(a)?(a.includes('SSR')?'ssr':''):'lock'}">${arr.includes(a)?'✨':'🔒'} ${a}</span>`).join('');
+const tierChips=o=>tiers.map(t=>`<span class="chip ${o[t]?(t=='SSR'?'ssr':''):'lock'}">${o[t]?'✨':'🔒'} ${t} ×${o[t]||0}</span>`).join('');
+document.getElementById('show').innerHTML=
+`<div class="sec">✨ 星曜賽車・星座卡 ${zod.length}/12</div><div class="chips">${chips(zod,['牡羊','金牛','雙子','巨蟹','獅子','處女','天秤','天蠍','射手','摩羯','水瓶','雙魚'])}</div>`+
+`<div class="sec">🃏 股市卡</div><div class="chips">${stock.length?stock.map(s=>`<span class="chip ${s.includes('SSR')?'ssr':''}">✨ ${s}</span>`).join(''):'<span class="chip lock">🔒 尚未取得（星曜全過3關抽卡）</span>'}</div>`+
+`<div class="sec">🌌 北斗連星・星空成就 ${bei.length}/6</div><div class="chips">${chips(bei,['星空卡','銀河卡','星雲','極光','流星雨','外太空美景'])}</div>`+
+`<div class="sec">💰 台股賽車手・暴富卡</div><div class="chips">${tierChips(rich)}</div>`+
+`<div class="sec">💸 破產卡</div><div class="chips">${tierChips(bank)}</div>`;
+const bonuses=[
+['銀河之力',bei.includes('銀河卡'),'星曜賽車技能冷卻 -20%'],
+['星座本金',zod.length>0,`台股賽車手開局本金 +${zod.length*1000} 元（每張星座卡 +1,000）`],
+['暴富光環',tiers.some(t=>rich[t]),'北斗連星連對一顆 +20 分'],
+['星雲護體',bei.includes('星雲'),'台股賽車手虧損結算時破產卡等級降一級保護（不降收集）'],
+['SSR 金卡加持',stock.some(s=>s.includes('SSR')),'星曜賽車開局 +200 分']];
+document.getElementById('bonus').innerHTML=bonuses.map(b=>`<div class="bonus ${b[1]?'':'off'}">${b[1]?'✅':'🔒'} <b>${b[0]}</b>：${b[2]}</div>`).join('');
+const anyCard=zod.length||stock.length||bei.length||tiers.some(t=>rich[t]||bank[t]);
+const achs=[
+['初星','拿到任一張卡',!!anyCard,false],
+['三界收藏家','三款遊戲都有收集',zod.length>0&&bei.length>0&&(tiers.some(t=>rich[t]||bank[t])),false],
+['星座大師','集滿12張星座卡',zod.length>=12,false],
+['銀河全覽','集滿6個星空成就',bei.length>=6,false],
+['暴富傳說','集滿C/R/SR/SSR暴富卡',tiers.every(t=>rich[t]),false],
+['破產傳說','集滿C/R/SR/SSR破產卡',tiers.every(t=>bank[t]),false],
+['陰陽兩界','同時擁有SSR暴富卡與SSR破產卡',!!(rich.SSR&&bank.SSR),true],
+['星股同輝','擁有SSR股市卡與銀河卡',stock.some(s=>s.includes('SSR'))&&bei.includes('銀河卡'),true],
+['命運輪盤','星座12＋星空6＋暴富四級全集滿',zod.length>=12&&bei.length>=6&&tiers.every(t=>rich[t]),true]];
+document.getElementById('ach').innerHTML=achs.map(a=>a[2]
+?`<div class="ach"><span>🏅 <b>${a[0]}</b>｜${a[1]}</span><span>✅</span></div>`
+:(a[3]?`<div class="ach lock"><span>🔒 ？？？</span><span>隱藏成就</span></div>`
+:`<div class="ach lock"><span>🔒 <b>${a[0]}</b>｜${a[1]}</span><span>未解鎖</span></div>`)).join('');
+</script></body></html>
