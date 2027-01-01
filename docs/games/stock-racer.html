@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>台股賽車手｜台股星圖遊戲 v1.47.0</title><style>
+<title>台股賽車手｜台股星圖遊戲 v1.48.0</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#050816;color:#edf2ff;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;background-image:radial-gradient(circle at 15% 8%,#27377d66,transparent 30%),radial-gradient(circle at 85% 20%,#633a9a55,transparent 32%)}
 .wrap{max-width:480px;margin:auto;padding:8px 12px}.top{display:flex;justify-content:space-between}a{color:#a9c2ff;text-decoration:none;font-size:14px}
 h1{font-size:22px;margin:4px 0 0}.sub{color:#9eabce;font-size:13px;margin-bottom:4px}
@@ -35,7 +35,7 @@ a{color:#ffd98a}
 ::selection{background:#ffd27a;color:#2a1c00}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* v1.47.0 深邃星星銀河：暗色底、低亮度微星、香檳金細邊 */
+/* v1.48.0 深邃星星銀河：暗色底、低亮度微星、香檳金細邊 */
 html{background:#010208!important}
 body{color:#e8ecf7!important;background:
  radial-gradient(1px 1px at 38px 54px,rgba(255,255,255,.30),transparent 62%),
@@ -165,56 +165,5 @@ $('start').onclick=()=>{playing=true;t0=performance.now();base=100000+JSON.parse
 draw();
 
 </script>
-<style>
-/* v1.47.0 幼小星座怪獸趴卡框 */
-.zmon{position:absolute;top:-30px;right:-10px;width:68px;height:68px;z-index:6;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55));animation:zmonwig 2.6s ease-in-out infinite;transform-origin:50% 85%}
-.zmon.sm{width:36px;height:36px;top:-16px;right:-6px}
-@keyframes zmonwig{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(4deg) translateY(-3px)}}
-@media(prefers-reduced-motion:reduce){.zmon{animation:none}}
-.face{overflow:visible}
-</style>
-<script>
-/* v1.47.0 12隻幼小星座怪獸：趴在股市卡片邊框上 */
-(function(){
-const M=[
-['牡羊','♈','#ff8fab','#ffd6e0','horn'],['金牛','♉','#8ac926','#e9f5c8','horn'],
-['雙子','♊','#ffd60a','#fff3b0','ears'],['巨蟹','♋','#ff9770','#ffe5d9','claw'],
-['獅子','♌','#ff9e00','#ffe8c2','mane'],['處女','♍','#b8f2c9','#eafff1','flower'],
-['天秤','♎','#a2d2ff','#e3f2ff','ears'],['天蠍','♏','#c77dff','#f0ddff','tail'],
-['射手','♐','#ff6d8d','#ffdce4','horn'],['摩羯','♑','#90e0c0','#dffbf0','horn'],
-['水瓶','♒','#4cc9f0','#d8f4ff','drop'],['雙魚','♓','#f9a8d4','#ffe4f1','fin']];
-function feat(k,c,a){
- if(k=='horn')return `<path d="M18 22q-8-12 3-15q-2 8 4 11zM62 22q8-12-3-15q2 8-4 11z" fill="${a}" stroke="#0003"/>`;
- if(k=='ears')return `<circle cx="17" cy="16" r="8" fill="${c}"/><circle cx="63" cy="16" r="8" fill="${c}"/><circle cx="17" cy="16" r="3.5" fill="${a}"/><circle cx="63" cy="16" r="3.5" fill="${a}"/>`;
- if(k=='claw')return `<circle cx="9" cy="40" r="9" fill="${c}"/><circle cx="71" cy="40" r="9" fill="${c}"/><path d="M9 31v9M71 31v9" stroke="#0004" stroke-width="3"/>`;
- if(k=='mane')return `<circle cx="40" cy="40" r="31" fill="#e07b00"/><circle cx="40" cy="40" r="31" fill="none" stroke="#ffb703" stroke-width="5" stroke-dasharray="6 7"/>`;
- if(k=='flower')return `<g fill="#fff"><circle cx="58" cy="10" r="5"/><circle cx="66" cy="15" r="5"/><circle cx="62" cy="22" r="5"/><circle cx="54" cy="19" r="5"/></g><circle cx="60" cy="16" r="4" fill="#ffd60a"/>`;
- if(k=='tail')return `<path d="M66 58q16-4 10-20q10 2 6 12" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round"/><circle cx="82" cy="48" r="4" fill="${a}"/>`;
- if(k=='drop')return `<path d="M40 2q9 12 0 18q-9-6 0-18" fill="#90e0ff" stroke="#fff8"/>`;
- if(k=='fin')return `<path d="M12 34q-12 6 0 14zM68 34q12 6 0 14z" fill="${a}"/>`;
- return '';}
-function svg(i){const[n,s,c,a,k]=M[i%12];
- return `<svg viewBox="0 0 80 80" role="img" aria-label="${n}座幼小怪獸">${feat(k,c,a)}<ellipse cx="40" cy="44" rx="25" ry="24" fill="${c}"/><ellipse cx="40" cy="55" rx="14" ry="11" fill="${a}"/><circle cx="31" cy="40" r="4.6" fill="#1b1b2f"/><circle cx="49" cy="40" r="4.6" fill="#1b1b2f"/><circle cx="32.6" cy="38.4" r="1.5" fill="#fff"/><circle cx="50.6" cy="38.4" r="1.5" fill="#fff"/><ellipse cx="23" cy="48" rx="4.5" ry="2.8" fill="#ff8fab" opacity=".75"/><ellipse cx="57" cy="48" rx="4.5" ry="2.8" fill="#ff8fab" opacity=".75"/><path d="M35 49q5 5 10 0" fill="none" stroke="#1b1b2f" stroke-width="2.4" stroke-linecap="round"/><text x="40" y="60" text-anchor="middle" font-size="13" font-weight="900" fill="#5b4a8a">${s}</text><ellipse cx="22" cy="68" rx="7" ry="4.5" fill="${c}"/><ellipse cx="58" cy="68" rx="7" ry="4.5" fill="${c}"/><path d="M19 66v4M25 66v4M55 66v4M61 66v4" stroke="#0004" stroke-width="1.8"/></svg>`;}
-function attach(el,i,sm){if(!el||el.querySelector(':scope>.zmon'))return;
- if(getComputedStyle(el).position=='static')el.style.position='relative';
- const d=document.createElement('span');d.className='zmon'+(sm?' sm':'');
- d.title=M[i%12][0]+'座幼小怪獸';d.innerHTML=svg(i);el.appendChild(d);}
-function hash(t){let h=0;for(const ch of t)h=(h*31+ch.codePointAt(0))%9973;return h;}
-function run(){
- /* 大廳放大卡片：正背面邊框各趴一隻，依卡名固定星座 */
- document.querySelectorAll('.face').forEach((f,j)=>{
-  const t=(document.getElementById('mTitle')||{}).textContent||'卡片';
-  if(f.dataset.zmonFor===t&&f.querySelector(':scope>.zmon'))return;
-  f.dataset.zmonFor=t;
-  const old=f.querySelector(':scope>.zmon');if(old)old.remove();
-  attach(f,hash(t)+j*5,false);});
- /* 圖鑑與展示區小卡：12隻輪流趴 */
- document.querySelectorAll('#dex .chip,#show .chip').forEach((el,i)=>attach(el,i,true));
- /* 台股賽車手暴富/破產卡 */
- document.querySelectorAll('.richgrid>div').forEach((el,i)=>attach(el,i+2,true));
-}
-run();
-new MutationObserver(()=>run()).observe(document.body,{childList:true,subtree:true,characterData:true});
-})();
-</script>
+<script src="monsters3d.js?v=1480"></script>
 </body></html>
