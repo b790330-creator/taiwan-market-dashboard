@@ -84,7 +84,7 @@ document.getElementById('ach').innerHTML=achs.map(a=>a[2]
 :`<div class="ach lock"><span>🔒 <b>${a[0]}</b>｜${a[1]}</span><span>未解鎖</span></div>`)).join('');
 
 
-const ZG={'牡羊':'m','雙子':'m','獅子':'m','天秤':'m','射手':'m','水瓶':'m','金牛':'f','巨蟹':'f','處女':'f','天蠍':'f','摩羯':'f','雙魚':'f'};
+const ZG={'牡羊':'f','雙子':'m','獅子':'m','天秤':'m','射手':'m','水瓶':'m','金牛':'m','巨蟹':'f','處女':'f','天蠍':'f','摩羯':'f','雙魚':'f'};
 const CARS=['星曜超跑','銀河敞篷','流星跑車','月光轎跑','太陽金車','星雲賽車'];
 function artSVG(title){
  let seed=0;for(const ch of title)seed=(seed*31+ch.codePointAt(0))%9973;
@@ -113,7 +113,7 @@ function artSVG(title){
  ${female?'<circle cx="98" cy="176" r="5" fill="#fde68a"/><circle cx="202" cy="176" r="5" fill="#fde68a"/><path d="M126 238 Q150 258 174 238" stroke="#fde68a" stroke-width="4" fill="none"/><circle cx="150" cy="252" r="6" fill="#fde68a"/>':'<rect x="104" y="300" width="26" height="8" rx="4" fill="#fde68a"/>'}
  <g><path d="M28 338 Q58 306 112 300 Q150 282 196 300 Q252 306 274 338 L266 356 L36 356Z" fill="${car}"/><path d="M92 304 Q122 286 168 288 Q196 292 214 306Z" fill="#bae6fd" opacity=".9"/><circle cx="78" cy="356" r="17" fill="#111827"/><circle cx="78" cy="356" r="8" fill="#e5e7eb"/><circle cx="226" cy="356" r="17" fill="#111827"/><circle cx="226" cy="356" r="8" fill="#e5e7eb"/><ellipse cx="42" cy="336" rx="12" ry="5" fill="#fef08a"/><ellipse cx="262" cy="336" rx="12" ry="5" fill="#fef08a"/></g>
  <rect x="8" y="8" width="284" height="364" rx="18" fill="none" stroke="url(#gold)" stroke-width="4"/>
- <text x="150" y="34" text-anchor="middle" fill="#fde68a" font-size="17" font-weight="800">${female?'華麗女神':'華麗男神'}・${CARS[seed%6]}</text>
+ <text x="150" y="34" text-anchor="middle" fill="#fde68a" font-size="17" font-weight="800">${female?'絕美女神':'帥氣男神'}・${CARS[seed%6]}</text>
  </svg>`;
 }
 
