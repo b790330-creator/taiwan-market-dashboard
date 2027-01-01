@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星圖遊戲大廳｜卡片成就展示區 v1.50.0</title><style>
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星圖遊戲大廳｜卡片成就展示區 v1.51.0</title><style>
 *{box-sizing:border-box}body{margin:0;color:#edf2ff;font-family:system-ui,'Noto Sans TC',sans-serif;background:radial-gradient(ellipse at 20% -10%,#3b2a7a88,transparent 55%),radial-gradient(ellipse at 90% 10%,#0e4a7a77,transparent 50%),radial-gradient(ellipse at 50% 110%,#6a1b5e66,transparent 55%),linear-gradient(#02040f,#050816 45%,#0a1030);min-height:100vh;overflow-x:hidden}
 .stars,.stars2{position:fixed;inset:0;pointer-events:none;background-repeat:repeat}
 .stars{background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 130px 90px,#cfe0ff,transparent),radial-gradient(2px 2px at 240px 50px,#ffe9b8,transparent),radial-gradient(1px 1px at 330px 140px,#fff,transparent),radial-gradient(1.5px 1.5px at 70px 190px,#ffd7f2,transparent);background-size:380px 260px;animation:tw 3s ease-in-out infinite alternate}
@@ -105,13 +105,37 @@ a{color:#d8c08a!important}.sub,.small,.label,.note,.snap-src{color:#98a5c2!impor
 .chips{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important}
 .chip{width:100%;padding:10px 12px!important;border-radius:14px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:380px){.face h3{font-size:29px!important}.chips{grid-template-columns:1fr 1fr}}
+
+/* v1.51.0 正面圖比例不變形＋華麗邊框＋背面卡片說明 */
+.flip{width:min(94vw,430px)!important;height:min(92dvh,640px)!important}
+.face{border:3px solid #e8cf8f!important;outline:1px solid rgba(255,240,200,.75);outline-offset:-9px;box-shadow:0 30px 80px #000,0 0 46px rgba(255,210,122,.38),inset 0 0 0 2px rgba(90,60,0,.55),inset 0 0 34px rgba(255,210,122,.16)!important}
+.face.front{justify-content:flex-start!important;padding:20px 20px 14px!important;background:radial-gradient(ellipse at 50% -8%,rgba(255,210,122,.30),transparent 52%),radial-gradient(ellipse at 88% 92%,rgba(124,58,237,.40),transparent 55%),linear-gradient(165deg,#171038,#050816 58%,#0d1b3d)!important}
+.face.front::after{content:"✦";position:absolute;top:8px;left:0;right:0;height:auto;background:none!important;color:#ffe9b8;text-align:center;font-size:15px;text-shadow:0 0 12px #ffd27a;z-index:3}
+.face .art{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;aspect-ratio:1/0.97!important;flex:0 0 auto;border:2px solid #e8cf8f!important;border-radius:16px!important;box-shadow:0 0 0 5px rgba(20,12,50,.85),0 0 0 6px rgba(232,207,143,.65),0 14px 34px rgba(0,0,0,.65),0 0 26px rgba(255,210,122,.28)!important;overflow:hidden}
+.face.front h3{margin:16px 8px 4px!important;font-size:31px!important}
+.face.back{justify-content:flex-start!important;padding:26px 24px 16px!important;overflow-y:auto}
+.face.back h3{margin:2px 8px 12px!important;font-size:29px!important;text-align:center}
+.spec{position:relative;z-index:2;width:100%;text-align:left;background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.03));border:1px solid rgba(232,207,143,.42);border-radius:18px;padding:14px 16px 12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.spec .badges{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:11px}
+.spec .badge{padding:4px 11px;border-radius:999px;border:1px solid rgba(232,207,143,.65);background:rgba(90,61,0,.42);color:#ffe9b8;font-size:13px;font-weight:800;letter-spacing:.06em}
+.spec .badge.lv{background:linear-gradient(120deg,#8a6200,#d8a93c);color:#241600}
+.spec .row{display:grid;grid-template-columns:74px 1fr;gap:10px;padding:8px 0;border-top:1px solid rgba(232,207,143,.20);align-items:start}
+.spec .row:first-of-type{border-top:0}
+.spec .k{color:#e8cf8f;font-size:13px;font-weight:900;letter-spacing:.14em;padding-top:2px;white-space:nowrap}
+.spec .v{color:#f2f5ff;font-size:15px;line-height:1.55;font-weight:600}
+.spec .car{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
+.spec .car span{font-size:13.5px;color:#dfe6f5}
+.spec .car b{color:#ffe9b8;font-weight:800}
+.spec .flavor{margin-top:10px;padding-top:10px;border-top:1px dashed rgba(232,207,143,.35);text-align:center;color:#cfd9f5;font-size:13.5px;font-style:italic;line-height:1.6}
+.face.back .hint{margin:12px auto 4px!important}
+@media(max-height:700px){.face .art{aspect-ratio:1/0.82!important}.face.front h3{font-size:27px!important;margin-top:12px!important}}
 </style></head><body><div class="stars"></div><div class="stars2"></div><div class="wrap">
 <a href="../">← 回台股星圖</a><h1>🌌 星圖遊戲大廳</h1><p class="sub">三種玩法不同，每款30秒，排行榜在各遊戲畫面下方（本機）</p>
 <div class="grid"><a href="zodiac-racer.html"><span>星曜賽車</span><small>12星座技能・闖關抽卡</small></a><a href="beidou.html"><span>北斗連星</span><small>連線解謎・星空收集</small></a><a href="stock-racer.html"><span>台股賽車手</span><small>買賣時機・暴富／破產卡</small></a></div>
-<div class="card"><h2>🏆 卡片成就展示區 v1.50.0</h2><p class="note">三遊戲收集都在這裡展示（只存這台裝置）。點卡片放大，再點一下翻面看介紹。</p><div id="show"></div></div>
+<div class="card"><h2>🏆 卡片成就展示區 v1.51.0</h2><p class="note">三遊戲收集都在這裡展示（只存這台裝置）。點卡片放大，再點一下翻面看介紹。</p><div id="show"></div></div>
 <div class="card"><h2>🃏 101張圖鑑</h2><p class="note">三款遊戲完成一局抽一張未收集卡，分段收集；集滿100張，解鎖第101張。</p><div id="dex"></div></div><div class="card"><h2>🔗 跨遊戲連動加成</h2><div id="bonus"></div></div>
 <div class="card"><h2>🎖️ 成就</h2><div id="ach"></div><p class="note">🔒？？？ 是隱藏成就，解鎖才揭曉。</p></div>
-</div><div class="modal" id="modal" role="dialog" aria-modal="true"><button class="close" id="close" aria-label="關閉">×</button><div class="flip" id="flip" title="點一下翻面"><div class="flip-inner"><div class="face front"><div class="art" id="mArt"></div><div class="icon" id="mIcon">✨</div><h3 id="mTitle"></h3><p id="mState"></p><div class="hint">點一下翻面看介紹</div></div><div class="face back"><h3 id="mTitle2"></h3><p id="mDesc"></p><div class="hint">點一下翻回正面・點外面關閉</div></div></div></div></div>
+</div><div class="modal" id="modal" role="dialog" aria-modal="true"><button class="close" id="close" aria-label="關閉">×</button><div class="flip" id="flip" title="點一下翻面"><div class="flip-inner"><div class="face front"><div class="art" id="mArt"></div><div class="icon" id="mIcon">✨</div><h3 id="mTitle"></h3><p id="mState"></p><div class="hint">點一下翻面看介紹</div></div><div class="face back"><h3 id="mTitle2"></h3><div class="spec" id="mDesc"></div><div class="hint">點一下翻回正面・點外面關閉</div></div></div></div></div>
 <script src="cards101.js"></script><script>
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch(e){return d}};
 const zod=J('zodiacCards',[]),stock=J('stockCards',[]),bei=J('beidouAch',[]),rich=J('game-stock-racer-rich',{}),bank=J('game-stock-racer-bankrupt',{});
@@ -174,11 +198,58 @@ function artSVG(title){
  return `<div role="img" aria-label="${esc(title)}華麗卡面" style="width:100%;height:100%;background-image:url(${window.CARDS101_ART[page]});background-size:${size};background-position:${pos};background-repeat:no-repeat"></div>`;
 }
 
+
+const CARSPEC={'星曜超跑':['V12 雙渦輪','1,200 匹','2.4 秒','360 km/h'],'銀河敞篷':['V8 敞篷','750 匹','3.1 秒','320 km/h'],'流星跑車':['電動四驅','1,020 匹','2.1 秒','340 km/h'],'月光轎跑':['油電 V6','680 匹','3.6 秒','300 km/h'],'太陽金車':['V12 金身','1,100 匹','2.6 秒','355 km/h'],'星雲賽車':['賽道版','900 匹','2.8 秒','330 km/h']};
+const SERIES_SKILL={'星曜':'星曜之力：星座技能強化，闖關更順。','銀河':'銀河之力：星曜賽車技能冷卻 -20%。','星雲':'星雲護體：破產卡等級降一級保護。','流星':'流星疾馳：衝刺時星光拖尾加倍閃耀。','月光':'月光守護：夜色中穩定發光，收集更安心。','太陽':'太陽耀光：金光加持，氣勢全開。','股市':'股市洞察：看懂漲跌節奏，買賣更沉穩。','暴富':'暴富光環：北斗連星連對一顆 +20 分。','破產':'逆境重生：跌倒再站起，下一局更強。','成就':'成就榮耀：三界收藏的見證。'};
+const SERIES_LINK={'星曜':'集滿 12 星座卡解鎖「星座大師」。','銀河':'與 SSR 股市卡同持解鎖隱藏成就「星股同輝」。','星雲':'台股賽車手虧損結算時自動保護。','流星':'集滿本系列 10 張，圖鑑進度大幅推進。','月光':'集滿本系列 10 張，圖鑑進度大幅推進。','太陽':'集滿本系列 10 張，圖鑑進度大幅推進。','股市':'SSR 金卡讓星曜賽車開局 +200 分。','暴富':'集滿 C／R／SR／SSR 四級解鎖「暴富傳說」。','破產':'集滿 C／R／SR／SSR 四級解鎖「破產傳說」。','成就':'集滿 100 張解鎖 No.101 作者祝福卡。'};
+function cardSpec(title,desc,owned){
+ let seed=0;for(const ch of title)seed=(seed*31+ch.codePointAt(0))%9973;
+ const car=CARS[seed%6],cs=CARSPEC[car];
+ let no='收藏卡',series='星圖系列',level='SR',skill=desc.replace(/^[^\u4e00-\u9fffA-Za-z0-9]+/,''),link='三款遊戲跨界連動，收集越多加成越多。',gate='完成遊戲挑戰取得。',flavor='星圖常亮，好運常伴。';
+ const m=title.match(/No\.(\d+)\s*(.*)/);
+ const zod=['牡羊','金牛','雙子','巨蟹','獅子','處女','天秤','天蠍','射手','摩羯','水瓶','雙魚'];
+ const bei=['星空卡','銀河卡','星雲','極光','流星雨','外太空美景'];
+ if(m){
+   const n=+m[1];no='No.'+n;
+   if(n===101){series='作者祝福';level='SSR 傳說';skill='賈維斯親自頒發的祝福：心想事成、財源廣進。';link='集滿前 100 張的最終榮耀，全圖鑑完成。';gate='集滿 100 張圖鑑卡自動解鎖。';flavor='星圖常亮、好運常伴！';}
+   else{
+     const c=(typeof CARDS101!=='undefined'&&CARDS101.all[n-1])||{};series=(c.cat||'星圖')+'系列';
+     const pos=(n-1)%10;level=pos>=8?'SSR':pos>=6?'SR':pos>=3?'R':'C';
+     skill=SERIES_SKILL[c.cat]||skill;link=SERIES_LINK[c.cat]||link;
+     gate='完成任一遊戲一局抽卡取得（未收集優先，分段收集）。';flavor='第 '+n+' 號星光，集滿 100 解鎖作者祝福。';
+   }
+ }else if(zod.some(z=>title.includes(z))){
+   const i=zod.findIndex(z=>title.includes(z));no='星座卡 '+(i+1)+'/12';series='星曜賽車・星座系列';level='SR';
+   link='每張星座卡讓台股賽車手開局本金 +1,000 元；集滿 12 張解鎖「星座大師」。';
+   gate='星曜賽車闖關抽卡取得，雙星座融合更強。';flavor='你的星座，陪你衝過隕石群。';
+ }else if(bei.some(b=>title.includes(b))){
+   const i=bei.findIndex(b=>title.includes(b));no='星空成就 '+(i+1)+'/6';series='北斗連星・星空系列';level=title.includes('銀河')?'SSR':'SR';
+   link=title.includes('銀河')?'星曜賽車技能冷卻 -20%；與 SSR 股市卡同持解鎖「星股同輝」。':title.includes('星雲')?'台股賽車手虧損結算時，破產卡等級降一級保護。':'集滿 6 個星空成就解鎖「銀河全覽」。';
+   gate='北斗連星依序連成星座收集取得。';flavor='抬頭看星，路就不遠。';
+ }else if(title.includes('暴富卡')||title.includes('破產卡')){
+   const t=(title.match(/SSR|SR|R|C/)||['C'])[0],rich=title.includes('暴富');
+   no='台股賽車手';series=rich?'暴富系列':'破產系列';level=t;
+   skill=rich?'暴富光環：北斗連星連對一顆 +20 分。':'逆境重生：記住這次虧損，下一局更沉穩。';
+   link=rich?'集滿 C／R／SR／SSR 四級解鎖「暴富傳說」。':'集滿 C／R／SR／SSR 四級解鎖「破產傳說」；星雲卡可降一級保護。';
+   gate=(rich?'單局獲利':'單局虧損')+'門檻：C ＞0 元、R ≥1,000、SR ≥3,000、SSR ≥6,000。';
+   flavor=rich?'賺到的不只是錢，是節奏。':'市場會回來，紀律先回來。';
+ }else if(title.includes('股市卡')){
+   no='股市卡';series='星曜賽車・股市系列';level=title.includes('SSR')?'SSR 金卡':'SR';
+   skill='股市洞察：全過 3 關的榮耀證明。';link='SSR 金卡讓星曜賽車開局 +200 分；與銀河卡同持解鎖「星股同輝」。';
+   gate='星曜賽車全過 3 關抽卡取得。';flavor='看懂市場，也看懂自己。';
+ }
+ const row=(k,v)=>`<div class="row"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+ return `<div class="badges"><span class="badge">${esc(no)}</span><span class="badge">${esc(series)}</span><span class="badge lv">${esc(level)}</span><span class="badge">${owned?'已收集 ✨':'尚未收集 🔒'}</span></div>`
+  +row('技能',esc(skill))+row('聯動',esc(link))+row('取得門檻',esc(gate))
+  +`<div class="row"><div class="k">專屬車款</div><div class="v"><b style="color:#ffe9b8">${esc(car)}</b><div class="car"><span>動力 <b>${cs[0]}</b></span><span>馬力 <b>${cs[1]}</b></span><span>0–100 <b>${cs[2]}</b></span><span>極速 <b>${cs[3]}</b></span></div></div></div>`
+  +`<div class="flavor">「${esc(flavor)}」</div>`;
+}
+
 const modal=document.getElementById('modal'),flip=document.getElementById('flip');
 document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
  document.getElementById('mTitle').textContent=c.dataset.title;
  document.getElementById('mTitle2').textContent=c.dataset.title;
- let _s=0;for(const ch of c.dataset.title)_s=(_s*31+ch.codePointAt(0))%9973;document.getElementById('mDesc').textContent=c.dataset.desc+'\n\n🏎️ 車款介紹：'+CARINFO[CARS[_s%6]];
+ document.getElementById('mDesc').innerHTML=cardSpec(c.dataset.title,c.dataset.desc,c.dataset.owned=='1');
  document.getElementById('mIcon').textContent=c.dataset.icon;document.getElementById('mArt').innerHTML=artSVG(c.dataset.title);
  document.getElementById('mState').textContent=c.dataset.owned=='1'?'已收集 ✨':'尚未收集 🔒';
  flip.classList.remove('flipped');document.querySelectorAll('.face').forEach(f=>f.classList.toggle('noble',c.dataset.title.includes('No.101')));modal.classList.add('open');});
@@ -187,5 +258,5 @@ modal.onclick=()=>modal.classList.remove('open');
 document.getElementById('close').onclick=()=>modal.classList.remove('open');
 document.addEventListener('keydown',e=>{if(e.key=='Escape')modal.classList.remove('open')});
 </script><script>try{document.querySelectorAll(".grid a").forEach(function(a,i){a.style.backgroundImage="url("+ART[i]+")";});}catch(e){}</script>
-<script src="cards101-art.js?v=1500"></script><script src="monsters3d.js?v=1500"></script>
+<script src="cards101-art.js?v=1510"></script><script src="monsters3d.js?v=1510"></script>
 </body></html>
