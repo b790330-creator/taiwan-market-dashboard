@@ -11,7 +11,7 @@ h1{font-size:22px;margin:4px 0 0}.sub{color:#9eabce;font-size:13px;margin-bottom
 #start{width:100%;padding:15px;margin-top:10px;font-size:18px;font-weight:800;border:0;border-radius:14px;background:linear-gradient(90deg,#ffd27a,#ff9d6c);color:#241300;cursor:pointer}
 .card{margin-top:8px;background:#0d1429cc;border:1px solid #ffffff1c;border-radius:16px;padding:13px}.card h2{margin:0 0 8px;font-size:17px}
 .row{display:flex;justify-content:space-between;padding:3px 2px;border-bottom:1px solid #ffffff12;font-size:14px}
-.note{color:#9eabce;font-size:12px;line-height:1.6}input{width:100%;padding:11px;border-radius:10px;border:1px solid #555;background:transparent;color:#fff;margin:8px 0}
+.richgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.rich{border-radius:14px;padding:10px 4px;text-align:center;border:1px solid #ffffff2a;background:#111a34}.rich b{display:block;font-size:20px}.rich.locked{opacity:.38;filter:grayscale(1)}.rich.C{box-shadow:inset 0 0 18px #8fa3c755}.rich.R{box-shadow:inset 0 0 18px #64e6a166}.rich.SR{box-shadow:inset 0 0 22px #c9a7ff88}.rich.SSR{background:linear-gradient(160deg,#5a3d00,#2a1c00);box-shadow:0 0 18px #ffd27a88}.note{color:#9eabce;font-size:12px;line-height:1.6}input{width:100%;padding:11px;border-radius:10px;border:1px solid #555;background:transparent;color:#fff;margin:8px 0}
 #end{display:none}#msg{min-height:22px;text-align:center;font-weight:700;color:#ffd27a;margin-top:8px}
 </style></head><body><div class="wrap">
 <div class="top"><a href="../">← 回台股星圖</a><a href="./">🎮 遊戲大廳</a></div>
@@ -23,6 +23,7 @@ h1{font-size:22px;margin:4px 0 0}.sub{color:#9eabce;font-size:13px;margin-bottom
 <div class="card" id="end"><h2>🏁 結算：<span id="final"></span> 分</h2>
 <input id="nick" maxlength="12" placeholder="輸入暱稱上排行榜（只存這台裝置）">
 <button id="save" style="width:100%;padding:12px;border:0;border-radius:12px;background:#64e6a1;font-weight:800;cursor:pointer">存入排行榜</button></div>
+<div class="card"><h2>💰 暴富卡收集</h2><div id="richmsg" class="note">贏錢就拿卡：賺&gt;0元 C、≥1,000元 R、≥3,000元 SR、≥6,000元 SSR。集滿四級解鎖「暴富傳說」。</div><div class="richgrid" id="richgrid" style="margin-top:8px"></div></div>
 <div class="card"><h2>🏆 本機排行榜 TOP 10</h2><div id="board"></div>
 <p class="note">本機排行榜（只存這台裝置，暱稱空白不上傳）；全球公開排行榜需後端，尚未開放。</p></div>
 <p class="note">操作：本金 10 萬，看走勢線按買進／賣出賺差價（台股紅漲綠跌）；賺錢車子加速、虧損減速，時間到自動賣出結算。純遊戲，非投資建議。</p></div>
@@ -32,8 +33,15 @@ function board(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e)
 function renderBoard(){const b=board();$('board').innerHTML=b.length?b.map((r,i)=>`<div class="row"><span>${['🥇','🥈','🥉'][i]||(i+1)+'.'} ${String(r.n).replace(/[<>&"]/g,'')}</span><b>${r.s}</b></div>`).join(''):'<div class="note">還沒有紀錄，第一名等你。</div>'}
 $('save').onclick=()=>{const n=($('nick').value||'無名玩家').trim().slice(0,12),s=+$('end').dataset.score||0;
 const b=board();b.push({n,s});b.sort((a,b2)=>b2.s-a.s);localStorage.setItem(KEY,JSON.stringify(b.slice(0,10)));renderBoard();$('end').style.display='none'};
-function finish(s){$('final').textContent=s;$('end').dataset.score=s;$('end').style.display='block'}
-renderBoard();
+const RKEY='game-stock-racer-rich';
+function rich(){try{return JSON.parse(localStorage.getItem(RKEY)||'{}')}catch(e){return{}}}
+function renderRich(){const r=rich(),defs=[['C','小賺卡','🪙'],['R','翻倍卡','💵'],['SR','暴富卡','💎'],['SSR','傳說暴富卡','👑']];
+ $('richgrid').innerHTML=defs.map(d=>`<div class="rich ${d[0]} ${r[d[0]]?'':'locked'}"><span style="font-size:26px">${d[2]}</span><b>${d[0]}</b><span>${d[1]}</span><br><span>×${r[d[0]]||0}</span></div>`).join('');
+ if(defs.every(d=>r[d[0]]))$('richmsg').innerHTML='🏆 已集滿四級，解鎖稱號「暴富傳說」！';}
+function awardRich(s){if(s<=0)return;const tier=s>=6000?'SSR':s>=3000?'SR':s>=1000?'R':'C';const r=rich();r[tier]=(r[tier]||0)+1;localStorage.setItem(RKEY,JSON.stringify(r));renderRich();
+ $('richmsg').innerHTML=`🎉 獲利 ${s.toLocaleString()} 元，拿到 <b>${tier} 暴富卡</b>！`+( ['C','R','SR','SSR'].every(t=>r[t])?' 已集滿四級，解鎖「暴富傳說」🏆':'');}
+function finish(s){$('final').textContent=s;$('end').dataset.score=s;$('end').style.display='block';awardRich(s)}
+renderBoard();renderRich();
 
 let playing=false,t0=0,price=100,prices=[],cash=100000,shares=0,avg=0,trades=0,trend=0,lastTick=0,carX=60;
 for(let i=0;i<90;i++){price=Math.max(20,price+(Math.random()-.48)*2.2);prices.push(price)}
