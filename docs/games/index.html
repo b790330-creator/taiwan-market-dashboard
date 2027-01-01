@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星圖遊戲大廳｜卡片成就展示區 v1.52.0</title><style>
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星圖遊戲大廳｜卡片成就展示區 v1.53.0</title><style>
 *{box-sizing:border-box}body{margin:0;color:#edf2ff;font-family:system-ui,'Noto Sans TC',sans-serif;background:radial-gradient(ellipse at 20% -10%,#3b2a7a88,transparent 55%),radial-gradient(ellipse at 90% 10%,#0e4a7a77,transparent 50%),radial-gradient(ellipse at 50% 110%,#6a1b5e66,transparent 55%),linear-gradient(#02040f,#050816 45%,#0a1030);min-height:100vh;overflow-x:hidden}
 .stars,.stars2{position:fixed;inset:0;pointer-events:none;background-repeat:repeat}
 .stars{background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 130px 90px,#cfe0ff,transparent),radial-gradient(2px 2px at 240px 50px,#ffe9b8,transparent),radial-gradient(1px 1px at 330px 140px,#fff,transparent),radial-gradient(1.5px 1.5px at 70px 190px,#ffd7f2,transparent);background-size:380px 260px;animation:tw 3s ease-in-out infinite alternate}
@@ -106,7 +106,7 @@ a{color:#d8c08a!important}.sub,.small,.label,.note,.snap-src{color:#98a5c2!impor
 .chip{width:100%;padding:10px 12px!important;border-radius:14px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:380px){.face h3{font-size:29px!important}.chips{grid-template-columns:1fr 1fr}}
 
-/* v1.52.0 正面圖比例不變形＋華麗邊框＋背面卡片說明 */
+/* v1.53.0 正面圖比例不變形＋華麗邊框＋背面卡片說明 */
 .flip{width:min(94vw,430px)!important;height:min(92dvh,640px)!important}
 .face{border:3px solid #e8cf8f!important;outline:1px solid rgba(255,240,200,.75);outline-offset:-9px;box-shadow:0 30px 80px #000,0 0 46px rgba(255,210,122,.38),inset 0 0 0 2px rgba(90,60,0,.55),inset 0 0 34px rgba(255,210,122,.16)!important}
 .face.front{justify-content:flex-start!important;padding:20px 20px 14px!important;background:radial-gradient(ellipse at 50% -8%,rgba(255,210,122,.30),transparent 52%),radial-gradient(ellipse at 88% 92%,rgba(124,58,237,.40),transparent 55%),linear-gradient(165deg,#171038,#050816 58%,#0d1b3d)!important}
@@ -128,11 +128,17 @@ a{color:#d8c08a!important}.sub,.small,.label,.note,.snap-src{color:#98a5c2!impor
 .spec .car b{color:#ffe9b8;font-weight:800}
 .spec .flavor{margin-top:10px;padding-top:10px;border-top:1px dashed rgba(232,207,143,.35);text-align:center;color:#cfd9f5;font-size:13.5px;font-style:italic;line-height:1.6}
 .face.back .hint{margin:12px auto 4px!important}
+
+.spec .rare{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px;padding:9px 12px;border-radius:13px;border:1px solid rgba(232,207,143,.5);background:linear-gradient(120deg,rgba(138,98,0,.38),rgba(124,58,237,.28))}
+.spec .rare .stars{color:#ffd27a;font-size:17px;letter-spacing:.18em;text-shadow:0 0 10px rgba(255,210,122,.8)}
+.spec .rare .rt{color:#ffe9b8;font-size:13px;font-weight:900;letter-spacing:.08em;text-align:right}
+.spec .prog2{height:9px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:6px}
+.spec .prog2 i{display:block;height:100%;background:linear-gradient(90deg,#d8a93c,#ff7ab8);border-radius:999px}
 @media(max-height:700px){.face .art{aspect-ratio:1/0.82!important}.face.front h3{font-size:27px!important;margin-top:12px!important}}
 </style></head><body><div class="stars"></div><div class="stars2"></div><div class="wrap">
 <a href="../">← 回台股星圖</a><h1>🌌 星圖遊戲大廳</h1><p class="sub">三種玩法不同，每款30秒，排行榜在各遊戲畫面下方（本機）</p>
 <div class="grid"><a href="zodiac-racer.html"><span>星曜賽車</span><small>12星座技能・闖關抽卡</small></a><a href="beidou.html"><span>北斗連星</span><small>連線解謎・星空收集</small></a><a href="stock-racer.html"><span>台股賽車手</span><small>買賣時機・暴富／破產卡</small></a></div>
-<div class="card"><h2>🏆 卡片成就展示區 v1.52.0</h2><p class="note">三遊戲收集都在這裡展示（只存這台裝置）。點卡片放大，再點一下翻面看介紹。</p><div id="show"></div></div>
+<div class="card"><h2>🏆 卡片成就展示區 v1.53.0</h2><p class="note">三遊戲收集都在這裡展示（只存這台裝置）。點卡片放大，再點一下翻面看介紹。</p><div id="show"></div></div>
 <div class="card"><h2>🃏 101張圖鑑</h2><p class="note">三款遊戲完成一局抽一張未收集卡，分段收集；集滿100張，解鎖第101張。</p><div id="dex"></div></div><div class="card"><h2>🔗 跨遊戲連動加成</h2><div id="bonus"></div></div>
 <div class="card"><h2>🎖️ 成就</h2><div id="ach"></div><p class="note">🔒？？？ 是隱藏成就，解鎖才揭曉。</p></div>
 </div><div class="modal" id="modal" role="dialog" aria-modal="true"><button class="close" id="close" aria-label="關閉">×</button><div class="flip" id="flip" title="點一下翻面"><div class="flip-inner"><div class="face front"><div class="art" id="mArt"></div><div class="icon" id="mIcon">✨</div><h3 id="mTitle"></h3><p id="mState"></p><div class="hint">點一下翻面看介紹</div></div><div class="face back"><h3 id="mTitle2"></h3><div class="spec" id="mDesc"></div><div class="hint">點一下翻回正面・點外面關閉</div></div></div></div></div>
@@ -256,10 +262,18 @@ function cardSpec(title,desc,owned){
    skill='股市洞察：全過 3 關的榮耀證明。';link='SSR 金卡讓星曜賽車開局 +200 分；與銀河卡同持解鎖「星股同輝」。';
    gate='星曜賽車全過 3 關抽卡取得。';flavor='看懂市場，也看懂自己。';
  }
+ const lvKey=level.includes('SSR')?'SSR':level.includes('SR')?'SR':level.includes('R')?'R':'C';
+ const RARE={SSR:['★★★★★','傳說稀有・金光卡面'],SR:['★★★★☆','稀有・值得珍藏'],R:['★★★☆☆','進階收藏'],C:['★★☆☆☆','系列入門・集齊成套更稀有']}[lvKey];
+ let progTxt='',progPct=0;
+ if(m&&+m[1]<=100){const catStart=Math.floor((+m[1]-1)/10)*10;const got=dexOwned.filter(i=>i>=catStart&&i<catStart+10).length;progTxt=`本系列已集 ${got}/10，還差 ${10-got} 張成套；全圖鑑 ${dexCount}/100${dexCount>=90?'，作者祝福卡就在眼前！':dexCount>=50?'，已過半程！':''}`;progPct=got*10;}
+ else if(zod.some(z=>title.includes(z))){progTxt=`星座卡已集 ${zod.length}/12，還差 ${12-zod.length} 張解鎖「星座大師」`;progPct=zod.length/12*100;}
+ else if(bei.some(b=>title.includes(b))){progTxt=`星空成就已集 ${bei.length}/6，還差 ${6-bei.length} 個解鎖「銀河全覽」`;progPct=bei.length/6*100;}
+ else if(title.includes('暴富卡')||title.includes('破產卡')){const o=title.includes('暴富')?rich:bank;const got=tiers.filter(t=>o[t]).length;progTxt=`四級已集 ${got}/4，還差 ${4-got} 級解鎖傳說成就`;progPct=got*25;}
+ else{progTxt=`全圖鑑 ${dexCount}/100，集滿解鎖 No.101 作者祝福卡`;progPct=dexCount;}
  const row=(k,v)=>`<div class="row"><div class="k">${k}</div><div class="v">${v}</div></div>`;
- return `<div class="badges"><span class="badge">${esc(no)}</span><span class="badge">${esc(series)}</span><span class="badge lv">${esc(level)}</span><span class="badge">${owned?'已收集 ✨':'尚未收集 🔒'}</span></div>`
+ return `<div class="rare"><span class="stars">${RARE[0]}</span><span class="rt">${esc(level)}・${RARE[1]}</span></div><div class="badges"><span class="badge">${esc(no)}</span><span class="badge">${esc(series)}</span><span class="badge lv">${esc(level)}</span><span class="badge">${owned?'已收集 ✨':'尚未收集 🔒'}</span></div>`
   +row('技能',esc(skill))+row('聯動',esc(link))+row('取得門檻',esc(gate))+((()=>{const z=zod.find(z=>title.includes(z))||(m&&+m[1]>=1&&+m[1]<=12?zod[+m[1]-1]:null);return z?row('星座故事',esc(z+'座・'+ZOD_STORY[z])):''})())
-  +`<div class="row"><div class="k">限量跑車</div><div class="v"><b style="color:#ffe9b8">🏎️ ${esc(car)}</b> <span class="badge" style="font-size:11px;padding:2px 8px">${esc(cs.limit)}</span><div style="margin:5px 0 7px;color:#cfd9f5;font-size:13.5px;line-height:1.55">${esc(cs.story)}</div><div class="car"><span>動力 <b>${cs.power}</b></span><span>馬力 <b>${cs.hp}</b></span><span>0–100 <b>${cs.acc}</b></span><span>極速 <b>${cs.top}</b></span></div><div style="margin-top:8px;font-size:13px;color:#ffe9b8">🚗 限量車庫收藏 ${gCount}/6 ${CARS.map(c=>garage.includes(c)?'●':'○').join(' ')}${gCount>=6?'・全車庫集齊 🏆':'・收集不同卡面遇見其他限量車'}</div></div></div>`
+  +row('收集進度',esc(progTxt)+`<div class="prog2"><i style="width:${Math.min(100,progPct)}%"></i></div>`)+`<div class="row"><div class="k">限量跑車</div><div class="v"><b style="color:#ffe9b8">🏎️ ${esc(car)}</b> <span class="badge" style="font-size:11px;padding:2px 8px">${esc(cs.limit)}</span><div style="margin:5px 0 7px;color:#cfd9f5;font-size:13.5px;line-height:1.55">${esc(cs.story)}</div><div class="car"><span>動力 <b>${cs.power}</b></span><span>馬力 <b>${cs.hp}</b></span><span>0–100 <b>${cs.acc}</b></span><span>極速 <b>${cs.top}</b></span></div><div style="margin-top:8px;font-size:13px;color:#ffe9b8">🚗 限量車庫收藏 ${gCount}/6 ${CARS.map(c=>garage.includes(c)?'●':'○').join(' ')}${gCount>=6?'・全車庫集齊 🏆':'・收集不同卡面遇見其他限量車'}</div></div></div>`
   +`<div class="flavor">「${esc(flavor)}」</div>`;
 }
 
@@ -276,5 +290,5 @@ modal.onclick=()=>modal.classList.remove('open');
 document.getElementById('close').onclick=()=>modal.classList.remove('open');
 document.addEventListener('keydown',e=>{if(e.key=='Escape')modal.classList.remove('open')});
 </script><script>try{document.querySelectorAll(".grid a").forEach(function(a,i){a.style.backgroundImage="url("+ART[i]+")";});}catch(e){}</script>
-<script src="cards101-art.js?v=1520"></script><script src="monsters3d.js?v=1520"></script>
+<script src="cards101-art.js?v=1530"></script><script src="monsters3d.js?v=1530"></script>
 </body></html>
