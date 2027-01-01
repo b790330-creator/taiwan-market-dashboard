@@ -24,6 +24,7 @@ h1{font-size:22px;margin:4px 0 0}.sub{color:#9eabce;font-size:13px;margin-bottom
 <input id="nick" maxlength="12" placeholder="輸入暱稱上排行榜（只存這台裝置）">
 <button id="save" style="width:100%;padding:12px;border:0;border-radius:12px;background:#64e6a1;font-weight:800;cursor:pointer">存入排行榜</button></div>
 <div class="card"><h2>💰 暴富卡收集</h2><div id="richmsg" class="note">贏錢就拿卡：賺&gt;0元 C、≥1,000元 R、≥3,000元 SR、≥6,000元 SSR。集滿四級解鎖「暴富傳說」。</div><div class="richgrid" id="richgrid" style="margin-top:8px"></div></div>
+<div class="card"><h2>💸 破產卡收集</h2><div id="bankmsg" class="note">賠錢也拿卡：虧&gt;0元 C、虧≥1,000元 R、虧≥3,000元 SR、虧≥6,000元 SSR。集滿四級解鎖「破產傳說」。</div><div class="richgrid" id="bankgrid" style="margin-top:8px"></div></div>
 <div class="card"><h2>🏆 本機排行榜 TOP 10</h2><div id="board"></div>
 <p class="note">本機排行榜（只存這台裝置，暱稱空白不上傳）；全球公開排行榜需後端，尚未開放。</p></div>
 <p class="note">操作：本金 10 萬，看走勢線按買進／賣出賺差價（台股紅漲綠跌）；賺錢車子加速、虧損減速，時間到自動賣出結算。純遊戲，非投資建議。</p></div>
@@ -38,10 +39,18 @@ function rich(){try{return JSON.parse(localStorage.getItem(RKEY)||'{}')}catch(e)
 function renderRich(){const r=rich(),defs=[['C','小賺卡','🪙'],['R','翻倍卡','💵'],['SR','暴富卡','💎'],['SSR','傳說暴富卡','👑']];
  $('richgrid').innerHTML=defs.map(d=>`<div class="rich ${d[0]} ${r[d[0]]?'':'locked'}"><span style="font-size:26px">${d[2]}</span><b>${d[0]}</b><span>${d[1]}</span><br><span>×${r[d[0]]||0}</span></div>`).join('');
  if(defs.every(d=>r[d[0]]))$('richmsg').innerHTML='🏆 已集滿四級，解鎖稱號「暴富傳說」！';}
-function awardRich(s){if(s<=0)return;const tier=s>=6000?'SSR':s>=3000?'SR':s>=1000?'R':'C';const r=rich();r[tier]=(r[tier]||0)+1;localStorage.setItem(RKEY,JSON.stringify(r));renderRich();
- $('richmsg').innerHTML=`🎉 獲利 ${s.toLocaleString()} 元，拿到 <b>${tier} 暴富卡</b>！`+( ['C','R','SR','SSR'].every(t=>r[t])?' 已集滿四級，解鎖「暴富傳說」🏆':'');}
+const BKEY='game-stock-racer-bankrupt';
+function bank(){try{return JSON.parse(localStorage.getItem(BKEY)||'{}')}catch(e){return{}}}
+function renderBank(){const r=bank(),defs=[['C','小虧卡','🕳️'],['R','破產卡','📉'],['SR','大破產卡','💥'],['SSR','傳說破產卡','☠️']];
+ $('bankgrid').innerHTML=defs.map(d=>`<div class="rich ${d[0]} ${r[d[0]]?'':'locked'}"><span style="font-size:26px">${d[2]}</span><b>${d[0]}</b><span>${d[1]}</span><br><span>×${r[d[0]]||0}</span></div>`).join('');
+ if(defs.every(d=>r[d[0]]))$('bankmsg').innerHTML='☠️ 已集滿四級，解鎖稱號「破產傳說」！下局翻身拿暴富卡。';}
+function awardRich(s){if(s===0)return;const a=Math.abs(s),tier=a>=6000?'SSR':a>=3000?'SR':a>=1000?'R':'C';
+ if(s>0){const r=rich();r[tier]=(r[tier]||0)+1;localStorage.setItem(RKEY,JSON.stringify(r));renderRich();
+  $('richmsg').innerHTML=`🎉 獲利 ${s.toLocaleString()} 元，拿到 <b>${tier} 暴富卡</b>！`+(['C','R','SR','SSR'].every(t=>r[t])?' 已集滿四級，解鎖「暴富傳說」🏆':'');}
+ else{const r=bank();r[tier]=(r[tier]||0)+1;localStorage.setItem(BKEY,JSON.stringify(r));renderBank();
+  $('bankmsg').innerHTML=`💸 虧損 ${a.toLocaleString()} 元，拿到 <b>${tier} 破產卡</b>，下局翻身！`+(['C','R','SR','SSR'].every(t=>r[t])?' 已集滿四級，解鎖「破產傳說」☠️':'');}}
 function finish(s){$('final').textContent=s;$('end').dataset.score=s;$('end').style.display='block';awardRich(s)}
-renderBoard();renderRich();
+renderBoard();renderRich();renderBank();
 
 let playing=false,t0=0,price=100,prices=[],cash=100000,shares=0,avg=0,trades=0,trend=0,lastTick=0,carX=60;
 for(let i=0;i<90;i++){price=Math.max(20,price+(Math.random()-.48)*2.2);prices.push(price)}
