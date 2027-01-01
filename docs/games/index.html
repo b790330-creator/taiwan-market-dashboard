@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星圖遊戲大廳｜卡片成就展示區</title><style>
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星圖遊戲大廳｜卡片成就展示區 v1.38.0</title><style>
 *{box-sizing:border-box}body{margin:0;color:#edf2ff;font-family:system-ui,'Noto Sans TC',sans-serif;background:radial-gradient(ellipse at 20% -10%,#3b2a7a88,transparent 55%),radial-gradient(ellipse at 90% 10%,#0e4a7a77,transparent 50%),radial-gradient(ellipse at 50% 110%,#6a1b5e66,transparent 55%),linear-gradient(#02040f,#050816 45%,#0a1030);min-height:100vh;overflow-x:hidden}
 .stars,.stars2{position:fixed;inset:0;pointer-events:none;background-repeat:repeat}
 .stars{background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 130px 90px,#cfe0ff,transparent),radial-gradient(2px 2px at 240px 50px,#ffe9b8,transparent),radial-gradient(1px 1px at 330px 140px,#fff,transparent),radial-gradient(1.5px 1.5px at 70px 190px,#ffd7f2,transparent);background-size:380px 260px;animation:tw 3s ease-in-out infinite alternate}
@@ -28,13 +28,16 @@ h1{font-size:24px;margin:6px 0;background:linear-gradient(90deg,#ffe9b8,#a9c2ff,
 .close{position:absolute;top:14px;right:16px;background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.flip-inner{transition:none}}
 .face.red{background:radial-gradient(ellipse at 50% 0%,#ffcf5c88,transparent 55%),linear-gradient(160deg,#c40000,#7a0000);border-color:#ffcf5c}.prog{height:12px;background:#111a34;border-radius:999px;overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;background:linear-gradient(90deg,#ffd27a,#ff7ab8)}
+.art{width:min(78vw,280px);aspect-ratio:3/3.8;border-radius:18px;overflow:hidden;border:2px solid #ffd27a;box-shadow:0 0 28px #ffd27a66, inset 0 0 40px #fff3;position:relative;background:#111}
+.art svg{width:100%;height:100%;display:block}
+.face{padding:14px}.icon{font-size:22px!important;margin-top:6px}
 </style></head><body><div class="stars"></div><div class="stars2"></div><div class="wrap">
 <a href="../">← 回台股星圖</a><h1>🌌 星圖遊戲大廳</h1><p class="sub">三種玩法不同，每款30秒，排行榜在各遊戲畫面下方（本機）</p>
 <div class="grid"><a href="zodiac-racer.html">✨ 星曜賽車<br><small>12星座技能・闖關抽卡</small></a><a href="beidou.html">🌌 北斗連星<br><small>連線解謎・星空收集</small></a><a href="stock-racer.html">📈 台股賽車手<br><small>買賣時機・暴富／破產卡</small></a></div>
-<div class="card"><h2>🏆 卡片成就展示區</h2><p class="note">三遊戲收集都在這裡展示（只存這台裝置）。點卡片放大，再點一下翻面看介紹。</p><div id="show"></div></div>
+<div class="card"><h2>🏆 卡片成就展示區 v1.38.0</h2><p class="note">三遊戲收集都在這裡展示（只存這台裝置）。點卡片放大，再點一下翻面看介紹。</p><div id="show"></div></div>
 <div class="card"><h2>🃏 101張圖鑑</h2><p class="note">三款遊戲完成一局抽一張未收集卡，分段收集；集滿100張，解鎖第101張。</p><div id="dex"></div></div><div class="card"><h2>🔗 跨遊戲連動加成</h2><div id="bonus"></div></div>
 <div class="card"><h2>🎖️ 成就</h2><div id="ach"></div><p class="note">🔒？？？ 是隱藏成就，解鎖才揭曉。</p></div>
-</div><div class="modal" id="modal" role="dialog" aria-modal="true"><button class="close" id="close" aria-label="關閉">×</button><div class="flip" id="flip" title="點一下翻面"><div class="flip-inner"><div class="face front"><div class="icon" id="mIcon">✨</div><h3 id="mTitle"></h3><p id="mState"></p><div class="hint">點一下翻面看介紹</div></div><div class="face back"><h3 id="mTitle2"></h3><p id="mDesc"></p><div class="hint">點一下翻回正面・點外面關閉</div></div></div></div></div>
+</div><div class="modal" id="modal" role="dialog" aria-modal="true"><button class="close" id="close" aria-label="關閉">×</button><div class="flip" id="flip" title="點一下翻面"><div class="flip-inner"><div class="face front"><div class="art" id="mArt"></div><div class="icon" id="mIcon">✨</div><h3 id="mTitle"></h3><p id="mState"></p><div class="hint">點一下翻面看介紹</div></div><div class="face back"><h3 id="mTitle2"></h3><p id="mDesc"></p><div class="hint">點一下翻回正面・點外面關閉</div></div></div></div></div>
 <script src="cards101.js"></script><script>
 const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch(e){return d}};
 const zod=J('zodiacCards',[]),stock=J('stockCards',[]),bei=J('beidouAch',[]),rich=J('game-stock-racer-rich',{}),bank=J('game-stock-racer-bankrupt',{});
@@ -80,12 +83,46 @@ document.getElementById('ach').innerHTML=achs.map(a=>a[2]
 :(a[3]?`<div class="ach lock"><span>🔒 ？？？</span><span>隱藏成就</span></div>`
 :`<div class="ach lock"><span>🔒 <b>${a[0]}</b>｜${a[1]}</span><span>未解鎖</span></div>`)).join('');
 
+
+const ZG={'牡羊':'m','雙子':'m','獅子':'m','天秤':'m','射手':'m','水瓶':'m','金牛':'f','巨蟹':'f','處女':'f','天蠍':'f','摩羯':'f','雙魚':'f'};
+const CARS=['星曜超跑','銀河敞篷','流星跑車','月光轎跑','太陽金車','星雲賽車'];
+function artSVG(title){
+ let seed=0;for(const ch of title)seed=(seed*31+ch.codePointAt(0))%9973;
+ const zod=Object.keys(ZG).find(z=>title.includes(z));
+ const female=zod?ZG[zod]=='f':(title.includes('No.101')?false:seed%2==0);
+ const hue=seed%360, hue2=(hue+70)%360, skin=['#f2c9a4','#e8b48c','#d99a6c','#f6d7b8'][seed%4], hair=['#1a120b','#3a2410','#6b3a1a','#111827','#7c2d12'][seed%5];
+ const car=['#e11d48','#2563eb','#f59e0b','#7c3aed','#059669','#e2e8f0'][seed%6];
+ const stars=Array.from({length:36},(_,i)=>`<circle cx="${(seed+i*37)%300}" cy="${(seed+i*53)%250}" r="${1+(i%3)*.7}" fill="#fff" opacity="${.35+(i%5)*.13}"/>`).join('');
+ const hairShape=female?`<path d="M92 92 Q88 210 108 252 L132 252 Q118 180 124 118 Z M208 92 Q212 210 192 252 L168 252 Q182 180 176 118 Z" fill="${hair}"/><path d="M96 118 Q100 52 150 48 Q200 52 204 118 Q190 78 150 76 Q110 78 96 118Z" fill="${hair}"/>`:`<path d="M98 112 Q102 54 150 50 Q198 54 202 112 Q186 74 150 72 Q114 74 98 112Z" fill="${hair}"/>`;
+ const outfit=female?`<path d="M78 380 Q88 268 126 246 L150 286 L174 246 Q212 268 222 380Z" fill="hsl(${hue} 75% 42%)"/><path d="M126 246 L150 286 L174 246 L164 238 L150 262 L136 238Z" fill="#ffd27a"/>`:`<path d="M70 380 Q78 272 122 248 L150 282 L178 248 Q222 272 230 380Z" fill="hsl(${hue} 65% 28%)"/><path d="M122 248 L150 282 L178 248 L166 242 L150 268 L134 242Z" fill="#f8fafc"/><path d="M146 262 L154 262 L152 310 L148 310Z" fill="#dc2626"/>`;
+ return `<svg viewBox="0 0 300 380" role="img" aria-label="${esc(title)}真人華麗卡面">
+ <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${hue} 80% 22%)"/><stop offset=".55" stop-color="#0b1026"/><stop offset="1" stop-color="hsl(${hue2} 85% 30%)"/></linearGradient>
+ <radialGradient id="sk" cx=".4" cy=".3"><stop offset="0" stop-color="#fff0dd"/><stop offset="1" stop-color="${skin}"/></radialGradient>
+ <linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#92400e"/><stop offset=".5" stop-color="#fde68a"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs>
+ <rect width="300" height="380" fill="url(#bg)"/>${stars}
+ <circle cx="150" cy="150" r="104" fill="none" stroke="url(#gold)" stroke-width="3" opacity=".9"/><circle cx="150" cy="150" r="92" fill="#ffffff14"/>
+ ${outfit}<rect x="136" y="196" width="28" height="58" rx="12" fill="${skin}"/>
+ <ellipse cx="150" cy="142" rx="54" ry="66" fill="url(#sk)"/>
+ <ellipse cx="97" cy="146" rx="9" ry="16" fill="${skin}"/><ellipse cx="203" cy="146" rx="9" ry="16" fill="${skin}"/>${hairShape}
+ <path d="M116 132 Q128 126 140 132 M160 132 Q172 126 184 132" stroke="#3f2a1a" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <ellipse cx="128" cy="146" rx="7" ry="5" fill="#1f2937"/><ellipse cx="172" cy="146" rx="7" ry="5" fill="#1f2937"/>
+ <circle cx="130" cy="144" r="2" fill="#fff"/><circle cx="174" cy="144" r="2" fill="#fff"/>
+ <path d="M150 148 Q145 166 150 170 Q155 172 158 169" stroke="#b97a56" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <path d="M132 186 Q150 ${female?198:194} 168 186 Q150 192 132 186Z" fill="${female?'#be123c':'#9a5a44'}"/>
+ <ellipse cx="112" cy="172" rx="12" ry="7" fill="#fb7185" opacity=".35"/><ellipse cx="188" cy="172" rx="12" ry="7" fill="#fb7185" opacity=".35"/>
+ ${female?'<circle cx="98" cy="176" r="5" fill="#fde68a"/><circle cx="202" cy="176" r="5" fill="#fde68a"/><path d="M126 238 Q150 258 174 238" stroke="#fde68a" stroke-width="4" fill="none"/><circle cx="150" cy="252" r="6" fill="#fde68a"/>':'<rect x="104" y="300" width="26" height="8" rx="4" fill="#fde68a"/>'}
+ <g><path d="M28 338 Q58 306 112 300 Q150 282 196 300 Q252 306 274 338 L266 356 L36 356Z" fill="${car}"/><path d="M92 304 Q122 286 168 288 Q196 292 214 306Z" fill="#bae6fd" opacity=".9"/><circle cx="78" cy="356" r="17" fill="#111827"/><circle cx="78" cy="356" r="8" fill="#e5e7eb"/><circle cx="226" cy="356" r="17" fill="#111827"/><circle cx="226" cy="356" r="8" fill="#e5e7eb"/><ellipse cx="42" cy="336" rx="12" ry="5" fill="#fef08a"/><ellipse cx="262" cy="336" rx="12" ry="5" fill="#fef08a"/></g>
+ <rect x="8" y="8" width="284" height="364" rx="18" fill="none" stroke="url(#gold)" stroke-width="4"/>
+ <text x="150" y="34" text-anchor="middle" fill="#fde68a" font-size="17" font-weight="800">${female?'華麗女神':'華麗男神'}・${CARS[seed%6]}</text>
+ </svg>`;
+}
+
 const modal=document.getElementById('modal'),flip=document.getElementById('flip');
 document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
  document.getElementById('mTitle').textContent=c.dataset.title;
  document.getElementById('mTitle2').textContent=c.dataset.title;
  document.getElementById('mDesc').textContent=c.dataset.desc;
- document.getElementById('mIcon').textContent=c.dataset.icon;
+ document.getElementById('mIcon').textContent=c.dataset.icon;document.getElementById('mArt').innerHTML=artSVG(c.dataset.title);
  document.getElementById('mState').textContent=c.dataset.owned=='1'?'已收集 ✨':'尚未收集 🔒';
  flip.classList.remove('flipped');document.querySelectorAll('.face').forEach(f=>f.classList.toggle('red',c.dataset.title.includes('No.101')));modal.classList.add('open');});
 flip.onclick=e=>{e.stopPropagation();flip.classList.toggle('flipped')};
