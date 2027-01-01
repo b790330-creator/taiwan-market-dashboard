@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星圖遊戲大廳｜卡片成就展示區 v1.60.0</title><style>
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星圖遊戲大廳｜卡片成就展示區 v1.61.0</title><style>
 *{box-sizing:border-box}body{margin:0;color:#edf2ff;font-family:system-ui,'Noto Sans TC',sans-serif;background:radial-gradient(ellipse at 20% -10%,#3b2a7a88,transparent 55%),radial-gradient(ellipse at 90% 10%,#0e4a7a77,transparent 50%),radial-gradient(ellipse at 50% 110%,#6a1b5e66,transparent 55%),linear-gradient(#02040f,#050816 45%,#0a1030);min-height:100vh;overflow-x:hidden}
 .stars,.stars2{position:fixed;inset:0;pointer-events:none;background-repeat:repeat}
 .stars{background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 130px 90px,#cfe0ff,transparent),radial-gradient(2px 2px at 240px 50px,#ffe9b8,transparent),radial-gradient(1px 1px at 330px 140px,#fff,transparent),radial-gradient(1.5px 1.5px at 70px 190px,#ffd7f2,transparent);background-size:380px 260px;animation:tw 3s ease-in-out infinite alternate}
@@ -207,10 +207,21 @@ a{color:#d8c08a!important}.sub,.small,.label,.note,.snap-src{color:#98a5c2!impor
 .face.front.locked .artimg{filter:none!important;transform:none!important;background:radial-gradient(ellipse at 50% 35%,#34256e,#050816 72%)!important}
 .face.front.locked .artfg{display:none!important}
 .chip.lock{color:#8f9bbd!important}
+
+/* v1.61.0 長直滿版：完整卡面不裁切、無模糊底、星空資訊面板填滿手機高度 */
+.flip{width:min(97vw,460px)!important;height:min(95dvh,900px)!important}
+.face.front{background:radial-gradient(ellipse at 50% -6%,rgba(255,210,122,.28),transparent 46%),radial-gradient(ellipse at 88% 78%,rgba(124,58,237,.46),transparent 56%),radial-gradient(ellipse at 10% 96%,rgba(56,130,246,.34),transparent 52%),linear-gradient(168deg,#171038,#050816 58%,#0d1b3d)!important}
+.face.front::after{height:52%!important;background:linear-gradient(transparent,rgba(2,3,14,.42) 52%,rgba(2,3,14,.90))!important}
+.artimg{background:transparent!important}
+.artimg::before{display:none!important;content:none!important}
+.artfg{inset:0!important;height:100%!important;background-size:contain!important;background-position:center top!important;background-repeat:no-repeat!important;filter:saturate(1.06) contrast(1.04);-webkit-mask-image:linear-gradient(#000 92%,transparent 100%);mask-image:linear-gradient(#000 92%,transparent 100%)}
+.face.front .frontinfo{background:rgba(5,8,24,.72)!important}
+#zoomOverlay{background:radial-gradient(ellipse at 50% 32%,rgba(88,60,180,.42),rgba(0,1,8,.97) 68%)!important}
+#zoomImg{max-width:100vw!important;max-height:94dvh!important;width:auto!important;height:auto!important;object-fit:contain!important;border:2px solid rgba(232,207,143,.85);border-radius:18px;box-shadow:0 30px 90px #000,0 0 44px rgba(255,210,122,.32);background:#050816}
 </style></head><body><div class="stars"></div><div class="stars2"></div><div class="wrap">
 <a href="../">← 回台股星圖</a><h1>🌌 星圖遊戲大廳</h1><p class="sub">三種玩法不同，每款30秒，排行榜在各遊戲畫面下方（本機）</p>
 <div class="grid"><a href="zodiac-racer.html"><span>星曜賽車</span><small>12星座技能・闖關抽卡</small></a><a href="beidou.html"><span>北斗連星</span><small>連線解謎・星空收集</small></a><a href="stock-racer.html"><span>台股賽車手</span><small>買賣時機・暴富／破產卡</small></a></div>
-<div class="card"><h2>🏆 卡片成就展示區 v1.60.0</h2><p class="note">三遊戲收集都在這裡展示（只存這台裝置）。點卡片放大，再點一下翻面看介紹。</p><div id="show"></div></div>
+<div class="card"><h2>🏆 卡片成就展示區 v1.61.0</h2><p class="note">三遊戲收集都在這裡展示（只存這台裝置）。點卡片放大，再點一下翻面看介紹。</p><div id="show"></div></div>
 <div class="card"><h2>🃏 101張圖鑑</h2><p class="note">三款遊戲完成一局抽一張未收集卡，分段收集；集滿100張，解鎖第101張。</p><div id="dex"></div></div><div class="card"><h2>🔗 跨遊戲連動加成</h2><div id="bonus"></div></div>
 <div class="card"><h2>🎖️ 成就</h2><div id="ach"></div><p class="note">🔒？？？ 是隱藏成就，解鎖才揭曉。</p></div>
 </div><div class="modal" id="modal" role="dialog" aria-modal="true"><button class="close" id="close" aria-label="關閉">×</button><div class="flip" id="flip" title="點一下翻面"><div class="flip-inner"><div class="face front"><div class="art" id="mArt"></div><div class="lockbig">🔒<small>尚未取得</small></div><div class="icon" id="mIcon">✨</div><h3 id="mTitle"></h3><p id="mState"></p><div class="frontinfo" id="mFrontInfo"></div><div class="hint">點一下翻面看介紹</div><button id="zoomBtn" type="button">🔍 放大檢視</button></div><div class="face back"><h3 id="mTitle2"></h3><div class="spec" id="mDesc"></div><div class="hint">點一下翻回正面・點外面關閉</div></div></div></div></div>
@@ -267,9 +278,9 @@ window.CARDS101_ART=window.CARDS101_ART||{};
 window.CARD_ART=window.CARD_ART||{};
 const artLoading={};
 function loadArt(n,el){
- const done=()=>{if(el.isConnected&&window.CARD_ART[n]){const u='url('+window.CARD_ART[n]+')';el.style.backgroundImage=u;const fg=el.querySelector('.artfg');if(fg)fg.style.backgroundImage=u;const ld=el.querySelector('.artload');if(ld)ld.remove()}};
+ const done=()=>{if(el.isConnected&&window.CARD_ART[n]){const src=window.CARD_ART[n];const u='url('+src+')';const fg=el.querySelector('.artfg');if(fg)fg.style.backgroundImage=u;const im=new Image();im.onload=()=>{const r=im.naturalWidth/Math.max(1,im.naturalHeight);el.dataset.ratio=r.toFixed(3);const face=el.closest('.face');if(face){face.classList.toggle('art-wide',r>=0.75);face.classList.toggle('art-tall',r<0.75)}if(fg&&el.clientWidth){fg.style.height=Math.min(el.clientHeight,Math.round(el.clientWidth/r))+'px';const fl=el.closest('.flip');if(fl)fl.style.height=Math.min(innerHeight*0.95,Math.round(el.clientWidth/r)+300)+'px'}};im.src=src;const ld=el.querySelector('.artload');if(ld)ld.remove()}};
  if(window.CARD_ART[n]){done();return}
- if(!artLoading[n])artLoading[n]=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='art101/c'+n+'.js?v=1600';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
+ if(!artLoading[n])artLoading[n]=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='art101/c'+n+'.js?v=1610';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
  artLoading[n].then(done).catch(()=>{if(el.isConnected){const ld=el.querySelector('.artload');if(ld)ld.textContent='卡面載入失敗，關閉再試'}});
 }
 function artSVG(title){
@@ -362,7 +373,7 @@ document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
  if(c.dataset.owned=='1'){let _sd=0;for(const ch of c.dataset.title)_sd=(_sd*31+ch.codePointAt(0))%9973;const _g=J('garageSeen',[]);if(!_g.includes(CARS[_sd%6])){_g.push(CARS[_sd%6]);try{localStorage.setItem('garageSeen',JSON.stringify(_g))}catch(e){}}}document.getElementById('mDesc').innerHTML=_owned?cardSpec(c.dataset.title,c.dataset.desc,true):'<div class="rare"><span class="stars">☆☆☆☆☆</span><span class="rt">尚未取得・圖鑑未解鎖</span></div><div class="row"><div class="k">取得方式</div><div class="v">完成任一遊戲一局抽卡，或達成對應收集條件後解鎖。取得後才能看完整卡面、技能、星座故事與限量跑車。</div></div><div class="flavor">「剪影之後，是下一張想收集的卡。」</div>';
  document.getElementById('mIcon').textContent=c.dataset.icon;document.getElementById('mArt').innerHTML=artSVG(c.dataset.title);const _ai=document.querySelector('#mArt .artimg');_curCardN=_ai?+_ai.dataset.n:0;if(_ai&&_owned){loadArt(_curCardN,_ai)}else if(_ai){_ai.innerHTML='<div class="artfg"></div>'}_zoomOwned=_owned;document.getElementById('zoomBtn').style.display=_owned?'':'none';document.getElementById('mDesc').scrollTop=0;
  document.getElementById('mState').textContent=_owned?'已收集 ✨':'尚未收集 🔒・取得後解鎖卡面';document.getElementById('mFrontInfo').textContent=_owned?c.dataset.desc:'🔒 尚未取得，取得後解鎖完整卡面與技能。';
- flip.classList.remove('flipped');document.querySelectorAll('.face').forEach(f=>f.classList.toggle('noble',c.dataset.title.includes('No.101')));modal.classList.add('open');});
+ document.querySelector('.face.front').classList.remove('art-wide','art-tall');flip.style.height='';flip.classList.remove('flipped');document.querySelectorAll('.face').forEach(f=>f.classList.toggle('noble',c.dataset.title.includes('No.101')));modal.classList.add('open');});
 let _ty=0,_moved=false;flip.addEventListener('touchstart',e=>{_ty=e.touches[0].clientY;_moved=false},{passive:true});flip.addEventListener('touchmove',e=>{if(Math.abs(e.touches[0].clientY-_ty)>8)_moved=true},{passive:true});flip.onclick=e=>{e.stopPropagation();if(e.target.closest('#zoomBtn'))return;if(_moved){_moved=false;return}flip.classList.toggle('flipped')};
 modal.onclick=()=>modal.classList.remove('open');
 document.getElementById('close').onclick=()=>modal.classList.remove('open');
